@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>缘木求鱼：用内容赢得 AI 时代注意力，可能都是徒劳的</title>
+<meta name="description" content="「媒体的下一步」之二。上一篇说 GEO 是毒酒，这一篇证更狠的一层：这条路要够的靶子本身可能是空心的。五篇量化论文给出三条证据——① 1,176 个头部品牌里，最高五分位被引频率是平均的 1.4–2.8 倍，而这个偏好已在参数记忆里、外部网页检索补救不了；控制实验显示保真改写内容的排名收益微乎其微。② 十个引擎喂同样候选源，引擎间共识 0.704，而最好的预测器只有 0.575。③ 1.2%–15.7% 的可引用声明来自参数记忆而非检索内容，cite gap 低至 0.003——引用不是内容被采纳的证据，只是一个格式。所以媒体去做内容供应商，是拿自己最不值钱的资产去换一个由品牌地位决定的分配结果。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/fish-in-the-wrong-tree">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="缘木求鱼：用内容赢得 AI 时代注意力，可能都是徒劳的">
+<meta property="og:url" content="https://xuyuanlab.com/notes/fish-in-the-wrong-tree">
+<meta property="og:description" content="「媒体的下一步」之二。上一篇说 GEO 是毒酒，这一篇证更狠的一层：这条路要够的靶子本身可能是空心的。五篇量化论文给出三条证据——① 1,176 个头部品牌里，最高五分位被引频率是平均的 1.4–2.8 倍，而这个偏好已在参数记忆里、外部网页检索补救不了；控制实验显示保真改写内容的排名收益微乎其微。② 十个引擎喂同样候选源，引擎间共识 0.704，而最好的预测器只有 0.575。③ 1.2%–15.7% 的可引用声明来自参数记忆而非检索内容，cite gap 低至 0.003——引用不是内容被采纳的证据，只是一个格式。所以媒体去做内容供应商，是拿自己最不值钱的资产去换一个由品牌地位决定的分配结果。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="缘木求鱼：用内容赢得 AI 时代注意力，可能都是徒劳的">
+<meta name="twitter:description" content="「媒体的下一步」之二。上一篇说 GEO 是毒酒，这一篇证更狠的一层：这条路要够的靶子本身可能是空心的。五篇量化论文给出三条证据——① 1,176 个头部品牌里，最高五分位被引频率是平均的 1.4–2.8 倍，而这个偏好已在参数记忆里、外部网页检索补救不了；控制实验显示保真改写内容的排名收益微乎其微。② 十个引擎喂同样候选源，引擎间共识 0.704，而最好的预测器只有 0.575。③ 1.2%–15.7% 的可引用声明来自参数记忆而非检索内容，cite gap 低至 0.003——引用不是内容被采纳的证据，只是一个格式。所以媒体去做内容供应商，是拿自己最不值钱的资产去换一个由品牌地位决定的分配结果。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/fish-in-the-wrong-tree#article",
+      "headline": "缘木求鱼：用内容赢得 AI 时代注意力，可能都是徒劳的",
+      "description": "「媒体的下一步」之二。上一篇说 GEO 是毒酒，这一篇证更狠的一层：这条路要够的靶子本身可能是空心的。五篇量化论文给出三条证据——① 1,176 个头部品牌里，最高五分位被引频率是平均的 1.4–2.8 倍，而这个偏好已在参数记忆里、外部网页检索补救不了；控制实验显示保真改写内容的排名收益微乎其微。② 十个引擎喂同样候选源，引擎间共识 0.704，而最好的预测器只有 0.575。③ 1.2%–15.7% 的可引用声明来自参数记忆而非检索内容，cite gap 低至 0.003——引用不是内容被采纳的证据，只是一个格式。所以媒体去做内容供应商，是拿自己最不值钱的资产去换一个由品牌地位决定的分配结果。",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/fish-in-the-wrong-tree",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/fish-in-the-wrong-tree#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "「媒体的下一步」之二。上一篇说 GEO 是毒酒，这一篇证更狠的一层：这条路要够的靶子本身可能是空心的。五篇量化论文给出三条证据——① 1,176 个头部品牌里，最高五分位被引频率是平均的 1.4–2.8 倍，而这个偏好已在参数记忆里、外部网页检索补救不了；控制实验显示保真改写内容的排名收益微乎其微。② 十个引擎喂同样候选源，引擎间共识 0.704，而最好的预测器只有 0.575。③ 1.2%–15.7% 的可引用声明来自参数记忆而非检索内容，cite gap 低至 0.003——引用不是内容被采纳的证据，只是一个格式。所以媒体去做内容供应商，是拿自己最不值钱的资产去换一个由品牌地位决定的分配结果。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>缘木求鱼：用内容赢得 AI 时代注意力，可能都是徒劳的</h1>
+  <p class="date">2026-11-29 · 技术 · 媒体的下一步（系列之二）</p>
+
+
+
+
+<p><strong>——一切希望「用内容赢得 AI 时代注意力」的行动，可能都是徒劳的</strong></p>
+<blockquote><p>系列说明：这是「媒体的下一步」第二篇。第一篇讲 GEO 是毒酒；这篇讲更狠的一层——<strong>这条路要够的那个靶子，本身可能是空心的。</strong></p></blockquote>
+<hr>
+<h2>一 · 上一篇说完之后，还有个更基础的问题</h2>
+<p>上一篇的结论是：GEO 是毒酒，收益归当期、代价归资产。</p>
+<p>但那一篇默认了一件我没验证的事：<strong>这条路本身是通的，只是代价太高。</strong></p>
+<p><strong>如果它根本不通呢？</strong></p>
+<p>如果在一个 AI 引擎里，"你的内容好不好"对"你会不会被引用"的影响小到可以忽略——那 GEO 就不是毒酒，是<strong>在树上找一条海里的鱼</strong>。喝下去连"解一点渴"都做不到，只是让你在渴死之前先醉一场。</p>
+<p>这个判断不能靠推。我翻了五篇论文，都是量化的，都是这一两个月发的。</p>
+<p><strong>结论比我预想的更难看。</strong></p>
+<hr>
+<h2>二 · 证据一：引用的主因是品牌地位，不是内容</h2>
+<p>第一篇，2026 年 11 月 6 日，三位作者审计了生成式搜索里的品牌偏见〔注 1〕。</p>
+<p>样本是 <strong>1,176 个市场头部玩家</strong>。他们测了两件事：</p>
+<p><strong>第一件，被引频率的差距有多大。</strong></p>
+<blockquote><p><strong>处在流行度最高五分位的品牌，被引频率是平均品牌的 1.4 倍到 2.8 倍。</strong></p></blockquote>
+<p><strong>第二件，这个差距能不能靠改内容补回来。</strong></p>
+<p>他们做了一个控制实验：产品质量属性保持不变。</p>
+<ul><li><strong>把真实品牌签名换成不熟悉的签名</strong> → <strong>推荐排名显著下降</strong></li><li><strong>做保真（fact-preserving）的内容改写</strong> → <strong>排名收益微乎其微</strong></li></ul>
+<p>而最要命的是这一句：这种偏好<strong>"已经在参数记忆里，外部网页检索补救不了"</strong>（already present in parametric memory that external web retrieval fails to mitigate）。</p>
+<p>⇒ <strong>翻成人话：模型在训练完成的那一刻，谁该被推荐就已经基本定了。你在网页上改内容，改不动它。</strong></p>
+<p>论文自己的结论是：生成式搜索在强化一种「<strong>富者愈富</strong>」的动态，并且设置了一道 <strong>"标准内容优化无法克服"</strong> 的参数记忆壁垒。</p>
+<hr>
+<h2>三 · 证据二：就算你能完美预测，也只有 0.575</h2>
+<p>第二篇，10 月 30 日〔注 2〕。</p>
+<p>这篇测的是另一件事：<strong>能不能预测"一个页面会拿到多少引用份额"。</strong></p>
+<p>设计很干净：<strong>十个引擎，喂同样的候选源。</strong></p>
+<p>结果分两层：</p>
+<p><strong>第一层，引擎之间是高度一致的。</strong> 同一个查询下，多个引擎相互之间的组内 Spearman 相关是 <strong>0.704</strong>。⇒ 也就是说，这不是某个引擎的怪癖，<strong>这是这一整类系统的共同行为。</strong></p>
+<p><strong>第二层，而最好的预测器只能做到 0.575–0.578。</strong></p>
+<p>最强的 scorer 是两个 27B 决策模型和一个托管模型，<strong>未经训练</strong>直接上，相关 0.575–0.578。他们还蒸馏了一个 4B 学生模型，三个随机种子下 0.542–0.549。</p>
+<p>⇒ <strong>这意味着：即使你拥有目前最好的预测能力，你也只能解释一半多一点。剩下的部分，没有人知道它由什么决定。</strong></p>
+<p><strong>而 GEO 卖的是什么？卖的是"我知道怎么办才能提高你的引用份额"。</strong></p>
+<hr>
+<h2>四 · 证据三：被引用，和被使用，是两件事</h2>
+<p>这一层最反直觉。</p>
+<p>第三篇，11 月 13 日〔注 3〕。它测的是：<strong>模型给出的那些引用，真的来自它检索到的内容吗？</strong></p>
+<p>方法叫「反事实取值替换」：把检索段里的一个事实替换成假版本，再问一遍模型。</p>
+<p>结果：<strong>1.2% 到 15.7% 的可引用声明，实际来自模型的参数记忆，而不是它检索到的上下文。</strong> 而且这个比例<strong>随着模型规模变大而上升</strong>。</p>
+<p>更狠的一句：<strong>标准的自然语言推断验证（NLI），结果与随机无异</strong>——连限制在被引段落内也一样。</p>
+<p>第四篇，11 月 18 日〔注 4〕，换了个角度测同一件事：把模型自己引用的那个区域遮掉，看答案会不会翻转。他们把这个配对差值叫 <strong>cite gap</strong>。</p>
+<ul><li>在 CLEVRER 上，cite gap 是 <strong>0.089</strong></li><li>在 NExT-QA 上，是 <strong>0.003</strong></li></ul>
+<p>⇒ <strong>在同一批权重下，被引用的那块内容，有时几乎是装饰。</strong></p>
+<p><strong>这三篇合起来说了一件事：引用不是"内容被采纳"的证据，它只是一个格式。</strong></p>
+<hr>
+<h2>五 · 三条证据合起来是什么</h2>
+<table>
+<thead><tr><th>层</th><th>事实</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>谁被引</td><td>品牌地位主导（1.4–2.8 倍），且在参数记忆里，检索补救不了</td><td><strong>内容不是主变量</strong></td></tr>
+<tr><td>怎么被引</td><td>最好的预测器 0.575，引擎间共识 0.704</td><td><strong>一半以上无法解释</strong></td></tr>
+<tr><td>引了做什么</td><td>1.2%–15.7% 来自参数记忆；cite gap 低至 0.003</td><td><strong>被引 ≠ 被采用</strong></td></tr>
+</tbody></table>
+<p>⇒ <strong>所以"用内容去赢得 AI 时代注意力"这套打法，问题不在执行，在杠杆</strong>：</p>
+<p><strong>你以为你在推一根杠杆，实际上你推的是一面墙上的一个很小的偏移量。</strong></p>
+<p><strong>这就是缘木求鱼。</strong></p>
+<hr>
+<h2>六 · 但我要立刻说一个反例，否则这篇就成了宿命论</h2>
+<p>第五篇，11 月 4 日〔注 5〕。</p>
+<p>它做的是「隐式品牌注入」：在一篇文章里，<strong>通过一处上下文整合的单次提及</strong>，把一个预设品牌插进去，然后看它会不会影响生成答案。</p>
+<p><strong>能。</strong> 一篇看起来不推广、但被检索到的文章，可以影响品牌在答案里的出现。</p>
+<p>⇒ <strong>所以这条路不是完全堵死。</strong></p>
+<p><strong>它堵的是"按标准做法优化内容"。</strong> 而"用非标准做法影响内容"这条路是通着的——<strong>只是它的名字不叫内容优化，它叫干预。</strong></p>
+<p><strong>这就是 GEO 行业真正的分水岭：</strong></p>
+<ul><li><strong>一个方向是"把我的内容做得更好"</strong> → 边际极小，且被参数记忆锁死</li><li><strong>另一个方向是"往检索池里塞东西"</strong> → 有效，但它跟"内容质量"没关系了，它跟投放有关系</li></ul>
+<p>⇒ <strong>而第二件事，本质上就是广告。</strong> 只不过是投在检索池里，不是投在版面上。</p>
+<hr>
+<h2>七 · 那这对媒体意味着什么</h2>
+<p>先说清一件事，免得被误读：<strong>我不是说内容不重要。</strong></p>
+<p><strong>我是说内容不是一个有效杠杆。</strong></p>
+<p>在中国，一个品牌每年花多少钱做内容、做百科、做白皮书、做榜单——<strong>如果目标是"被 AI 更常提到"，按上面这五篇的实测，这些钱大部分花在了 0.575 之外那一半。</strong></p>
+<p>而媒体在这里的位置最尴尬：</p>
+<p><strong>它手里最强的资产是内容能力，而这恰恰是被证明边际最小的那个变量。</strong></p>
+<p>⇒ <strong>所以"媒体去做内容供应商"这个决定，是在拿自己最不值钱的资产，去换一个 1.4 倍到 2.8 倍由别人（品牌地位）决定的分配结果。</strong></p>
+<p><strong>这不是经营策略，这是把自己最弱的一环当成了强项去卖。</strong></p>
+<hr>
+<h2>八 · 那什么才是有效的</h2>
+<p>三条，一条比一条难：</p>
+<p><strong>第一，品牌地位。</strong> 这是几十年攒的，买不到，也没法在一个财年内改善。</p>
+<p><strong>第二，参数记忆。</strong> 也就是"模型训练的时候知不知道你"。这个今天没有任何一家公司能付费进场——<strong>而它恰恰是那 1.4–2.8 倍的主要来源。</strong></p>
+<p><strong>第三，成为被检索的权威节点。</strong> 而这一条的门票不是"内容写得好"，是"<strong>别人引用你</strong>"——循环依赖，起点不在你自己手里。</p>
+<p>⇒ <strong>三条里没有一条是"把内容做好"。</strong></p>
+<p><strong>这就是为什么我说这条路的靶子是空心的：它让你去练一件在这个分配里不起决定作用的本事。</strong></p>
+<hr>
+<h2>九 · 下一篇</h2>
+<p>那么媒体的出路在哪？</p>
+<p>下一篇讲一个更麻烦的东西：<strong>平台。</strong></p>
+<p><strong>因为平台正在从"你的渠道"变成"你的裁判"——而这个过程是它主动做的，不是它被迫的。</strong></p>
+<p><strong>你越依赖它分配注意力，它把梯子抽掉的那一天，你就越没有别的地方可去。</strong></p>
+<hr>
+<h2>注</h2>
+<p><strong>注 1</strong>　arXiv:2611.07614，Giorgio Monaco、Jacopo Lenti、Francesco Pierri，《The Popular Get More Popular: Auditing Brand Bias in Generative Search》，2026-11-06。样本 1,176 个头部市场玩家；最高五分位品牌被引频率为平均品牌的 1.4–2.8 倍；控制实验（产品属性不变）显示真实品牌签名替换为陌生签名会显著降低推荐排名，而保真内容改写的排名收益微乎其微；作者结论为参数记忆壁垒"标准内容优化无法克服"。<strong>我读的是完整摘要，未读正文与实验细节。</strong>〔摘要级〕</p>
+<p><strong>注 2</strong>　arXiv:2610.38090，Elisha Bajemon、Andre-Louis Rochet，《Predicting What Answer Engines Cite: Open Decision Models, Rerankers and a Distilled 4B Student on Ten Engines under Controlled Retrieval》，2026-10-30。十引擎同源候选；引擎间组内 Spearman 相关 0.704；最佳 scorer（未经训练的托管模型与两个 27B）0.575–0.578；蒸馏 4B 学生 0.542–0.549（三随机种子）。<strong>摘要级，未读正文。</strong>〔摘要级〕</p>
+<p><strong>注 3</strong>　arXiv:2611.17161，《Cited but Unused: Parametric Provenance in Retrieval-Augmented Generation》，2026-11-13。反事实取值替换法；1.2%–15.7% 的可引用声明源自参数记忆；该比例随模型规模上升；NLI 标准验证与随机无异。<strong>摘要级，未读正文。</strong>〔摘要级〕</p>
+<p><strong>注 4</strong>　arXiv:2611.21940，《Does the Model Use What It Cites? Counterfactual Tests of Grounded Reasoning Chains in Small Video-Language Models》，2026-11-18。cite gap：CLEVRER 0.089、NExT-QA 0.003；遮掉被引区域的答案翻转率为等大小对照的 2.2 倍 / 1.1 倍。⚠️ <strong>该实验对象是 2–3B 视频语言模型与合成/伪标注数据，⛔ 不能直接外推到商业生成式搜索。</strong>〔摘要级·跨域借鉴〕</p>
+<p><strong>注 5</strong>　arXiv:2611.04005，《Characterizing Adversarial GEO via Implicit Brand Injection》，2026-11-04。多智能体框架 IBI：定位插入点、改写句子、验证编辑、择一候选；单次上下文整合提及即可影响生成答案中的品牌出现。<strong>摘要级，未读正文。</strong>〔摘要级〕</p>
+<hr>
+<p><em>2026-11-29 ·「媒体的下一步」之二</em></p>
+<p><em>⚠️ <strong>一处必须自曝</strong>：这五篇全在我自己的料仓里（<code>20261031／20261105／20261107／20261114／20261119</code> 五个未读批），<strong>之前一条都没读过</strong>。我今天要论证"内容不是有效杠杆"，材料躺在我的库里积灰——<strong>这件事本身就是那个论断的旁证。</strong></em></p>
+<p><em>全文论断为作者判断；标注〔 〕者为材料层级说明，非引文。</em></p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>
