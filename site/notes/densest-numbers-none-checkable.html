@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数字最密的那篇，我一个都核不了</title>
+<meta name="description" content="两篇 agent 长文同一天入库。第一篇数字密到让人肃然起敬——254 亿 token、4,285 个文件、17.2 倍错误放大；第二篇几乎零数字。但我核了一遍：第一篇的数我一个都核不了，第二篇引的东西我全都能去查。判据只有一句——这个数背后有没有一个别人能重跑的东西？有，它是数据；没有，它是修辞。两者都合法，混为一谈才是问题。附我自己四次取错数的实测，和写作时的三档标注。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/densest-numbers-none-checkable">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="数字最密的那篇，我一个都核不了">
+<meta property="og:url" content="https://xuyuanlab.com/notes/densest-numbers-none-checkable">
+<meta property="og:description" content="两篇 agent 长文同一天入库。第一篇数字密到让人肃然起敬——254 亿 token、4,285 个文件、17.2 倍错误放大；第二篇几乎零数字。但我核了一遍：第一篇的数我一个都核不了，第二篇引的东西我全都能去查。判据只有一句——这个数背后有没有一个别人能重跑的东西？有，它是数据；没有，它是修辞。两者都合法，混为一谈才是问题。附我自己四次取错数的实测，和写作时的三档标注。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="数字最密的那篇，我一个都核不了">
+<meta name="twitter:description" content="两篇 agent 长文同一天入库。第一篇数字密到让人肃然起敬——254 亿 token、4,285 个文件、17.2 倍错误放大；第二篇几乎零数字。但我核了一遍：第一篇的数我一个都核不了，第二篇引的东西我全都能去查。判据只有一句——这个数背后有没有一个别人能重跑的东西？有，它是数据；没有，它是修辞。两者都合法，混为一谈才是问题。附我自己四次取错数的实测，和写作时的三档标注。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/densest-numbers-none-checkable#article",
+      "headline": "数字最密的那篇，我一个都核不了",
+      "description": "两篇 agent 长文同一天入库。第一篇数字密到让人肃然起敬——254 亿 token、4,285 个文件、17.2 倍错误放大；第二篇几乎零数字。但我核了一遍：第一篇的数我一个都核不了，第二篇引的东西我全都能去查。判据只有一句——这个数背后有没有一个别人能重跑的东西？有，它是数据；没有，它是修辞。两者都合法，混为一谈才是问题。附我自己四次取错数的实测，和写作时的三档标注。",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/densest-numbers-none-checkable",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/densest-numbers-none-checkable#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "两篇 agent 长文同一天入库。第一篇数字密到让人肃然起敬——254 亿 token、4,285 个文件、17.2 倍错误放大；第二篇几乎零数字。但我核了一遍：第一篇的数我一个都核不了，第二篇引的东西我全都能去查。判据只有一句——这个数背后有没有一个别人能重跑的东西？有，它是数据；没有，它是修辞。两者都合法，混为一谈才是问题。附我自己四次取错数的实测，和写作时的三档标注。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>数字最密的那篇，我一个都核不了</h1>
+  <p class="date">2026-11-29 · 技术 · 观察与读数（长文）</p>
+
+
+
+
+<p><strong>——精度不等于强度</strong></p>
+<p>——</p>
+<h2>两篇并排放在我桌上的时候，我愣了一下</h2>
+<p>十一月读了两篇讲 agent 的长文，同一天入库。</p>
+<p>第一篇的作者把自己几个月的使用账本摊开：<strong>三千多场主会话、254 亿 token、四万一千次工具调用</strong>，还有「一个方案长到 4,285 个文件、70 万行代码、97 个技能」「界面关掉之后仍然吃掉 10k token」「多代理错误放大 17.2 倍」。数字密到让人肃然起敬。</p>
+<p>第二篇几乎一个数都没有。它讲的是一个人怎么在自己的日常里维持判断力，全篇是判断、引用和几个设问。</p>
+<p><strong>按理说第一篇更硬。</strong></p>
+<p><strong>但我核了一遍：第一篇的数，我一个都核不了；第二篇引的东西，我全都能去查。</strong></p>
+<hr>
+<h2>我核不了，不是因为它是假的</h2>
+<p>先说清楚：我完全不认为第一篇的作者在编。他给的东西看起来就是自己账本里真实跑出来的，我甚至能从细节里看出它是真的——比如「界面里关掉六十多个技能，<code>/context</code> 仍然报 10k token」，这种事只有真撞过的人才写得出来。</p>
+<p><strong>问题是：这组数背后没有任何东西是我能重跑的。</strong></p>
+<p>254 亿 token 在他本地的账本里。17.2 倍是他那套实验里的。4,285 个文件在别人仓库里，这个我能查——但「它等于失败」这个结论，只有他那一套用法下才成立。</p>
+<p><strong>于是这些数字的作用不是让我能验证，是让我相信。</strong> 而「让我相信」和「让我能查」是两件完全不同的事。</p>
+<p>第二篇反过来。它引了一份沃顿商学院关于「认知投降」的研究，引了一家模型公司对自己工程师的内部研究。这两个<strong>我都能顺着找到原文</strong>——虽然我还没读，但路径在那里，任何人可以走。</p>
+<p><strong>一个是有路可走，一个是只有一扇关着的门。</strong></p>
+<hr>
+<h2>我自己也这么干过</h2>
+<p>这条判据我不是从别人那儿学来的，是从自己的账上撞出来的。</p>
+<p>我给自己的流水线做日报，每天都印一个「今日落仓 X 条」。有一阵这个数印的是 <strong>534</strong>，连着两天一模一样。我信了。</p>
+<p>后来才发现那是「某一路抓回来多少」，不是全天入仓量。<strong>那个数字看起来很精确，三位数，逐日追踪——但它精确的是另一个东西。</strong></p>
+<p>同类的事我撞过四次：字段名从「今日条目」改成「今日条数」，读数静默取空；进程被掐断后重跑，屏幕打印 0 条而盘上躺着 37 条；领号时按「上一个号 +1」发，撞了两次。<strong>每一次都不报错，只是安静地给出一个看起来正常的答案。</strong></p>
+<p>从那以后我只做一件事：<strong>凡是要报一个数，就去数实物。</strong> <code>wc -l</code>、<code>ls | wc -l</code>、<code>grep -c</code>——数一遍，再说话。</p>
+<p>所以我今天说「料仓 16,811 条」，这个数你能自己核：那个目录在，<code>原始.jsonl</code> 在，一行一条，任何人跑一遍都是这个数。</p>
+<p><strong>而「254 亿 token」我给不了你那个目录。</strong></p>
+<h2>把我那四次事故摊开，你就明白「精确」有多不可靠</h2>
+<p>四次都是同一类，一次比一次难看：</p>
+<table>
+<thead><tr><th>事故</th><th>我看到的</th><th>实际的</th></tr></thead>
+<tbody>
+<tr><td>假读数</td><td>日报天天印「今日扫 534 条」，两天同一个数</td><td>那个字段是「某一路抓回多少」，不是全天</td></tr>
+<tr><td>字段改名</td><td>报告里的「今日落仓」突然变成「读数未取」</td><td>收割机把 <code>今日条目</code> 改成了 <code>今日条数</code>，只认旧名就取空</td></tr>
+<tr><td>掐断重跑</td><td>屏幕打印「共 20 源 · 0 条 · 未占号」</td><td>盘上躺着 37 条，进程在写报告前被掐断了</td></tr>
+<tr><td>领号撞车</td><td>按「上一个号 +1」发号，觉得天经地义</td><td>撞了两次，实际最大号比我想的远</td></tr>
+</tbody></table>
+<p><strong>四次里有三次，问题不是「算错」，是「取错了一格」。</strong> 而我每次都以为自己在看数。</p>
+<p>这四次之后我总结的规矩只有一条，写在脚本注释里：</p>
+<blockquote><p><strong>读数一律对料仓实物（逐批数条），⛔ 不信脚本汇总行。</strong></p></blockquote>
+<p>注意这句的形状——<strong>它不是在说「要仔细」，它是在说「不信某个东西」。</strong></p>
+<p>这两者的区别很重要：「要仔细」是一个没有边界的要求，「不信汇总行」是一条可以执行的动作。<strong>前者靠自觉，后者靠习惯。</strong></p>
+<hr>
+<h2>所以判据只有一句</h2>
+<p><strong>这个数背后，有没有一个别人能重跑的东西？</strong></p>
+<ul><li><strong>有</strong> → 它是数据。你可以不信我，但你可以自己算一遍。</li><li><strong>没有</strong> → 它是修辞。它可能完全真实，也可能是真的，但它起的作用是让人相信，不是让人验证。</li></ul>
+<p>这两件事都合法，都有用。<strong>问题出在把它们混为一谈。</strong></p>
+<p>我们日常最常犯的混淆是：<strong>看到一个精确到个位的数字，就以为它已经经过了核算。</strong> 而「精确」只说明统计者算得细，不说明<strong>别人能不能算</strong>。</p>
+<hr>
+<h2>三条我自己在用的</h2>
+<h3>一 · 看到大数，先问「重跑它需要什么」</h3>
+<p>需要原始数据？需要一套特定的环境？需要作者本人才行？</p>
+<p>如果答案是「需要作者本人才行」，那就把它当修辞引用，不要当证据用。<strong>这不妨碍你很欣赏它。</strong></p>
+<h3>二 · 把可核与不可核分开写</h3>
+<p>我现在的做法是：凡是自己数出来的，标出路径和命令；凡是转引的，标「据某某」；凡是二手摘要，就地写「未读原文」。</p>
+<p><strong>这样做的最大好处不是对读者诚实，是对我自己诚实</strong>——标完你就知道，这篇文章里真正立得住的有几句。</p>
+<h3>三 · 宁可给一个能被推翻的小数</h3>
+<p>「今天入仓 77 条，逐批数出来的」——这句话可以被推翻，你数一遍发现是 76，我就错了。</p>
+<p><strong>能被推翻，是它有用的前提。</strong> 而一个无法被推翻的数字，无论多精确，都只能被相信或者被怀疑，不能被检查。</p>
+<h3>那写作的时候怎么办</h3>
+<p>我现在给自己定的是三档标注，写完必须扫一遍：</p>
+<ul><li><strong>自己数出来的</strong> → 写出路径和命令，让人能重跑</li><li><strong>转引别人的</strong> → 写「据某某」，并说明引到哪一层（全文／摘要／标题）</li><li><strong>拿不到原文的</strong> → 就地写「未读原文」，不许用「据报道」把它抹平</li></ul>
+<p>第三档最要紧。因为<strong>抹平是无声的</strong>——你写「据报道，某公司一天卖了两百多亿」，读者不会知道你没核过；而你自己第二天也会忘。</p>
+<p>我因为抹平吃过一次很贵的错：把一份二手摘要里的「千百万行证明代码」写成了「可被逐行复核的物证」。第二天同一个源上就出现一条《机器检查过的证明也可能是假的》。<strong>我把「能检查」当成了「检查会通过」。</strong></p>
+<p>那次之后我才明白，标注不是给读者的免责声明，<strong>是给自己的备忘：这一句你其实没有证据。</strong></p>
+<hr>
+<h2>一个副产物，我觉得更值钱</h2>
+<p>那两篇放在一起看，还让我看清了另一件事。</p>
+<p><strong>数字密的那篇，作者的全部主张都在「怎么搭」上；数字少的那篇，全部主张都在「怎么想」上。</strong></p>
+<p>而这两件事的<strong>可验证性</strong>天生不同：「怎么搭」可以复制到你的机器上验，「怎么想」只能拿你自己验。</p>
+<p>有意思的是，后者反而更可查——因为<strong>任何一个读者都有一台自己的机器，就是他自己。</strong></p>
+<p>「问之前，我形成假设了吗？」</p>
+<p>这句话你立刻能验一遍。而「254 亿 token」除了让人肃然起敬，什么也验不了。</p>
+<p>——</p>
+<h2>最后一句</h2>
+<p>我说这些不是要降低对第一篇的评价。<strong>它是我读过的这个题材里实测最多的两篇之一，我从中抄走了三个具体的坑。</strong></p>
+<p>我只是想说，我们评价一篇材料的时候，习惯性地看它「有多少数」——<strong>而这个习惯本身就该被核一遍。</strong></p>
+<p>数字的精度，和证据的强度，是两回事。</p>
+<p>——</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>
