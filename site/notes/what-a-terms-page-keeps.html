@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta 删掉「训练」、留下「开发」：改的是措辞，权限没动</title>
+<meta name="description" content="一份平台条款在两个月里改了四次——改措辞、改说法、改日期、承诺过程——而不动那句真正要命的内容。Meta 那套商业条款给了一个完整标本：删掉「train」，把用途缩到「广告与商业产品」，而法律专家指出「商业产品」不是有定义的术语，而留下的「develop」足够宽，可以涵盖训练。同一份条款，从首报到撤回，没有任何一版写过「尊重 robots.txt」。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/what-a-terms-page-keeps">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Meta 删掉「训练」、留下「开发」：改的是措辞，权限没动">
+<meta property="og:url" content="https://xuyuanlab.com/notes/what-a-terms-page-keeps">
+<meta property="og:description" content="一份平台条款在两个月里改了四次——改措辞、改说法、改日期、承诺过程——而不动那句真正要命的内容。Meta 那套商业条款给了一个完整标本：删掉「train」，把用途缩到「广告与商业产品」，而法律专家指出「商业产品」不是有定义的术语，而留下的「develop」足够宽，可以涵盖训练。同一份条款，从首报到撤回，没有任何一版写过「尊重 robots.txt」。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meta 删掉「训练」、留下「开发」：改的是措辞，权限没动">
+<meta name="twitter:description" content="一份平台条款在两个月里改了四次——改措辞、改说法、改日期、承诺过程——而不动那句真正要命的内容。Meta 那套商业条款给了一个完整标本：删掉「train」，把用途缩到「广告与商业产品」，而法律专家指出「商业产品」不是有定义的术语，而留下的「develop」足够宽，可以涵盖训练。同一份条款，从首报到撤回，没有任何一版写过「尊重 robots.txt」。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/what-a-terms-page-keeps#article",
+      "headline": "Meta 删掉「训练」、留下「开发」：改的是措辞，权限没动",
+      "description": "一份平台条款在两个月里改了四次——改措辞、改说法、改日期、承诺过程——而不动那句真正要命的内容。Meta 那套商业条款给了一个完整标本：删掉「train」，把用途缩到「广告与商业产品」，而法律专家指出「商业产品」不是有定义的术语，而留下的「develop」足够宽，可以涵盖训练。同一份条款，从首报到撤回，没有任何一版写过「尊重 robots.txt」。",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/what-a-terms-page-keeps",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/what-a-terms-page-keeps#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "一份平台条款在两个月里改了四次——改措辞、改说法、改日期、承诺过程——而不动那句真正要命的内容。Meta 那套商业条款给了一个完整标本：删掉「train」，把用途缩到「广告与商业产品」，而法律专家指出「商业产品」不是有定义的术语，而留下的「develop」足够宽，可以涵盖训练。同一份条款，从首报到撤回，没有任何一版写过「尊重 robots.txt」。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>Meta 删掉「训练」、留下「开发」：改的是措辞，权限没动</h1>
+  <p class="date">2026-12-01 · 媒体 · 平台条款</p>
+
+
+<p class="src">媒体观察 · 平台条款怎么读 ｜ 源：Nieman Lab 六篇报道＋两份公开信与致函的转述，见文末注</p>
+
+<p>m_d5 · 媒体观察稿 · 2026-12-01</p>
+<p>命题：一份平台条款可以在两个月里改四次——改措辞、改说法、改日期、承诺过程——而不动那句真正要命的内容。Meta 那套商业条款给了一个完整标本：10 月 16 日它删掉了 "train"，把用途缩到"广告与商业产品"；而法律专家指出，"商业产品"不是有定义的术语，而"开发"这个被留下的动词足够宽，可以涵盖"训练"。同一份条款，从首报到撤回，没有任何一版写入过"尊重 robots.txt"的措辞，而发言人反复说"这一直是事实"。这篇给一套读条款的方法：四问，每一问都能当场判断。</p>
+<hr>
+<h2>一 · 先说这四步棋</h2>
+<p>2026 年 10 月，一份商业条款在两周多里走完了四步。按时间排：</p>
+<p>第一步，改措辞。 10 月 15 日，Nieman Lab 首报：新条款将允许大规模抓取与 Facebook、Instagram、WhatsApp、Threads 商业账号"相关联"的网站，10 月 30 日生效，没有退出选项〔注 1〕。次日（10 月 16 日），Meta 删掉了条款里的 "train" 一词，并把未来抓取内容的用途限制为"广告与商业产品"〔注 2〕。</p>
+<p>第二步，改说法。 10 月 17 日，发言人解释修订原因：「在最初条款合并时，robots.txt 偏好被尊重这一点并不清楚……新闻网站与所有其他内容所有者一样，仍然可以通过 robots.txt 标记禁用爬虫。这一直是事实，并且没有改变。」〔注 2〕</p>
+<p>第三步，改日期。 10 月 26 日，生效日推迟到 11 月 20 日，理由是"要解释什么在变、什么没变"〔注 3〕。</p>
+<p>第四步，承诺过程。 10 月 28 日，公司宣布将在实施前与新闻业领袖完成「一次全面咨询」，即使这意味着再次推迟〔注 4〕。</p>
+<p>四步里，条款文本只在第一步被动过。 而抓取范围、robots.txt 是否受尊重，一个字都没改。</p>
+<hr>
+<h2>二 · 而那一处被改的词，恰好是最关键的一处</h2>
+<p>为什么"删掉 train"这件事值得单独看？因为它是"这是不是一份 AI 训练授权"的唯一线索。</p>
+<p>首报那篇写得很清楚：条款明确说 Meta 可用从关联网站收集的内容去「train」Meta 产品，而条款别处把「AI at Meta」列为这些产品之一〔注 1〕。</p>
+<p>也就是说：这不是从行为推断出来的，是写着的。</p>
+<p>关键是要看条款原文那句话。 授权范围写的是：使用自动化软件（web scrapers、bots、robots、spiders、crawlers、user agents）并创建测试凭证，以访问、索引、缓存、分析、收集、检索或爬取……而用途那句是：</p>
+<blockquote><p>Meta 可将这些域名、网页或 URL 的任何内容用于提供、开发、改进、研究、训练……〔注 1〕</p></blockquote>
+<p>删词之后，剩下的那句是什么？</p>
+<p>一位媒体与知识产权律师的拆解，我认为是这一整轮里最值得抄的一句：</p>
+<blockquote><p>「我认为出版商应当继续担心。修订版仍允许 Meta 使用那些被抓内容去开发任何『商业产品』。而那似乎不是一个有定义的术语，并且想必 Meta 正在开发 AI 商业产品。我认为『开发』足够宽，可以涵盖『训练』。」〔注 2〕</p></blockquote>
+<p>⇒ 删掉的是"训练"这个动词，留下的是"开发"这个更宽的动词。 ⇒ 删掉的是可被指认的用途，留下的是没有定义的类别——而 Meta 自己列举的商业产品示例是 ads、Meta Business Tools、Meta Business Suite〔注 2〕。</p>
+<hr>
+<h2>三 · 第二处：只有口头保证，没有条款文字</h2>
+<p>这一处更简单，也更值得记住。</p>
+<p>首报之后，各家报道反复核对同一件事：条款里有没有"尊重 robots.txt"的措辞。</p>
+<p>结论是：没有。没有任何版本的条款包含关于尊重 robots.txt 偏好的措辞。〔注 2–注 4〕</p>
+<p>而对方的说法是"这一直是事实"。 这两句话可以同时成立——"我们一直尊重" 和 "条款里没写" 并不矛盾。</p>
+<p>而一位美国参议员把这层窗户纸捅破了：</p>
+<blockquote><p>「Meta 关于不会凌驾于 robots.txt 文件（这些是自愿的服务器标记）之上的口头保证，似乎并不构成可强制执行的法律保护。」</p><p>「如果不在最新合同条款中写入具体措辞、把尊重 robots.txt 信号的政策编纂成文，用户就缺少任何可靠手段来保护自己的内容。」〔注 5〕</p></blockquote>
+<p>⇒ 一句话：robots.txt 是自愿的服务器标记；所以"我们尊重它"如果不写进条款，就只是态度。</p>
+<hr>
+<h2>四 · 第三处：行业协会没有停在"反对"</h2>
+<p>这一点我认为最值得学。</p>
+<p>美国最大的新闻出版行业协会（代表 2,000 多家美国出版商）发了一封致 CEO 的公开信，要求撤回条款〔注 6〕。但它没有停在"我们反对"。它把反对翻译成了四个必须回答的问题：</p>
+<ol><li>Meta 想用被抓内容在哪几个具体产品、做哪几种具体用途</li><li>出版商如何能单独 opt-in（与"获取 Meta 商业产品访问权"分离）</li><li>将使用哪些具体的爬虫、抓取器、机器人</li><li>Meta 如何确保出版商的 robots.txt、注册墙等被尊重〔注 6〕</li></ol>
+<p>信里那两句也够硬：</p>
+<blockquote><p>「新闻出版商将被强制提供其宝贵的新闻，用以支持那些可能被用于与它们争夺读者和广告商的产品开发——在胁迫之下，且没有补偿。」</p><p>「仅因为使用一个 Meta 商业账号，就要求出版商授予对其网站（连带其用户发布内容）的无限制访问权，以供 Meta 开发自己的商业产品，这完全不合理。」〔注 6〕</p></blockquote>
+<p>⇒ 把"立场之争"改成"规格之争"：立场可以拖，规格必须写。 而它能这么问，前提是手里有 2,000 多家出版商——分母。</p>
+<hr>
+<h2>五 · 所以读一份条款，我建议四问</h2>
+<p>这套问法不是理论，是上面这件事里被逼出来的。每一问都能当场判断，不需要法律训练。</p>
+<p>第一问：被删掉的那个词，由什么词顶上？ 删 "train" 留 "develop"——看留下的动词够不够宽。如果宽到能覆盖被删的那个，那次"让步"在实质上没有发生。</p>
+<p>第二问：关键承诺是写在条款里，还是只在发言人的嘴里？ 一件判断标准很朴素：能不能指着某一版文本说"这里写了"。如果不能，那它就是一个态度。</p>
+<p>第三问：那些"没有定义"的词，实际管到哪里？ "商业产品"没有定义——而对方的商业产品清单里有广告、有商业工具套件，而这些恰好是 AI 产品会长出来的地方。一个没有定义的词，等于一片没有围栏的地。</p>
+<p>第四问：改的是文本、说法、日期，还是过程？ 这四样里只有第一样动实质。当一家公司连续用后三样回应时，可以合理推测它不打算动第一样。</p>
+<hr>
+<h2>六 · 而我必须承认一个取证上的失败</h2>
+<p>这一篇所有条款文字，都是从报道里转引的——我自己去取过原文，三条路全不通：</p>
+<table>
+<thead><tr><th>路径</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>直连条款预览页</td><td>200，但 419 KB 全是登录／错误页（<code>robots.txt</code> 0 命中、<code>automated software</code> 0 命中）</td></tr>
+<tr><td>经读者代理</td><td>返回「需要 CAPTCHA」＋"页面暂不可用"</td></tr>
+<tr><td>Wayback 快照（存在，2026-11-02 抓取）</td><td>能取到 57 KB，但只是 JS 外壳，条款正文 0 命中</td></tr>
+</tbody></table>
+<p>⇒ 结论要如实写：这份条款在撤回之后，已经从公开可访问面上消失了。</p>
+<p>所以我引的是"转引"，不是"原文"。 这恰好是我们一直在批评的那种引用方式，所以必须自己先认：⛔ 这篇不能声称"我核过条款"。</p>
+<p>而它给了一条规程：<strong>条款类材料，必须在事件发生时立刻抓取并本地存档。</strong> 这不是别人家的教训。</p>
+<hr>
+<h2>七 · 边界</h2>
+<ul><li>六份材料全部是 Nieman Lab 的报道与转述，条款原文我三条路都没取到（见第六节）。所有条款文字均为转引。</li><li>"没有任何版本包含尊重 robots.txt 的措辞" 这一句，是报道方的核查结论，我无法独立复核。</li><li>"撤回" 这件事发生在 11 月，此后条款不可访问；我的材料止于 10 月 28 日那一步。</li><li>那封行业协会公开信与参议员致函，我读到的都是报道转述，未见信函原件；参议员致函我提到过要求 11 月 2 日前回复，也只到转述层。</li><li>第五节的四问是我的方法，不是任何一方的标准。 它在这件事上行得通，不保证在别的条款上也行得通。</li></ul>
+<hr>
+<h2>注</h2>
+<p><strong>注 1</strong>　Nieman Lab，2026-10-15，《法律专家称 Meta 的新商业条款将允许抓取新闻网站》。含：条款将于 10 月 30 日生效、无退出选项；"相关联"网站的范围；三位法律专家应请求审阅；条款明确写入可"train"Meta 产品、且把「AI at Meta」列为这些产品之一；抓取授权段落原文（automated software / index / cache / analyze / collect / retrieve / crawl，以及"用于提供、开发、改进、研究、训练"）。〔二手·首报，条款引文为转引〕</p>
+<p><strong>注 2</strong>　Nieman Lab，2026-10-17，《法律专家警告：尽管措辞变了，Meta 新条款仍授予宽泛抓取权限》。含：10 月 16 日删去 "train"、用途缩至"广告与商业产品"；发言人"robots.txt 偏好被尊重这一点并不清楚……这一直是事实，并且没有改变"；条款中未加入任何关于尊重 robots.txt 偏好的具体措辞；律师原话「"开发"足够宽，可以涵盖"训练"」；Meta 列举的商业产品示例（ads／Meta Business Tools／Meta Business Suite）。〔二手，律师引语为转述〕</p>
+<p><strong>注 3</strong>　Nieman Lab，2026-10-26，《Meta 推迟生效日，法律专家仍存疑》。含：生效日推迟至 11 月 20 日；发言人关于"解释什么在变、什么没变——包括如何使用网络爬虫，以及内容所有者仍可通过 robots.txt 表达偏好"的表述；截至 10 月 23 日除生效日外无其他更改；没有任何版本的条款包含关于尊重 robots.txt 偏好的措辞。〔二手，报道方核查〕</p>
+<p><strong>注 4</strong>　Nieman Lab，2026-10-28，《Meta 承诺在定稿前咨询出版商》。含：通信副总裁在 X 上宣布将完成「一次全面咨询」、即使这意味着再次推迟；原话「我们听到了出版商的反馈……不打算在没有与行业团体和领袖进行全面咨询的情况下做出政策变更」「预计这次咨询可能延伸到 11 月 20 日之后」；Nieman 追问"计划咨询哪些团体与领袖"，Meta 未答。〔二手，社媒原话转述〕</p>
+<p><strong>注 5</strong>　Nieman Lab，2026-10-27，加州参议员 Adam Schiff 致 Meta 首席执行官函（报道转述）。含：「强迫出版商在"交出站外知识产权"与"放弃一条主要的公共传播渠道"之间做选择，是对 Meta 作为拥有消费者关键接触渠道的强大平台之权力的严重滥用」；「Meta 不得通过单方面把细则塞进服务条款，来使联邦知识产权保护与公平市场竞争失效」；「口头保证……似乎并不构成可强制执行的法律保护」；以及要求提供"付费墙与 robots.txt 协议这类外部技术边界将被完全尊重"的明确保证。⚠️ 未见信函原件。〔二手·致函转述〕</p>
+<p><strong>注 6</strong>　Nieman Lab，2026-10-22，《出版商施压 Meta 撤回新条款》。含：News/Media Alliance（代表 2,000 多家美国出版商）主席兼 CEO 致 CEO 公开信、要求撤回并"与协会及出版商讨论未来变更"；信中「新闻出版商将被强制提供其宝贵的新闻……在胁迫之下，且没有补偿」「这完全不合理」两句；以及四条议题（具体产品与用途／如何单独 opt-in／哪些具体爬虫／如何确保 robots.txt 与注册墙被尊重）。⚠️ 未见公开信原件。〔二手·公开信转述〕</p>
+<hr>
+<p><em>2026-12-01 · m_d5 · 全文论断为作者判断；标注〔 〕者为材料层级说明，非引文。本篇所有条款文字均为转引，条款原文三条取径全部失败——这一失败已写在正文第六节，不藏。</em></p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>

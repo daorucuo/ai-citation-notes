@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八位普利策奖得主都在用 AI 做同一件事：读，而不是写</title>
+<meta name="description" content="今年破纪录的八位普利策奖得主向评委披露了使用 AI，用途高度一致：整理、摘要、分析、翻译。另一头，一个做了十天全 AI 频道的人给出的结论是省了时间但救不了品味；而一个两年随机实验里，学生试了 AI 导师，然后拒绝被提问。四份材料指向同一条分工：用它去读、去对、去比，而不是用它去写、去产、去交。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/read-not-write">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="八位普利策奖得主都在用 AI 做同一件事：读，而不是写">
+<meta property="og:url" content="https://xuyuanlab.com/notes/read-not-write">
+<meta property="og:description" content="今年破纪录的八位普利策奖得主向评委披露了使用 AI，用途高度一致：整理、摘要、分析、翻译。另一头，一个做了十天全 AI 频道的人给出的结论是省了时间但救不了品味；而一个两年随机实验里，学生试了 AI 导师，然后拒绝被提问。四份材料指向同一条分工：用它去读、去对、去比，而不是用它去写、去产、去交。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="八位普利策奖得主都在用 AI 做同一件事：读，而不是写">
+<meta name="twitter:description" content="今年破纪录的八位普利策奖得主向评委披露了使用 AI，用途高度一致：整理、摘要、分析、翻译。另一头，一个做了十天全 AI 频道的人给出的结论是省了时间但救不了品味；而一个两年随机实验里，学生试了 AI 导师，然后拒绝被提问。四份材料指向同一条分工：用它去读、去对、去比，而不是用它去写、去产、去交。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/read-not-write#article",
+      "headline": "八位普利策奖得主都在用 AI 做同一件事：读，而不是写",
+      "description": "今年破纪录的八位普利策奖得主向评委披露了使用 AI，用途高度一致：整理、摘要、分析、翻译。另一头，一个做了十天全 AI 频道的人给出的结论是省了时间但救不了品味；而一个两年随机实验里，学生试了 AI 导师，然后拒绝被提问。四份材料指向同一条分工：用它去读、去对、去比，而不是用它去写、去产、去交。",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/read-not-write",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/read-not-write#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "今年破纪录的八位普利策奖得主向评委披露了使用 AI，用途高度一致：整理、摘要、分析、翻译。另一头，一个做了十天全 AI 频道的人给出的结论是省了时间但救不了品味；而一个两年随机实验里，学生试了 AI 导师，然后拒绝被提问。四份材料指向同一条分工：用它去读、去对、去比，而不是用它去写、去产、去交。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>八位普利策奖得主都在用 AI 做同一件事：读，而不是写</h1>
+  <p class="date">2026-12-01 · 技术 · 人机分工</p>
+
+
+<p class="src">技术观察 · 人机分工 ｜ 源：一份论坛报道＋一份个人实测＋一份随机实验报道，见文末注</p>
+
+<p>t_d4 · 技术观察稿 · 2026-12-01</p>
+<p>命题：今年破纪录的八位普利策奖得主向评委披露了使用 AI，而用途高度一致——整理、摘要、分析、翻译。时报的设计编辑把这件事说得更直白：AI 最有用的部分是能理解图像和文本，而不是生成它们。另一头，一个做了十天全 AI 频道的人给出的结论是"AI 能帮你省时间，但救不了品味"；而一个两年随机实验里，学生试了 AI 导师，然后拒绝被提问。四份材料指向同一条分工：用它去读、去对、去比，而不是用它去写、去产、去交。</p>
+<hr>
+<h2>一 · 先看行业里最不信"一键生成"的那批人在做什么</h2>
+<p>2026 年，一件不太起眼但很说明问题的事：破纪录的八位普利策奖得主，向评委披露了使用 AI。〔注 1〕</p>
+<p>披露出来的用途高度一致：整理、摘要、分析、翻译大量文档。</p>
+<p>没有一条是"替我写"。</p>
+<p>其中一篇获奖报道做的是一件事：审计 SEC 对加密货币的诉讼，以显示第二届特朗普政府时期执法减弱。</p>
+<p>这类报道的工作量主要不在写，而在把成堆的文件读完、对上、找出模式。而它由大语言模型辅助。〔注 1〕</p>
+<p>时报 AI 举措的高级设计编辑在那场论坛上把这件事说得更准：</p>
+<blockquote><p>「在时报我们不做『机器人播新闻』，而是很多种不同的 AI 采纳方式——让我们的工作更高效、更有效，能做那些本来极难做到的事。」</p><p>「AI 最有用的部分，常常是它能理解图像、理解文本，而不是生成它们。」〔注 1〕</p></blockquote>
+<p>⇒ 这句话是本篇的骨头：最有用的是"理解"，不是"生成"。</p>
+<hr>
+<h2>二 · 而限制清单，恰好长在"生成"这一侧</h2>
+<p>同一场论坛上，限制也被反复提起：</p>
+<ul><li>大模型持续的幻觉问题</li><li>对 vibe coding 出错的担忧</li><li>AI token 成本累积带来的预算约束〔注 1〕</li></ul>
+<p>注意这三条各自的落点：</p>
+<ul><li>幻觉——出现在生成（它说出一个不存在的东西）</li><li>vibe coding 出错——出现在生成（代码写出来了，但不对）</li><li>token 成本——出现在生成（每多产出一次，就多花一次钱）</li></ul>
+<p>⇒ 而"读"这一侧几乎没有这三类抱怨。 没有人抱怨"AI 把我这份文件读错了"——因为读的结果可以被对照：原文在那儿，你随时能回去看。</p>
+<p>这一条可以升级成判据：<strong>凡是能被原文对照的用途，AI 的风险低；凡是产出新东西的用途，AI 的风险高。</strong> 因为前者有分母，后者没有。</p>
+<hr>
+<h2>三 · 十天全 AI 频道的结论：省了时间，救不了品味</h2>
+<p>另一头是一个人的实测。</p>
+<p>他做了个完全由 AI 制作的 YouTube 频道——配音、画面全 AI，主打短视频——然后观察了十天。</p>
+<p>他的结论写得很不客气：</p>
+<blockquote><p>「如果你只是随便生成，不打磨、不筛选、不花点钱买高质量模型，那么产出十个、百个视频也没用——做出来的内容大概率是垃圾，没人会看。AI 能帮你省时间，但救不了品味。」〔注 2〕</p></blockquote>
+<p>"救不了品味"这四个字值得拆一下。</p>
+<p><strong>品味在这里不是审美情趣，是筛选</strong>：在一百个产出里判断哪一个能用、哪一个必须扔掉。 而这件事机器不替你做——它只负责把一百个都做出来。</p>
+<p>⇒ 所以"AI 省了时间"这句话，后半截是：它把节省下来的时间，转到了筛选那一端。如果你不做筛选，省下来的时间就不存在，只是把垃圾产量提高了。</p>
+<hr>
+<h2>四 · 而"被提问"这件事，比"给答案"更难卖</h2>
+<p>第三份材料来自一个非常干净的实验。</p>
+<p>多伦多大学两位研究者，在田纳西州 18 所中学跟了两年，随机分配：一部分学生用 Khan Academy 且有一个"苏格拉底式"的 AI 导师 Khanmigo 可用——它的设计是不给答案，只给提示、只提问；另一部分照常做补习作业〔注 3〕。</p>
+<p>行为层的结果是这样的：</p>
+<blockquote><p>几乎所有学生一开始都试了 Khanmigo，很多人试图让它直接吐答案；当 Khanmigo 拒绝、改为提问或给提示时，学生大多就停止使用了。〔注 3〕</p></blockquote>
+<p>研究者的原话：</p>
+<blockquote><p>「我们观察学生实际是怎么用这个 AI 导师的，答案是：没怎么用。」</p><p>「为自己的困惑求助仍然是一个选择，而多数学生在多数时候拒绝了这个选择。」〔注 3〕</p></blockquote>
+<p>⇒ 这是本篇最冷的一条：一个 AI 产品越是做在"帮你想"这一侧，越难被用。 因为它要求使用者付出注意力和挫败感，而这两样东西恰恰是最贵的。</p>
+<hr>
+<h2>五 · 那 AI 到底该用在哪一环</h2>
+<p>把四份材料摆在一起，一条分工线就出来了。我把它写成四问，每一问都能当场判断。</p>
+<p>第一问：这件事有没有原文可对照？ 有 ⇒ AI 可以用，而且通常很值（整理、摘要、翻译、跨文档比对）。因为错了能发现。 没有 ⇒ 慎用（判断、立意、取舍）。因为错了发现不了。</p>
+<p>第二问：它是在减少你的输入，还是在替你产出？ 减少输入 ⇒ 好。它替你把三万字读成三百字，你自己去判断那三百字对不对。 替你产出 ⇒ 危险。你失去了判断的材料，只剩下一个结论。</p>
+<p>第三问：省下来的时间去了哪里？ 如果去了筛选与核对 ⇒ 这是真省。 如果去了"多发几条" ⇒ <strong>这不是提速，这是把产量换算成了噪声</strong>。</p>
+<p>第四问：这件事的失败形态你是否能看见？ 幻觉、vibe coding 出错——都是"看起来对"。凡是失败形态长成"看起来对"的任务，都不该由机器单独交付。</p>
+<hr>
+<h2>六 · 而"读"这件事，正在被重新定价</h2>
+<p>最后说一层结构。</p>
+<p>有一份内部数据被引用过：知识工作的基本单元，正在从"一次对话"转向"被委托的长周期任务"——</p>
+<p>法务、财务、招聘这类非技术部门，也开始把代码智能体用在自动化、数据处理、工具开发与结构化分析上〔注 4〕。</p>
+<p>这意味着什么：AI 越有用，人越要"委托"而不是"提问"。</p>
+<p>而委托一旦变长，责任就必须落到人——同一份材料自己也承认这一点："AI 执行更多任务后，结果责任仍需明确到人"〔注 4〕。</p>
+<p>⇒ 于是"读"这件事的位置变了。 过去它是准备工作（读完再动手）；现在它成了验收工作（机器做完，你读它做对没有）。</p>
+<p>而验收用的读，比准备用的读要求更高：你得知道原文长什么样、哪里可能被改、什么叫做"对上了"。</p>
+<p>⇒ 这大概就是八位普利策得主那条共同做法最深的一层含义：<strong>他们没有让 AI 替自己想，他们让 AI 替自己读得更全。</strong> 然后自己去判断。</p>
+<hr>
+<h2>七 · 边界</h2>
+<ul><li>材料层级：普利策那部分来自一场论坛报道（“八位得主披露清单”的原始件我没读）；十天实测是个人博客，一手但不可外推；Khanmigo 那份是 NBER 论文的媒体转述，我没读原文；内部数据也是二手。〔注 1–注 4〕</li></ul>
+<p>〔注 1–注 4〕</p>
+<ul><li>"八位得主"这个数是披露口径，不是使用率。 它说的是"有人主动申报了"，不能说"AI 在新闻业已普及"。</li><li>"读这一侧风险低"是我的判断，不是研究结论。 它有一个明显反例：读错了也可能看不出来（比如摘要漏掉关键限定）。⛔ 不许被引成"AI 摘要可靠"。</li><li>十天实测是一人之见，平台、题材、投入都不可复制。</li><li>第六节那段"基本单元"的内部数据，是二手转述，我未读原始发布。</li></ul>
+<hr>
+<h2>注</h2>
+<p><strong>注 1</strong>　Nieman Lab，2026-10-07，《"Uber agents"、卧底 AI 人格，以及新闻室在调查报道里用 AI 的其他方式》。</p>
+<p>含：约 150 人的 AI 与调查报道论坛（纽约时报大楼）；今年破纪录的八位普利策奖得主向评委披露使用 AI；用途为整理、摘要、分析、翻译大量文档；一篇获奖报道做了 SEC 加密诉讼审计并由大模型辅助；时报 AI 举措高级设计编辑的两句原话（"不做机器人播新闻"／"最有用的部分是能理解图像和文本，而不是生成它们"）；时报 AI Initiatives 团队九人；以及限制清单（幻觉、vibe coding 出错、token 成本累积的预算约束）。〔二手·论坛报道〕</p>
+<p><strong>注 2</strong>　Tinyfool，《我做了一个全 AI 生成 YouTube 频道，十天后我发现了这些真相》（个人博客，2025-10）。</p>
+<p>含：全 AI 制作（配音、画面）、主打短视频的实验；"如果你只是随便生成，不打磨、不筛选、不花点钱买高质量模型，那么产出十个、百个视频也没用——做出来的内容大概率是垃圾，没人会看。AI 能帮你省时间，但救不了品味。"</p>
+<p>⚠️ 个人实测、一人一频道，不可外推。〔一手·个人实测〕</p>
+<p><strong>注 3</strong>　KQED MindShift，2026-09-21，《学生没从 Khanmigo 得到答案，他们也不想要它的问题》。</p>
+<p>含：多伦多大学两位研究者；田纳西 18 所中学 2024–2026 两年；低成就学生；随机分配；Khanmigo 为"苏格拉底式"不给答案只给提示的导师（2023 年发布）；几乎所有学生一开始都试了、很多人试图让它直接吐答案、被拒绝后大多停止使用；研究者两句原话；"Khan Academy 组更好但增益不大、且不高于无 AI 助手水平"。</p>
+<p>⚠️ 论文由 NBER 于 2026 年 8 月散发，未读原文。〔二手·媒体转述 NBER 工作论文〕</p>
+<p><strong>注 4</strong>　陈杨树下，《探索 AI 时代的人机协作》。</p>
+<p>含：人机协作三层（人跟人／人跟 AI／AI 跟 AI）；引用 OpenAI 2026 年 6 月内部数据——"知识工作的基本单元，正在从一次对话转向被委托的长周期任务"；法务／财务／招聘等非技术部门开始把代码智能体用于自动化、数据处理、工具开发与结构化分析；"当每个人的能力半径都被放大，组织原有的岗位边界、协作流程、权限体系和评价方式往往调整得更慢"；"AI 执行更多任务后，结果责任仍需明确到人"。</p>
+<p>⚠️ 该内部数据为二手引用，我未读 OpenAI 原始发布。〔二手·转述〕</p>
+<hr>
+<p><em>2026-12-01 · t_d4 · 全文论断为作者判断；标注〔 〕者为材料层级说明，非引文。本篇四份材料中只有一篇是一手实测，其余为二手转述，已在注区逐条标出。</em></p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>

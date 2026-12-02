@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学生给 AI 出主意，学校给学生的回答打分</title>
+<meta name="description" content="俄亥俄州代顿一所替代学校，上学年付 72,600 美元买了一批 AI 工具，其中一个是社交情感学习聊天机器人。它的设计是示弱、求建议，而不是给答案；学生给出的建议会被按「参与度与真实性」打分，聊天记录可被学校员工、外部评估者与公司员工查看。这篇只记发生了什么：机器的机制、学生的反应、学校想拿到什么、记录能被谁看到、条款怎么写的、公司自己标称的证据是什么。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/students-advise-the-chatbot">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="学生给 AI 出主意，学校给学生的回答打分">
+<meta property="og:url" content="https://xuyuanlab.com/notes/students-advise-the-chatbot">
+<meta property="og:description" content="俄亥俄州代顿一所替代学校，上学年付 72,600 美元买了一批 AI 工具，其中一个是社交情感学习聊天机器人。它的设计是示弱、求建议，而不是给答案；学生给出的建议会被按「参与度与真实性」打分，聊天记录可被学校员工、外部评估者与公司员工查看。这篇只记发生了什么：机器的机制、学生的反应、学校想拿到什么、记录能被谁看到、条款怎么写的、公司自己标称的证据是什么。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="学生给 AI 出主意，学校给学生的回答打分">
+<meta name="twitter:description" content="俄亥俄州代顿一所替代学校，上学年付 72,600 美元买了一批 AI 工具，其中一个是社交情感学习聊天机器人。它的设计是示弱、求建议，而不是给答案；学生给出的建议会被按「参与度与真实性」打分，聊天记录可被学校员工、外部评估者与公司员工查看。这篇只记发生了什么：机器的机制、学生的反应、学校想拿到什么、记录能被谁看到、条款怎么写的、公司自己标称的证据是什么。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/students-advise-the-chatbot#article",
+      "headline": "学生给 AI 出主意，学校给学生的回答打分",
+      "description": "俄亥俄州代顿一所替代学校，上学年付 72,600 美元买了一批 AI 工具，其中一个是社交情感学习聊天机器人。它的设计是示弱、求建议，而不是给答案；学生给出的建议会被按「参与度与真实性」打分，聊天记录可被学校员工、外部评估者与公司员工查看。这篇只记发生了什么：机器的机制、学生的反应、学校想拿到什么、记录能被谁看到、条款怎么写的、公司自己标称的证据是什么。",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/students-advise-the-chatbot",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/students-advise-the-chatbot#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "俄亥俄州代顿一所替代学校，上学年付 72,600 美元买了一批 AI 工具，其中一个是社交情感学习聊天机器人。它的设计是示弱、求建议，而不是给答案；学生给出的建议会被按「参与度与真实性」打分，聊天记录可被学校员工、外部评估者与公司员工查看。这篇只记发生了什么：机器的机制、学生的反应、学校想拿到什么、记录能被谁看到、条款怎么写的、公司自己标称的证据是什么。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>学生给 AI 出主意，学校给学生的回答打分</h1>
+  <p class="date">2026-12-01 · 教育 · AI 与课堂（现象速记）</p>
+
+
+<p class="src">教育观察 · AI 进入学校之后 ｜ 源：一份 NPR 报道＋厂商官网的四份公开件，见文末注</p>
+
+<p>e_d7 · 教育观察稿 · 2026-12-01</p>
+<p>命题：俄亥俄州代顿一所替代学校，上学年向 SchoolAI 支付 72,600 美元买了一批 AI 工具，其中一个是社交情感学习聊天机器人 Jordan。它的设计是示弱、求建议，而不是给答案；学生给出的建议会被按"参与度与真实性"打分。这篇只记发生了什么——机器的机制、学生的反应、学校想拿到什么、记录能被谁看到、条款怎么写的、公司自己标称的证据是什么。结论先不给，把六件事摆出来，谁读完谁自己判断。</p>
+<hr>
+<h2>一 · 先把这个东西说清楚</h2>
+<p>地点是俄亥俄州代顿的一所替代学校。这类学校收的学生，多数本来会被停学或开除。</p>
+<p>上学年，这所学校向 edtech 公司 SchoolAI 支付了 <strong>72,600 美元</strong>，买的是一批 AI 工具，不是一个。</p>
+<p>这批工具里有一个社交情感学习聊天机器人，名字叫 <strong>Jordan</strong>〔注 1〕。</p>
+<hr>
+<h2>二 · 它怎么工作</h2>
+<p>Jordan 的设计方向和大部分教育 AI 相反。它不迎合，它示弱。</p>
+<p>NPR 到访那天，它对学生说：</p>
+<blockquote><p>「最近我总觉得这一切有什么意义？我不是在挂科，我只是不在乎了。你有过这种感觉吗？」〔注 1〕</p></blockquote>
+<p>它也不直接问学生"你感觉怎么样"。它的做法是<strong>让学生给它建议</strong>。</p>
+<p>然后，系统会按"参与度与真实性"，给学生的回答<strong>打分</strong>〔注 1〕。</p>
+<p>⇒ 三件事串起来是这样一条链：机器示弱 → 学生出主意 → 学生的回答被评分。</p>
+<hr>
+<h2>三 · 学生的反应</h2>
+<p>一个代号 K 的学生，说了两句话。这两句话是整件事里最值得记住的部分：</p>
+<blockquote><p>「Jordan 是个爱抱怨的小子，但我总会帮他。」</p></blockquote>
+<blockquote><p>「我和他建立了点关系。所以我不太把它看成电脑上的 AI。它是 Jordan——就像我在给谁发短信。」〔注 1〕</p></blockquote>
+<p>第一句里有"帮"。第二句里有"关系"。</p>
+<p>这两个词都不是校方说的，是学生自己说的。</p>
+<hr>
+<h2>四 · 学校想拿到什么</h2>
+<p>学区想验证一件事：Jordan 能不能让学生开口，谈校外的情绪与经历。</p>
+<p>他们希望这些内容对学校的治疗师和教职有用〔注 1〕。</p>
+<p>⇒ 也就是说，这台机器在学校里的位置不是"教"，是"让孩子说出来"。</p>
+<hr>
+<h2>五 · 谁能看到</h2>
+<p>按管理者的说法，家庭与学生被告知：<strong>聊天记录可能被学校员工、外部评估者与 SchoolAI 的员工查看</strong>〔注 1〕。</p>
+<p>三方的名单在这里。<strong>名单里没有家长。</strong></p>
+<p>需要说清的一点是：家长并不是没有权利的一方，而是这份告知里没有出现的一方。这两件事不一样，后面第八节会单独列一条。</p>
+<hr>
+<h2>六 · 条款里写了什么</h2>
+<p>厂商官网有四份公开件可读。下面四段是原文编号条款里的内容，不是我的概括。</p>
+<p>第一，留存没有固定上限。 数据保护附件的第 9 节写的是：数据在"不再为收集目的所需"之后，<strong>自学区的书面请求起 ninety (90) 天内</strong>删除；协议终止或到期时安全删除〔注 3〕。</p>
+<p>也就是说，触发删除的是"请求"，不是"到期"。</p>
+<p>第二，删除删不到"去标识数据"。 第 10 节允许 SchoolAI 创建并共享 De-Identified Data。学区要求删除时，删的是客户个人信息；去标识的那一份不在这一节的范围里〔注 3〕。</p>
+<p>第三，厂商自己扮演 FERPA 下的"学校官员"。 第 11 节把 SchoolAI 指定为 FERPA 意义上的 <strong>"School Official"</strong>，处在学区的直接控制之下，只按学区的指示使用这类记录〔注 3〕。</p>
+<p>第四，"零留存"管的是文本，不完全管图片和文件。 信任页写：与 Anthropic、Google、OpenAI 都签有 Zero Data Retention 协议，<strong>文本对话完全覆盖</strong>；但<strong>图片、文件与安全流程可能有短留存窗口</strong>，且上传到平台文件存储里的文件"存到删除为止"〔注 2〕。</p>
+<hr>
+<h2>七 · 公司自己标称的证据</h2>
+<p>同一家公司的研究页上挂着三项 <strong>ESSA Level III</strong>，由 Instructure 的 EdTech Collective 复核，日期是 2026 年 3 月、4 月、6 月〔注 4〕。</p>
+<table>
+<thead><tr><th>研究</th><th>设计</th><th>样本</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>学生产出</td><td><strong>横断面调查</strong></td><td>1,070 名学生／36 所学校</td><td>五类指标全部显著，<strong>d = 0.58–0.65</strong></td></tr>
+<tr><td>教师效能</td><td>横断面调查</td><td>390 名教育者／48 个州</td><td>三类指标显著，<strong>d = 0.30–0.42</strong></td></tr>
+<tr><td>批判性思维</td><td>单学区两年实施研究</td><td>82 名教师／13,882 段对话</td><td>均分 <strong>1.38 → 1.77（+28.3%）</strong></td></tr>
+</tbody></table>
+<p>官网对前两项的用词是 <strong>predicted</strong>——"经常使用 SchoolAI <strong>预测</strong>了更好的学生产出"。预测，不是造成〔注 4〕。</p>
+<p>第三项的结果，是从<strong>平台内的对话</strong>里算出来的分数〔注 4〕。</p>
+<p>另外两件摆在这里，不下判断：ESSA 的四级里，Level III 叫"有前景的证据"，上面还有两级。而三项研究测的五类产出是——学生体验、全人发展、认知技能、学业、未来技能。</p>
+<hr>
+<h2>八 · 值得观察的六件事</h2>
+<p>一、真实性怎么算。 打分项里"真实性"这一项，评分规则我没有查到。"参与度"可以用行为算——回了多少、回了多长；"真实性"要用什么算，公开件里没有说明。</p>
+<p>二、学生的"帮"是从哪来的。 学生说"我总会帮他"。这个"帮"是设计出来的位置，还是学生自己认领的位置？两者对产品完全不同，对教育也不同。</p>
+<p>三、家长的位置。 学生被告知的三方里没有家长。</p>
+<p>但条款把厂商放在了学区直接控制之下，也就是放进了学校的记录体系里。</p>
+<p><strong>如果这些聊天记录算教育记录，家长本来是有权查阅的</strong>——这是我按条款条文的读法，不是任何一方的说法，我也没有 FERPA 方面的信源。</p>
+<p>四、删除靠谁发起。 九十天是"从请求起算"，不是"从产生起算"。那么谁会发起这个请求、多久发起一次，决定这份记录实际存在多久。</p>
+<p>五、这些记录被谁用过。 三方都能看，但看不等于用。有没有一次实际的处置决定是从聊天记录里推出来的，报道里没有。</p>
+<p>六、证据与用途之间差几步。 三项研究的产出指标和这台机器人的用途，是不是同一类结果；如果中间有一步换算，谁做的。</p>
+<hr>
+<h2>九 · 边界（必须一起读）</h2>
+<ul><li>事件部分只有一个信源：KQED／NPR 的报道。学区名、学校名、协议文本我都没拿到。</li><li>我读到的条款是<strong>厂商的公开通用版</strong>。第 9 节所在的附件开篇写着：若学区签了州级数据隐私协议并交回 Exhibit E，<strong>州级条款优先</strong>。代理学区实际签的是哪一份，公开件里查不到。</li><li><strong>五类产出各自怎么测量，官网没写。</strong> 我只知道第一项是横断面调查，不知道"学业"那一类是成绩记录还是自报——这个差别很大，我没有材料。</li><li>三项研究都由 Infructure 复核，但我没有读三份报告原文，只有官网摘要。d 值、样本量、时间都取自官网页面。</li><li><strong>"暴露给外部评估者"这句，来源是管理者转述</strong>，我没有看到任何协议原文里写着这一条。</li><li>第八节第三条是我的条文读法，<strong>明确标为未核</strong>，不可当结论引用。</li><li>有一件事我确认不了：这套系统对不满十八岁的学生，<strong>是否单独取得了家长同意</strong>。条款里有"儿童个人信息"一节，但公开版本只讲流程，没讲这台具体产品的实践。</li></ul>
+<hr>
+<h2>注</h2>
+<p><strong>注 1</strong>　KQED MindShift／NPR，2026-09-28，《学校在几乎没有证据、也没有政策的情况下试验 AI》。含：代顿替代学校、学生多数本会被停学或开除、上学年支付 72,600 美元、Jordan 的示弱式对白与学生 K 的两段引语、"不直接问感受而是让学生给建议并按参与度与真实性打分"、学区希望信息对治疗师与教职有用、"家庭与学生被告知聊天记录可能被学校员工、外部评估者与 SchoolAI 员工查看"。〔二手·报道，校名与协议未见原件〕</p>
+<p><strong>注 2</strong>　SchoolAI Trust &amp; Safety · Data Protection，2026-11-13 访问。含：与 Anthropic／Google／OpenAI 的 Zero Data Retention 协议、文本对话完全覆盖、图片／文件／安全流程可能有短留存窗口、上传文件"存到删除为止"、SchoolAI 自身保留学区数据用于个性化学习且学区可要求删除、不做训练不出售。〔一手·厂商自述〕</p>
+<p><strong>注 3</strong>　SchoolAI《Platform Privacy Notice &amp; Data Protection Addendum》，生效 2026-11-13。第 9 节：书面请求后 ninety (90) 天内删除、终止时安全删除、可按请求提供删除证明。第 10 节：可创建 De-Identified Data 并公开承诺去标识、不重识别、共享时合同约束。第 11 节：指定 SchoolAI 为 FERPA "School Official"、处于学区直接控制、仅按指示使用。〔一手·厂商条款〕</p>
+<p><strong>注 4</strong>　SchoolAI Trust &amp; Safety · Research &amp; Evidence，2026-11-13 访问。含：三项 ESSA Level III（Instructure EdTech Collective 复核，2026 年 3／4／6 月）；学生产出＝横断面调查 1,070 名学生／36 校，五类指标显著，d = 0.58–0.65；教师效能＝横断面 390 名教育者／48 州，三类显著，d = 0.30–0.42；批判性思维＝两年实施研究 82 名教师／13,882 段对话，均分 1.38 → 1.77（+28.3%），Levels 3 与 4 翻倍；官网用词为 predicted。〔一手·厂商页面〕</p>
+<p><strong>注 5</strong>　SchoolAI Trust &amp; Safety · Compliance，2026-11-13 访问。含：Data Protection Policy 标为 Request Access（不公开）；Privacy Notice 存有 2026-06、2026-08-01、2026-11-13 三个版本；ESSA 文档名为"Student Critical Thinking"，与社交情感学习不是同一类结果。〔一手·厂商页面〕</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>

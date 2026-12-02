@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会盯屏幕，不会读长文：是能力退了，还是被换了</title>
+<meta name="description" content="PISA 2018 到 2025，四分之三的教育体系阅读成绩下降，而掉得最厉害的不是认字，是需要读长文本、长时间专注、把几条信息拼起来再判断的那一类题。一位认知史学者给出了分辨：对「和机器一起专注」我们极其擅长，对「安静读完一本书」越来越不行。这不是学生变笨，是注意力被换了一种——而核实要用的，恰好是退掉的那一种。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/screens-and-long-texts">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="会盯屏幕，不会读长文：是能力退了，还是被换了">
+<meta property="og:url" content="https://xuyuanlab.com/notes/screens-and-long-texts">
+<meta property="og:description" content="PISA 2018 到 2025，四分之三的教育体系阅读成绩下降，而掉得最厉害的不是认字，是需要读长文本、长时间专注、把几条信息拼起来再判断的那一类题。一位认知史学者给出了分辨：对「和机器一起专注」我们极其擅长，对「安静读完一本书」越来越不行。这不是学生变笨，是注意力被换了一种——而核实要用的，恰好是退掉的那一种。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="会盯屏幕，不会读长文：是能力退了，还是被换了">
+<meta name="twitter:description" content="PISA 2018 到 2025，四分之三的教育体系阅读成绩下降，而掉得最厉害的不是认字，是需要读长文本、长时间专注、把几条信息拼起来再判断的那一类题。一位认知史学者给出了分辨：对「和机器一起专注」我们极其擅长，对「安静读完一本书」越来越不行。这不是学生变笨，是注意力被换了一种——而核实要用的，恰好是退掉的那一种。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/screens-and-long-texts#article",
+      "headline": "会盯屏幕，不会读长文：是能力退了，还是被换了",
+      "description": "PISA 2018 到 2025，四分之三的教育体系阅读成绩下降，而掉得最厉害的不是认字，是需要读长文本、长时间专注、把几条信息拼起来再判断的那一类题。一位认知史学者给出了分辨：对「和机器一起专注」我们极其擅长，对「安静读完一本书」越来越不行。这不是学生变笨，是注意力被换了一种——而核实要用的，恰好是退掉的那一种。",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/screens-and-long-texts",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/screens-and-long-texts#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PISA 2018 到 2025，四分之三的教育体系阅读成绩下降，而掉得最厉害的不是认字，是需要读长文本、长时间专注、把几条信息拼起来再判断的那一类题。一位认知史学者给出了分辨：对「和机器一起专注」我们极其擅长，对「安静读完一本书」越来越不行。这不是学生变笨，是注意力被换了一种——而核实要用的，恰好是退掉的那一种。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>会盯屏幕，不会读长文：是能力退了，还是被换了</h1>
+  <p class="date">2026-12-01 · 教育 · 注意力与核实</p>
+
+
+<p class="src">教育观察 · 注意力与核实能力 ｜ 源：OECD 官方博文＋一项认知史长文＋一份自动化研究综述＋一份课堂观察，见文末注</p>
+
+<p>e_d3 · 教育观察稿 · 2026-12-01</p>
+<p>命题：OECD 新一期 PISA 给出一个很硬的数——2018 到 2025 年，四分之三的教育体系阅读成绩下降，OECD 平均掉 25 分，约等于少读一年书；而掉得最厉害的地方不是认字，是需要读长文本、长时间专注、把几条信息拼起来再判断的那一类题。与此同时，"快速读但不准确"的比例几乎翻倍。一个认知史学者给这件事补了一个分辨：我们对"和机器一起专注"极其擅长，对"安静读完一本书"越来越不行。放在一起看，这不是学生变笨，是注意力被换了一种——而核实要用的，恰好是退掉的那一种。</p>
+<hr>
+<h2>一 · 先看那组数</h2>
+<p>PISA 新一期里最令人担忧的不是数学，是阅读。〔注 1〕</p>
+<ul><li>2018 到 2025 年，四分之三的教育体系平均阅读成绩显著下降——74 个有可比数据的体系里，56 个下降</li><li>OECD 平均下降 25 分</li><li>冰岛与斯洛文尼亚降幅超过 50 分</li><li>PISA 的换算口径是20 分约等于一年学习⇒ 这意味着 2025 年 OECD 多数 15 岁学生，平均只相当于 14 岁的阅读水平〔注 1〕</li></ul>
+<p>逆势的也有，而且值得点名：卡塔尔 ＋11、文莱 ＋18、柬埔寨 ＋26、菲律宾 ＋27、赞比亚 ＋50——统计显著，但都仍低于 OECD 平均〔注 1〕。</p>
+<p>而有三类差距没有变：性别差距基本没动，移民与非移民的差距基本没动〔注 1〕。</p>
+<p>⇒ 这一条很重要：如果下降集中在某一群体，那可以解释成"某一群人的问题"。但它不是——它是一条整体下滑的线。</p>
+<hr>
+<h2>二 · 掉的是哪一类题</h2>
+<p>这才是这一篇的关键。</p>
+<p>报告的原话是：很大一部分学生在"需要阅读较长文本、需要更高阶认知技能"的任务上吃力——而这类任务要求仔细阅读、长时间保持专注、并把多条信息整合起来形成有依据的判断〔注 1〕。</p>
+<p>注意这句话里没有"认字"两个字。</p>
+<p><strong>掉分的不是解码，不是词汇，不是语法。</strong>掉的是那件需要坐得住的事：读长、读全、然后把几件事拼起来再下判断。</p>
+<p>而同一份数据里还有一个更刺眼的指标：</p>
+<blockquote><p>2018 到 2025 年，"快速读但不准确"（read in haste）的情形几乎翻倍，达到 9%〔注 1〕。</p></blockquote>
+<p>而上升最快的那三个体系——科索沃、多米尼加、保加利亚，上升都超过 10 个百分点——报告同时指出，这三地学生报告的"数字干扰"水平都高于 OECD 平均〔注 1〕。</p>
+<p>⚠️ 报告作者自己把话说得很稳：可以把"匆忙阅读"和"难题下降"联系到向数字阅读的转变，但不能说这就是因果〔注 1〕。这一句必须一起引。</p>
+<hr>
+<h2>三 · 然后是一个认知史学者的分辨</h2>
+<p>一位认知史学者写过一篇长文，讲注意力这件事的历史。</p>
+<p>他从一个很好笑的误会开始：如果有个火星来的人族学家混在我们中间，他会很难理解我们在抱怨什么——</p>
+<blockquote><p>「注意力有问题？他们整天盯着小片彩色玻璃！他们的专注力极其惊人。」</p></blockquote>
+<p>而作者说，这个误会恰好把问题点破了：</p>
+<blockquote><p>我们对"与机器保持投入、并对机器作出反应"的那种注意力，完全没有问题。 点击、持续警觉地盯着某个刺激——我们在这上面极其擅长。 这种沉浸式的"控制论注意力"，是这个时代的定义性特征。</p><p>而另一种注意力——与自己、与他人同在的能力，用头脑与感官接收世界的能力，走神的能力、不受打扰地读一本书、看一场日落的能力——许多人越来越想不起那是什么感觉了。〔注 2〕</p></blockquote>
+<p>而他明确说这不是意外，是一个世纪工程的产物。</p>
+<p>过去一百年，一系列精密实验室研究在把人的注意力切片，目标是搞清楚那些将来要击落飞机、监控雷达屏、坐在大型昂贵机器操控台前的人的作业能力。</p>
+<p>最早的那批装置，是美军心理学家的"追踪测试"，把人机耦合起来，评估压力下的专注〔注 2〕。</p>
+<p>⇒ 所以"注意力下降"这句话应该改一改：<strong>不是注意力总量下降了，是注意力的形状被训练成了另一种。</strong> 而训练它的那套装置，本来是为飞行员和雷达兵设计的。</p>
+<hr>
+<h2>四 · 课堂里看到的是同一件事</h2>
+<p>一位在纽约市教了 13 年英语与特殊教育的老师写过一段现场，短得不用解释。</p>
+<p>她站在十一年级英语课前面问：「凯特·肖邦如何用反讽挑战读者对自由的理解？」</p>
+<blockquote><p>往常，这时学生会翻书、划几行、和同学交换想法、慢慢把答案搭起来。</p><p>现在，他们的眼睛直直看回来，肩膀耸了一下。接着另一个学生给出一个她已经开始越来越常听到的回答。</p><p>「房间又安静下来。不是因为学生在思考；很多人甚至都不在尝试。这才是问题。」〔注 3〕</p></blockquote>
+<p>而她的限定，是我们引用时必须一起带上的那句：这不是因为 AI 突然让学生变得不能干。 读写成绩持续下滑，写作研究一致发现青少年最吃力的是"分析与基于证据的写作"。</p>
+<p>AI 没有制造这些挑战，但它恰好在这一刻到来——在这些基础技能变得更脆弱的那一刻〔注 3〕。</p>
+<hr>
+<h2>五 · 还有一层：退掉的能力，你察觉不到</h2>
+<p>到这里可以接上一份很老的文献了。</p>
+<p>1983 年，认知心理学家 Lisanne Bainbridge 发表过一篇论文，叫人因研究里被引最多的一篇，标题是《自动化的讽刺》。</p>
+<p>它研究的是工厂自动化对蓝领操作员做了什么，结论是个悖论：</p>
+<blockquote><p>你越自动化一个流程，人在自动化失败的那一刻就越关键，而人得到练习的机会越少、恰好在那类干预上变得越差。</p><p>自动化本意是把人移出回路，结果给人留下了最糟的一份工作：漫长的被动监视，夹杂着罕见的高风险危机，而他对此越来越没准备。〔注 4〕</p></blockquote>
+<p>而它引的实证比听起来硬：</p>
+<ul><li>内镜医师使用 AI 辅助检测息肉一段时间后，其"无辅助"检出率从 28% 降到 22%——他们对自己本应专精的那件事变差了，不是因为忘了理论，是因为不再练习那个技能</li><li>长途飞行员重度依赖自动驾驶后，情境意识与手动飞行能力出现可测量的退化，严重到 FAA 现在强制要求增加手动飞行时间〔注 4〕</li></ul>
+<p>而最该记住的是这一句：</p>
+<blockquote><p>你感觉不到它正在发生。它被伪装成了"超高产"。〔注 4〕</p></blockquote>
+<p>因为 AI 让任务感觉更容易、让可见的绩效更好，认知研究显示使用者往往无法准确判断自己技能的真实状态。</p>
+<p>⇒ 仪表盘是绿的，你觉得自己还行——然后在某个周三，一个不匹配任何已知模式的新问题砸下来，你才发现肌肉已经萎缩。</p>
+<hr>
+<h2>六 · 把四份材料接起来</h2>
+<p>PISA 说：长文本、持续专注、整合判断这一类能力在退，匆忙阅读在涨。 认知史说：注意力被换了一种——与机器耦合的那种在长，安静接收的那种在退。 课堂说：不是不会，是很多人已经不在尝试。 1983 年的自动化研究说：这种退化最危险的地方，是当事人察觉不到。</p>
+<p>⇒ 四句合成一句：<strong>这不是能力下滑，是能力被替换，而且替换过程没有痛感。</strong></p>
+<hr>
+<h2>七 · 为什么这件事对"核实"是致命的</h2>
+<p>这一篇是教育观察，但落点不在学校。</p>
+<p>我们这一轮反复在说一件事：核实是有预算的。 而现在的材料补上了更前面的一层——</p>
+<p><strong>核实需要一个前提能力：能把一段长文本读完，并把几件事拼起来再判断。</strong></p>
+<p>而这恰好是 PISA 测出来正在退的那一类，也恰好是那位认知史学者说"越来越想不起那是什么感觉"的那一种。</p>
+<p>⇒ 于是那句最常见的话——"让读者自己去核"——需要打一个问号。</p>
+<p>因为它假设读者有这个能力，而这个假设正在被数据削弱。</p>
+<p>注意分寸：这不是说人不该被要求核实。这是说：在一个长文本耐力整体下滑的环境里，"自己核"的门槛在变高，而门槛一高，人就会转向那个更省力的东西——一个直接给出的答案。</p>
+<p>⇒ 而"直接给出的答案"正是 AI 最擅长的形态。它不是赢在更准确，是赢在更省力。</p>
+<hr>
+<h2>八 · 边界（必须一起读）</h2>
+<ul><li>四份材料全部是二手，我一份原始报告都没读到：PISA 那篇是 OECD 的博文而非 PISA 全报告；认知史那篇是长文随笔；课堂那段是教师的个人观察（N=一个班）；1983 那篇是经媒体综述转述的。〔注 1–注 4〕</li><li>PISA 那组数不能推因果。 报告作者自己只说"可以联系到"，并明确"不能说这就是因果"。⛔ 不许写成"数字阅读导致阅读能力下降"。</li><li>"read in haste" 的题项设计我没核到，9% 这个数的分母是全部学生还是某一类回答者，我没有材料。</li><li>那三条解释（长文本／专注／整合）是报告的说法，不是我的推断；但"注意力被换了一种"这个框架来自认知史随笔，是评论，不是测量。</li><li>内镜 28%→22% 是"无辅助检出率"，不是总检出率。 用 AI 时总成绩更好，用完之后独立能力更差——这两个数必须一起出现，否则会被读成"AI 有害"。</li><li>课堂那段 N=1，只能当场景，不能当证据。</li></ul>
+<hr>
+<h2>注</h2>
+<p><strong>注 1</strong>　OECD Education and Skills Today，Andreas Schleicher（OECD 教育技能司司长），《全球阅读成绩为什么在下降》。含：2018→2025 年 74 个可比体系中 56 个显著下降；OECD 平均 −25 分；冰岛与斯洛文尼亚降幅超 50 分；20 分约等于一年学习；卡塔尔 ＋11／文莱 ＋18／柬埔寨 ＋26／菲律宾 ＋27／赞比亚 ＋50；性别与移民差距基本未变；"需要阅读较长文本、需要更高阶认知技能"的任务吃力；快速但读错的情形几乎翻倍至 9%；科索沃／多米尼加／保加利亚上升超 10 个百分点且数字干扰高于平均；作者的因果限定。</p>
+<p>⚠️ 这是官方博文，不是 PISA 全报告；「read in haste」的题项设计未核。〔二手·官方博文〕</p>
+<p><strong>注 2</strong>　Public Domain Review，D. Graham Burnett，《Cybernetic Attention: All Watched over by Machines We Learned to Watch》。含：火星来客的误会那段比喻；"与机器保持投入"的注意力我们极擅长、而"与自己与他人同在"的注意力在萎缩；过去一个世纪实验室研究把注意力切片，目标是为击落飞机、监控雷达屏、坐在大型昂贵机器操控台前的人评估作业能力；美军心理学家的"追踪测试"（pursuit tests）。</p>
+<p>⚠️ 这是思想史随笔，不是研究。其中史实（如追踪测试）为作者叙述，我未核原始文献。〔二手·长篇随笔〕</p>
+<p><strong>注 3</strong>　EdSurge，2026（作者为纽约市英语与特殊教育教师，任教 13 年）。含："房间又安静下来。不是因为学生在思考；很多人甚至都不在尝试"；凯特·肖邦反讽那道题的课堂场景；作者限定"这不是因为 AI 突然让学生变得不能干"、读写成绩持续下滑、写作研究一致发现青少年最吃力的是"分析与基于证据的写作"。</p>
+<p>⚠️ N=一个班、一位教师，属个人观察。〔二手·教师观察〕</p>
+<p><strong>注 4</strong>　SigNoz Newsletter，《AI Isn't Replacing SREs. It's Deskilling Them.》（HN 讨论热帖）。含：Bainbridge 1983《The Ironies of Automation》的核心论证；内镜医师"无辅助检出率 28%→22%"；长途飞行员情境意识退化与 FAA 强制手动飞行时间；PagerDuty 的 Tier 1／2／3 分层（全自动／AI 建议＋人工确认／人主导）；以及"你感觉不到它正在发生，它被伪装成超高产"。</p>
+<p>⚠️ 三处实证均为二手转述，我未读 Bainbridge 原文，也未读内镜研究与 FAA 条文。⛔ 28%→22% 必须带"无辅助检出率"这一限定。〔二手·行业综述〕</p>
+<hr>
+<p><em>2026-12-01 · e_d3 · 全文论断为作者判断；标注〔 〕者为材料层级说明，非引文。本篇四份材料全部二手，其中两份是随笔与个人观察，已在正文与注区逐一标死。</em></p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>
