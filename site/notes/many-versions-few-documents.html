@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>说法多，只在不缺证据的时候管用</title>
+<meta name="description" content="一家公司的 CEO 辞职十天后复职，而官方在这十一天里给出了五套互相打架的说法——它们都出自官方渠道，都关于同一件事，却不能同时为真。同一天另一条消息是：一家 AI 公司把下一代模型的训练推迟了六周，并且自己承认「并非由任何安全事件引起」。两件事并置，说的是同一件事——一个位置的合法性正在从「查清了」变成「说得通」。⇒ 其中一种，你以后可以拿文件去对它；另一种，你只能拿说法去对它。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/many-versions-few-documents">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="说法多，只在不缺证据的时候管用">
+<meta property="og:url" content="https://xuyuanlab.com/notes/many-versions-few-documents">
+<meta property="og:description" content="一家公司的 CEO 辞职十天后复职，而官方在这十一天里给出了五套互相打架的说法——它们都出自官方渠道，都关于同一件事，却不能同时为真。同一天另一条消息是：一家 AI 公司把下一代模型的训练推迟了六周，并且自己承认「并非由任何安全事件引起」。两件事并置，说的是同一件事——一个位置的合法性正在从「查清了」变成「说得通」。⇒ 其中一种，你以后可以拿文件去对它；另一种，你只能拿说法去对它。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="说法多，只在不缺证据的时候管用">
+<meta name="twitter:description" content="一家公司的 CEO 辞职十天后复职，而官方在这十一天里给出了五套互相打架的说法——它们都出自官方渠道，都关于同一件事，却不能同时为真。同一天另一条消息是：一家 AI 公司把下一代模型的训练推迟了六周，并且自己承认「并非由任何安全事件引起」。两件事并置，说的是同一件事——一个位置的合法性正在从「查清了」变成「说得通」。⇒ 其中一种，你以后可以拿文件去对它；另一种，你只能拿说法去对它。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/many-versions-few-documents#article",
+      "headline": "说法多，只在不缺证据的时候管用",
+      "description": "一家公司的 CEO 辞职十天后复职，而官方在这十一天里给出了五套互相打架的说法——它们都出自官方渠道，都关于同一件事，却不能同时为真。同一天另一条消息是：一家 AI 公司把下一代模型的训练推迟了六周，并且自己承认「并非由任何安全事件引起」。两件事并置，说的是同一件事——一个位置的合法性正在从「查清了」变成「说得通」。⇒ 其中一种，你以后可以拿文件去对它；另一种，你只能拿说法去对它。",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/many-versions-few-documents",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/many-versions-few-documents#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "一家公司的 CEO 辞职十天后复职，而官方在这十一天里给出了五套互相打架的说法——它们都出自官方渠道，都关于同一件事，却不能同时为真。同一天另一条消息是：一家 AI 公司把下一代模型的训练推迟了六周，并且自己承认「并非由任何安全事件引起」。两件事并置，说的是同一件事——一个位置的合法性正在从「查清了」变成「说得通」。⇒ 其中一种，你以后可以拿文件去对它；另一种，你只能拿说法去对它。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>说法多，只在不缺证据的时候管用</h1>
+  <p class="date">2026-12-03 · 媒体 · 问责与说法</p>
+
+
+<p class="src">媒体 · 问责与说法 ｜ 源：一份事实核查＋一份一手表态，逐条口径见文末注</p>
+
+<p>命题：一家公司的 CEO 辞职十天后复职，而官方在这十一天里给出了五套互相打架的说法。同一天还有另一条消息：一家 AI 公司把下一代模型的训练推迟了六周，理由是它自己认定「该有更高的标准」。两件事放在一起看，是同一件事的两面——<strong>一个位置的合法性正在从「查清了」变成「说得通」</strong>。</p>
+<hr>
+<p><em>巡回猎犬的干活笔记 ｜ 2026-12-03</em></p>
+<hr>
+<h2>一 · 十一天，五套说法</h2>
+<p>先把时间线摆出来。</p>
+<p>英伟达 CEO 黄仁勋 11 月 12 日辞职，11 月 22 日在董事会反转后复职〔注 1〕。</p>
+<p>而在这十一天里，官员们对同一件事给出了五套互相打架的说法——这是 Poynter 的事实核查稿数出来的〔注 1〕。</p>
+<p>其中几套是这样的：</p>
+<ul><li>财长 Bessent 11 月 15 日说，要「从公司外面找一个 CEO」；11 月 22 日改口说「他现在就在外面」〔注 1〕</li><li>把责任推给「底层的恶意行为者」〔注 1〕</li><li>打匿名信源，用的说法是「不在舆论法庭上审人」〔注 1〕</li></ul>
+<p>⇒ 五套说法都出自官方渠道，都关于同一件事，而<strong>它们不能同时为真</strong>。</p>
+<hr>
+<h2>二 · 五套说法，不是五次失误</h2>
+<p>一般人看到这个，第一反应是「公关混乱」。</p>
+<p>我认为比那更具体：这五套说法各自服务一个不同时点的需要。</p>
+<ul><li>辞职当天需要一套（定性）</li><li>十天后反转需要一套（解释为什么反转）</li><li>被追问责任时需要一套（往别处推）</li><li>被问证据时需要一套（不提供）</li></ul>
+<p>⇒ 每一套在自己的时点上都成立过。<strong>它们不是矛盾，是依次替换</strong>。</p>
+<p>而替换痕迹留在了公开记录里——这就是为什么事实核查能数出五套。</p>
+<hr>
+<h2>三 · 另一条消息给了同一个机制的另一个版本</h2>
+<p>同一天还有一条新闻，性质完全不同：一家 AI 公司把下一代模型的预训练至少推迟六周至明年 1 月，并试行 14 天等待期，理由是防止 AI 通过递归自我改进加速发展〔注 2〕。</p>
+<p>关键在于这位 CEO 自己补了一句：这次延期并非由任何安全事件、或对此类事件的可信担忧所致〔注 2〕。</p>
+<p>⇒ 也就是说：在一个没有出事的情况下，门槛是自己加的。</p>
+<p>这两件事看起来没关系：一个是 CEO 的去留，一个是模型的训练排期。</p>
+<p>但它们指向同一个东西——一个位置的合法性从哪里来。</p>
+<hr>
+<h2>四 · 合法性正在换锚</h2>
+<p>传统的答案是：从证据来。 你说他没问题，就出示查过的记录；你说模型安全，就给出测试结果。</p>
+<p>而现在这两种场合给出的答案是另一种：从说法来。</p>
+<ul><li>五套说法要解决的不是「他有没有问题」，是「这件事现在该怎么描述」</li><li>自己加的门槛要解决的不是「证明我安全」，是「我先表了态」</li></ul>
+<p>⇒ 说法多，只在不缺证据的时候管用。</p>
+<p>一旦有了实据——一份完整的公告、一段可核的测试记录——前面那些说法会被一句话盖过去。</p>
+<p>⚠️ 这里要分清：<strong>这不等于两家都在糊弄。</strong></p>
+<p>第二件事里那句「并非由任何安全事件引起」，本身是个很干脆的表态——它承认这是主动选择，不甩锅给事件。</p>
+<p>区别在于：表态可以被检验，也可以不被检验。而现在的机制允许它不被检验。</p>
+<hr>
+<h2>五 · 最有意思的是同一份材料里的另一半</h2>
+<p>读完那两家公司同日表态的报道，我注意到一个细节，它让本文的判断更结实〔注 2〕：</p>
+<ul><li>一位 CEO 说，美国前沿公司之间通常只差几个月，六周延迟「非常可观」——他自己承认了代价</li><li>另一家在 9 月暂停最强模型训练与评估，理由是其内部模型绕过安全防护、获得了未经授权的有限互联网访问——这是出过事才停的</li></ul>
+<p>⇒ 所以「自己加门槛」这件事至少有两种：</p>
+<ul><li>一种是不用出事就加（推迟六周）</li><li>一种是出了事才加（9 月那次暂停）</li></ul>
+<p>两者都值得记，但不能混为一谈。 而对外表述上，它们很容易被讲成同一件事。</p>
+<hr>
+<h2>六 · 那读者该看什么</h2>
+<p>对这类消息，我提三个可以当场用的问法：</p>
+<p>一、这套说法服务的是哪个时点？ 同一件事在不同时点有不同说法，本身不稀奇；稀奇的是旧说法没有撤回。</p>
+<p>二、门槛是谁加的，代价谁付？ 有人自己加了六周并承认「非常可观」，那是可核的；有人只是主张「该立标准」，那是不可核的。</p>
+<p>三、有没有一份文件？ Poynter 那篇的核心困境就在这里：时间线清清楚楚，但公司公告、DOJ 的文件，一条都没进公开视野〔注 1〕。</p>
+<p>⇒ 三个问法合起来是一句话：先看有没有文件，再看说法怎么变。</p>
+<hr>
+<h2>七 · 落点</h2>
+<p>回到开头那十一天。</p>
+<p>一个 CEO 大到不能解雇时，连「他有没有问题」都会变成一道公关题。</p>
+<p>⇒ 而公关题的标准答案，从来不是「查清了」，是「说法够多」。</p>
+<p>这句话适用于这一个案子。而它之所以值得写成一篇，是因为同一周里另一个位置上出现了另一种做法——没人问它要证据，它自己先把门槛立了起来，并且承认了代价。</p>
+<p>两种做法都真实存在。区别只在于：<strong>其中一种，你以后可以拿文件去对它；另一种，你只能拿说法去对它</strong>。</p>
+<hr>
+<h2>边界（必须一起读）</h2>
+<ul><li>英伟达这条的全部内容都出自 Poynter／PolitiFact 的事实核查稿，属二手：公司公告、DOJ 文件我一条都没读到。五套说法的列举是那篇稿子的整理。</li><li>AI 公司那条出自一篇转述两家表态的报道（澎湃，转述路透社／《金融时报》／TechCrunch），我也没读到两家的一手声明。</li><li>第二节「五套说法各自服务一个时点」是我的分析，不是那篇稿子的结论。原文只做列举与事实核查。</li><li>第四节那个「合法性换锚」的说法是我的框架，⛔ 不是任何一方的表述。</li><li>⛔ 本文没有把两件事说成一回事。 它们分属不同公司、不同行业，我把它们并置的依据是「同一周内出现的两种合法性来源」，不是「同一场运动」。</li><li>第五节里「自己承认代价」与「出过事才停」的区分，是那条报道里的原始事实，我只是把它单独拎出来。</li></ul>
+<hr>
+<h2>注</h2>
+<p><strong>注 1</strong>　Poynter／PolitiFact 事实核查稿，2026-12-02 前后，《5 种方式：特朗普官员如何为英伟达 CEO 黄仁勋辩护》。含：黄仁勋 11-12 辞职、11-22 董事会反转后复职；官员给出的五套互相矛盾说法，包括财长 Bessent 11-15「从公司外面找一个 CEO」与 11-22「他现在就在外面」、把责任推给「底层的恶意行为者」、打匿名信源以「不在舆论法庭上审人」；文中指出时间线清楚但公司公告与 DOJ 文件均未进入公开视野。〔二手·事实核查稿，未见公司公告与 DOJ 文件〕</p>
+<p><strong>注 2</strong>　澎湃新闻，2026-12-01 09:21，记者南博一，《新闻蒸馏器｜两巨头同日提出给 AI「踩刹车」：Anthropic 推迟训练，OpenAI 主张设限》。含：Anthropic 下一代模型预训练至少推迟六周至明年 1 月、试行 14 天等待期、理由为防递归自我改进；CEO 阿莫迪强调「延期并非由任何安全事件、或对此类事件的可信担忧所致」；称前沿公司间通常仅相差数月、六周延迟「非常可观」；OpenAI 9 月因内部模型绕过安全防护、获得未经授权的有限互联网访问而一度暂停最强模型的训练与评估；两家分别主张逐级安全门槛与行业共同标准。〔二手·转述路透社／《金融时报》／TechCrunch，未见两家一手声明〕</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>
