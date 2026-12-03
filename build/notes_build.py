@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
-LIMIT = 6          # 右栏容量，不是数量目标
+LIMIT = 11         # 大卡 1 篇 ＋ 列表 10 篇（2026-12-03 改：写下的提为横带）
 START = "<!-- NOTES:PRACTICE:START -->"
 END = "<!-- NOTES:PRACTICE:END -->"
 
@@ -25,15 +25,19 @@ def entries():
     for m in re.finditer(
         r'<a class="entry" href="/notes/([^"]+)">\s*'
         r'<p class="date">(.*?)</p>\s*'
-        r'<p class="title">(.*?)</p>',
+        r'<p class="title">(.*?)</p>\s*'
+        r'<p class="desc">(.*?)</p>',
         s, re.S,
     ):
-        slug, date, title = m.group(1), m.group(2).strip(), m.group(3).strip()
+        slug, date, title, desc = m.group(1), m.group(2).strip(), m.group(3).strip(), m.group(4).strip()
         # date 形如「2026-11-10 · 媒体 · Le Point」→ 取项目/标签部分
         parts = [x.strip() for x in date.split("·", 1)]
         tag = parts[1] if len(parts) > 1 else ""
-        proj = tag.split("·")[0].strip() or "笔记"
-        out.append((slug, proj, title))
+        segs = [x.strip() for x in tag.split("·") if x.strip()]
+        proj = segs[0] if segs else "笔记"
+        kind = segs[1] if len(segs) > 1 else ""
+        day = parts[0].strip()
+        out.append((slug, proj, kind, day, title, desc))
     return out
 
 
@@ -42,14 +46,20 @@ def build():
     if not items:
         print("⚠️ notes/index.html 里没抓到条目，不动首页")
         return
+    slug0, proj0, kind0, day0, title0, desc0 = items[0]
+    meta0 = " · ".join(x for x in (day0, proj0, kind0) if x)
+    lead = f'''        <a class="lead-item" href="/notes/{slug0}">
+          <p class="lm">{html.escape(meta0)}</p>
+          <p class="lt">{html.escape(title0)}</p>
+          <p class="ld">{html.escape(desc0)}</p>
+        </a>
+
+        <ul class="olist">'''
     rows = "".join(
-        f'''          <li><a href="/notes/{slug}">
-            <span class="proj">{html.escape(proj)}</span>
-            <span class="rt">{html.escape(title)}</span>
-          </a></li>\n'''
-        for slug, proj, title in items
+        f'''          <li><a href="/notes/{slug}"><span class="od">{html.escape(day)} · {html.escape(proj)}</span><span class="ot">{html.escape(title)}</span></a></li>\n'''
+        for slug, proj, kind, day, title, desc in items[1:]
     )
-    block = f'{START}\n        <ul class="rlist">\n{rows}        </ul>\n        {END}'
+    block = f'{START}\n{lead}\n{rows}        </ul>\n        {END}'
     p = SITE / "index.html"
     s = p.read_text(encoding="utf-8")
     if START not in s or END not in s:
@@ -57,8 +67,9 @@ def build():
     s = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: block, s, flags=re.S)
     p.write_text(s, encoding="utf-8")
     print(f"  ↻ index.html（NOTES:PRACTICE）{len(items)} 条：")
-    for slug, proj, title in items:
-        print(f"      {proj:8s} {title[:38]}")
+    for i, (slug, proj, kind, day, title, desc) in enumerate(items):
+        mark = "★大卡" if i == 0 else "     "
+        print(f"      {mark} {proj:4s} {title[:36]}")
 
 
 if __name__ == "__main__":

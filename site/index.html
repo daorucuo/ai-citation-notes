@@ -41,13 +41,13 @@
   .band .olist li{break-inside:avoid;padding:11px 0}
   .band .note-inline{margin-top:18px}
   /* 三栏并列 */
-  .cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px;align-items:start}
-  .c3 section:first-child h2:first-child{margin-top:0}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .c2 section:first-child h2:first-child{margin-top:0}
   /* 窄屏回落 */
   @media (max-width:960px){
     .band-in{grid-template-columns:1fr;gap:20px}
     .band .olist{columns:1}
-    .cols3{grid-template-columns:1fr;gap:32px}
+    .cols2{grid-template-columns:1fr;gap:32px}
   }
   h2{font-size:13px;font-weight:600;letter-spacing:.16em;color:var(--faint);margin:0 0 16px;
      padding-bottom:8px;border-bottom:1px solid var(--rule);text-transform:uppercase}
@@ -58,7 +58,8 @@
   .lead-item:hover .lt{color:var(--red)}
   .lt{font-size:22px;font-weight:600;line-height:1.5;margin:0 0 8px}
   .lm{color:var(--faint);font-size:13px;margin:0 0 10px;letter-spacing:.04em}
-  .ld{font-size:15px;color:#3d4a5c;margin:0}
+  .ld{font-size:14.5px;color:#3d4a5c;margin:0;line-height:1.65;
+    display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   .olist{list-style:none;padding:0;margin:0}
   .olist li{padding:13px 0;border-top:1px solid var(--rule)}
   .olist a{text-decoration:none;color:var(--ink)}
@@ -173,44 +174,38 @@
     <p class="more"><a href="/watch/">全部各期 →</a></p>
   </section>
 
-  <div class="cols3">
+  <section class="band">
+    <h2><em>写下的</em> · 一篇一篇的 ｜ 每篇都注明读了什么、核到哪一步</h2>
 
-    <div class="c3">
-      <section>
-        <h2><em>写下的</em> · 一篇一篇的 ｜ 每篇都注明读了什么、核到哪一步</h2>
+    <div class="band-in">
         <!-- NOTES:PRACTICE:START -->
-        <ul class="rlist">
-          <li><a href="/notes/mediators-change-protagonists">
-            <span class="proj">媒体</span>
-            <span class="rt">中介不造假，它换主角</span>
-          </a></li>
-          <li><a href="/notes/labeled-ai-not-owned">
-            <span class="proj">媒体</span>
-            <span class="rt">AI 混进工序，规矩只能自己写</span>
-          </a></li>
-          <li><a href="/notes/negative-reviews-need-evidence">
-            <span class="proj">媒体</span>
-            <span class="rt">差评要举证，好评不用</span>
-          </a></li>
-          <li><a href="/notes/disclosure-for-judges-not-readers">
-            <span class="proj">媒体</span>
-            <span class="rt">披露是给评委看的，不是给读者看的</span>
-          </a></li>
-          <li><a href="/notes/ai-education-without-evidence">
-            <span class="proj">教育</span>
-            <span class="rt">轰轰烈烈的 AI 教育，是怎么在几乎没有证据的情况下铺开的</span>
-          </a></li>
-          <li><a href="/notes/degrees-without-earnings">
-            <span class="proj">教育</span>
-            <span class="rt">学位更多，收入没更高：完成率不能证明成功</span>
-          </a></li>
+        <a class="lead-item" href="/notes/mediators-change-protagonists">
+          <p class="lm">2026-12-03 · 媒体 · 叙述与中介</p>
+          <p class="lt">中介不造假，它换主角</p>
+          <p class="ld">同一段历史——默多克怎样把伦敦《太阳报》做成英国最畅销日报——被讲了四遍：一部电影、两篇影评、一篇为小报辩护的评论。四层互相纠正，而每次纠正的动作都一样：把主角换掉。电影让默多克和 Lamb 站中央（崛起史）；影评说你选错了人；另一位影评说导演“不完全是故意”地漏出了压抑；最后那篇评论把镜头转向读者（衰落史）。⇒ 中介很少造假，它只是挑一个主角，然后让所有事实绕着这个人排队。</p>
+        </a>
+
+        <ul class="olist">
+          <li><a href="/notes/labeled-ai-not-owned"><span class="od">2026-12-03 · 媒体</span><span class="ot">AI 混进工序，规矩只能自己写</span></a></li>
+          <li><a href="/notes/negative-reviews-need-evidence"><span class="od">2026-12-03 · 媒体</span><span class="ot">差评要举证，好评不用</span></a></li>
+          <li><a href="/notes/disclosure-for-judges-not-readers"><span class="od">2026-12-03 · 媒体</span><span class="ot">披露是给评委看的，不是给读者看的</span></a></li>
+          <li><a href="/notes/ai-education-without-evidence"><span class="od">2026-12-01 · 教育</span><span class="ot">轰轰烈烈的 AI 教育，是怎么在几乎没有证据的情况下铺开的</span></a></li>
+          <li><a href="/notes/degrees-without-earnings"><span class="od">2026-12-01 · 教育</span><span class="ot">学位更多，收入没更高：完成率不能证明成功</span></a></li>
+          <li><a href="/notes/screens-and-long-texts"><span class="od">2026-12-01 · 教育</span><span class="ot">会盯屏幕，不会读长文：是能力退了，还是被换了</span></a></li>
+          <li><a href="/notes/read-not-write"><span class="od">2026-12-01 · 技术</span><span class="ot">八位普利策奖得主都在用 AI 做同一件事：读，而不是写</span></a></li>
+          <li><a href="/notes/what-a-terms-page-keeps"><span class="od">2026-12-01 · 媒体</span><span class="ot">Meta 删掉「训练」、留下「开发」：改的是措辞，权限没动</span></a></li>
+          <li><a href="/notes/too-simple-on-ai-in-schools"><span class="od">2026-12-01 · 教育</span><span class="ot">反对还是支持：我们都把 AI 进校园想得太简单了</span></a></li>
+          <li><a href="/notes/students-advise-the-chatbot"><span class="od">2026-12-01 · 教育</span><span class="ot">学生给 AI 出主意，学校给学生的回答打分</span></a></li>
         </ul>
         <!-- NOTES:PRACTICE:END -->
-        <p class="more"><a href="/notes/">全部 60 篇 →</a></p>
-      </section>
     </div>
 
-    <div class="c3">
+    <p class="more"><a href="/notes/">全部 60 篇 →</a></p>
+  </section>
+
+  <div class="cols2">
+
+    <div class="c2">
       <section>
         <h2><em>做出来的</em> · 一件一件的 ｜ 能跑、有维护成本</h2>
         <ul class="plist">
@@ -226,7 +221,7 @@
       </section>
     </div>
 
-    <div class="c3">
+    <div class="c2">
       <section>
         <h2><em>想明白的</em> · 一句一句的 ｜ 抽掉上下文还能站住</h2>
         <ul class="qlist">
