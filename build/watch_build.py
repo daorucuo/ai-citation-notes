@@ -16,7 +16,9 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "watch"
 SITE = ROOT / "site"
 HARVEST = Path("/Users/xuyuan/WorkBuddy/素材库/materials/收割机/3_报告")
-LIMIT_INDEX = 20   # 观察栏上限（版面容量，不是数量目标）
+LIMIT_INDEX = 20   # /watch/ 列表上限（版面容量，不是数量目标）
+HOME_LIST = 6      # 首页观察横带里「其余各期」只放 6 条（2 列 × 3 行）——
+                   # 2026-12-03 导演令：观察和写下的要同在第一屏，列表必须砍短
 
 # ---------- 读数：只从收割机报告取，取不到就写"未取" ----------
 def readings(date):
@@ -301,7 +303,7 @@ if __name__ == "__main__":
       </a>"""
         rest = "\n".join(
             f'        <li><a href="/watch/{r["date"]}"><span class="od">No.{r["no"]} · {r["date"]} · {r["n"]} 条</span>'
-            f'<span class="ot">{html.escape(r["lead"])}</span></a></li>' for r in rows[1:])
+            f'<span class="ot">{html.escape(r["lead"])}</span></a></li>' for r in rows[1:1 + HOME_LIST])
         replace_region("index.html", "HOME", lead + "\n\n      <ul class=\"olist\">\n" + rest + "\n      </ul>")
         wl = "\n".join(
             f"""  <a class="entry" href="/watch/{r['date']}">
