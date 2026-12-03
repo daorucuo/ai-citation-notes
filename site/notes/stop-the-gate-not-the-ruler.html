@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>位子不够就停活动，而不是加尺子</title>
+<meta name="description" content="一个平台宣布取消明年二月的游戏节。公告给的理由不是内容问题，是审核跟不上——过去三五个工作日能完成的事，现在要数周。而它选的处置值得记：不是收紧审核、让提交者多等，而是把整场活动停掉。同一周另外三条治理动作走的都是「加尺子」（降题材占比、罚款改成营业额 7%、禁某个软件版本），只有这条是「停闸门」。⇒ 两条路的区别不在手段，在谁先承担成本——加尺子先把成本推给被管的人，停闸门先把成本落在自己身上，换取修闸的时间。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/stop-the-gate-not-the-ruler">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="位子不够就停活动，而不是加尺子">
+<meta property="og:url" content="https://xuyuanlab.com/notes/stop-the-gate-not-the-ruler">
+<meta property="og:description" content="一个平台宣布取消明年二月的游戏节。公告给的理由不是内容问题，是审核跟不上——过去三五个工作日能完成的事，现在要数周。而它选的处置值得记：不是收紧审核、让提交者多等，而是把整场活动停掉。同一周另外三条治理动作走的都是「加尺子」（降题材占比、罚款改成营业额 7%、禁某个软件版本），只有这条是「停闸门」。⇒ 两条路的区别不在手段，在谁先承担成本——加尺子先把成本推给被管的人，停闸门先把成本落在自己身上，换取修闸的时间。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="位子不够就停活动，而不是加尺子">
+<meta name="twitter:description" content="一个平台宣布取消明年二月的游戏节。公告给的理由不是内容问题，是审核跟不上——过去三五个工作日能完成的事，现在要数周。而它选的处置值得记：不是收紧审核、让提交者多等，而是把整场活动停掉。同一周另外三条治理动作走的都是「加尺子」（降题材占比、罚款改成营业额 7%、禁某个软件版本），只有这条是「停闸门」。⇒ 两条路的区别不在手段，在谁先承担成本——加尺子先把成本推给被管的人，停闸门先把成本落在自己身上，换取修闸的时间。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/stop-the-gate-not-the-ruler#article",
+      "headline": "位子不够就停活动，而不是加尺子",
+      "description": "一个平台宣布取消明年二月的游戏节。公告给的理由不是内容问题，是审核跟不上——过去三五个工作日能完成的事，现在要数周。而它选的处置值得记：不是收紧审核、让提交者多等，而是把整场活动停掉。同一周另外三条治理动作走的都是「加尺子」（降题材占比、罚款改成营业额 7%、禁某个软件版本），只有这条是「停闸门」。⇒ 两条路的区别不在手段，在谁先承担成本——加尺子先把成本推给被管的人，停闸门先把成本落在自己身上，换取修闸的时间。",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/stop-the-gate-not-the-ruler",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/stop-the-gate-not-the-ruler#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "一个平台宣布取消明年二月的游戏节。公告给的理由不是内容问题，是审核跟不上——过去三五个工作日能完成的事，现在要数周。而它选的处置值得记：不是收紧审核、让提交者多等，而是把整场活动停掉。同一周另外三条治理动作走的都是「加尺子」（降题材占比、罚款改成营业额 7%、禁某个软件版本），只有这条是「停闸门」。⇒ 两条路的区别不在手段，在谁先承担成本——加尺子先把成本推给被管的人，停闸门先把成本落在自己身上，换取修闸的时间。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>位子不够就停活动，而不是加尺子</h1>
+  <p class="date">2026-12-03 · 商业 · 平台治理与产能</p>
+
+
+<p class="src">商业 · 平台治理与产能 ｜ 源：一条媒体转述的平台公告，逐条口径见文末注</p>
+
+<p>命题：一个平台宣布取消明年二月的游戏节。公告里给出的理由不是内容问题，是审核跟不上——过去三五个工作日能完成的事，现在要数周。而它选的处置方式值得记：不是收紧审核、让提交者多等，而是把整场活动停掉。这篇只说一件事——在产能过剩的时候，加尺子和停闸门是两条完全不同的路，而它们把成本放在不同的人身上。</p>
+<hr>
+<p><em>巡回猎犬的干活笔记 ｜ 2026-12-03</em></p>
+<hr>
+<h2>一 · 那个决定</h2>
+<p>Valve 宣布取消明年 2 月的 Steam 新品节〔注 1〕。</p>
+<p>公告里给的链条很清楚：</p>
+<ul><li>此前独立开发者已经报告审核流程严重滞后：过去通常 3–5 个工作日能完成的审核，如今要数周</li><li>Valve 称正努力处理积压，而新品节前后会更严重——因为开发者为了赶上节会集中递交大量 Demo</li><li>已经在投入更多时间改进，但这些措施无法在 2 月前准备就绪</li><li>同时增聘人员〔注 1〕</li></ul>
+<p>⇒ 四句话合成一句：<strong>闸门坏了，而它不打算在修好之前继续开门</strong>。</p>
+<hr>
+<h2>二 · 它没有点名的那个原因</h2>
+<p>公告里没有提到生成式 AI〔注 1〕。</p>
+<p>但规模摆在那里：2026 年 10 月的新品节包含 7,240 款游戏，其中很多使用了 AI〔注 1〕。</p>
+<p>⚠️ 这里必须分清两件事：「很多用了 AI」是转述方的观察，不是 Valve 的表述。 <strong>公告只讲审核积压，不讲积压的成因</strong>。</p>
+<p>不过即便如此，这个案子的形状已经很清楚了：<strong>一个平台在产能过剩的时候，第一次选的动作是减少入口，而不是提高门槛</strong>。</p>
+<hr>
+<h2>三 · 加尺子和停闸门，是两条路</h2>
+<p>面对「东西太多、审不过来」，至少有三种做法。三种的成本落在不同的人身上：</p>
+<table>
+<thead><tr><th>做法</th><th>成本落在谁身上</th><th>平台保留了什么</th></tr></thead>
+<tbody>
+<tr><td>收紧审核标准</td><td>提交者（更多材料、更多等待、更多被拒）</td><td>解释权</td></tr>
+<tr><td>延长队列，照单全收</td><td>提交者（等更久）＋ 平台（口碑受损）</td><td>收入</td></tr>
+<tr><td>取消活动，先修闸门</td><td>平台自己（少一个流量节点）</td><td>重设闸门的时间</td></tr>
+</tbody></table>
+<p>⇒ Valve 选的是第三条：<strong>它把成本放到了自己身上</strong>。</p>
+<p>这里有一个容易被忽略的细节：新品节不是一个「额外活动」，它是平台给独立开发者的主要曝光位。取消它，等于平台自己放弃一段时间里最有效的用户触达。</p>
+<p>便宜的做法（收紧审核）它没用。 而收紧审核在短期内更省事——门槛一抬，申报量自然下降。</p>
+<hr>
+<h2>四 · 为什么这一条值得单独写</h2>
+<p>因为它跟这一周其他的治理动作恰好相反。</p>
+<p>这几天我们记的几条，走的都是「加尺子」：</p>
+<ul><li>微短剧治理：降题材占比、管到推荐算法权重〔注 2〕</li><li>欧盟：把罚款改成全球年营业额的 7%〔注 2〕</li><li>一家报社：禁某个软件版本号〔注 2〕</li></ul>
+<p>三条都在加尺子——把标准变细、把代价变高、把范围划清。</p>
+<p>而 Valve 这条是停闸门——它没有提出任何新标准，只是把入口关一段时间。</p>
+<p>⇒ 两条路的区别不在手段，在于谁先承担成本：</p>
+<ul><li>加尺子：先把成本推给被管的人</li><li>停闸门：先把成本落在自己身上，换取修闸的时间</li></ul>
+<hr>
+<h2>五 · 但「停」不是免费的，也不是长久的</h2>
+<p>必须说清这一条的边界。</p>
+<p>取消一次活动只解决一次。 它买到的是时间，不是结构。真正的问题是 2 月之后那道闸门长什么样：</p>
+<ul><li>是提高上架门槛？</li><li>是限制每期数量？</li><li>还是恢复原样、等下一次积压？</li></ul>
+<p>⇒ 三个答案对应三种完全不同的判断。在那条规则出来之前，「停闸门」只能算一次诚实的让步，不能算一次治理。</p>
+<p>⚠️ 而且有一件事我不知道：Valve 是真的承认自己审不过来，还是只是把节庆挪走、让积压散到看不见的地方。 公告只说了前半句。</p>
+<hr>
+<h2>六 · 落点</h2>
+<p>把它压缩成一句：</p>
+<p>⇒ <strong>位子不够的时候，先停活动再修闸门，比一边放水一边加尺子诚实</strong>。</p>
+<p>这句话成立的理由不是道德，是信息：当平台把成本放在自己身上时，它才有动机去修那道闸门；而当它可以把成本推给提交者时，闸门会一直坏着，因为坏着也没关系。</p>
+<p>⇒ 所以<strong>判断一个平台是不是真的在治理，看一个地方就够了：成本落在谁账上</strong>。</p>
+<hr>
+<h2>边界（必须一起读）</h2>
+<ul><li>这条只有一篇媒体转述（Solidot 转 Steamworks 公告），公告原文我没读到。所有引述（3–5 个工作日变数周、措施无法在 2 月前就绪、增聘人员）都出自这一篇。</li><li>「很多使用了 AI」是转述方的观察，⛔ 不是 Valve 的表述。公告里没有提生成式 AI。</li><li>「7,240 款游戏」是 2026 年 10 月新品节的数字，出自同一篇转述。</li><li>第三节那张三种做法的表是我的归纳，不是任何一方的说法，也没有实测支撑。</li><li>第四节把它与微短剧治理／欧盟 7%／报社禁版本号并置，依据是「都是这一周的治理动作」，⛔ 不说它们属于同一场运动——它们之间有没有相互参照，我没有材料。</li><li>第五节那三个可能的走向（提门槛／限数量／恢复原样）是我的列举，不是预测。</li><li>⛔ 本文没有说「AI 让游戏变多」。说的是：审核积压是事实，成因公告没讲，而处置方式值得单独记。</li></ul>
+<hr>
+<h2>注</h2>
+<p><strong>注 1</strong>　奇客 Solidot，2026-12-01 15:43，《由于 AI slop 大量涌入 Valve 取消明年 2 月的 Steam 新品节》。含：取消明年 2 月 Steam 新品节；此前独立开发者报告审核严重滞后，过去通常 3–5 个工作日完成的审核如今需数周；Valve 称正努力处理积压，新品节前后会更严重（开发者会集中递交大量 Demo）；已投入更多时间改进，但措施无法在 2 月前准备就绪；同时增聘人员；公告未提生成式 AI；2026 年 10 月新品节包含 7,240 款游戏，其中很多使用了 AI。所引公告原文指向 <code>steamcommunity.com/groups/steamworks/announcements/detail/696530069632320392</code>（未读）。〔二手·媒体转述，未见公告原文与审核规则文件〕</p>
+<p><strong>注 2</strong>　同批三条治理动作：微短剧专项治理（2026-12-01 会议部署，降五类题材占比、严控在榜数量、推荐算法不得加权）／欧盟 AI 脱衣禁令 12-02 生效（罚则取 3,500 万欧元或全球年营业额 7% 之高者）／《纽约时报》要求摄影师避开 Photoshop 2027（28.0.0 及后续版本）。三条均见本项目观察第 24 期与前几篇媒体线稿。〔二手·转述〕</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>
