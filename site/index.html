@@ -34,7 +34,21 @@
   .lede{font-size:17.5px;margin:0 0 34px;max-width:640px;text-wrap:pretty}
   .lede b{font-weight:600}
   .lede span.nw{white-space:nowrap}
-  .cols{display:grid;grid-template-columns:1.45fr 1fr;gap:44px;align-items:start}
+  /* 横带：观察（每天更新，占满宽度） */
+  .band{margin:0 0 46px}
+  .band-in{display:grid;grid-template-columns:1fr 1.32fr;gap:36px;align-items:start}
+  .band .olist{columns:2;column-gap:34px}
+  .band .olist li{break-inside:avoid;padding:11px 0}
+  .band .note-inline{margin-top:18px}
+  /* 三栏并列 */
+  .cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px;align-items:start}
+  .c3 section:first-child h2:first-child{margin-top:0}
+  /* 窄屏回落 */
+  @media (max-width:960px){
+    .band-in{grid-template-columns:1fr;gap:20px}
+    .band .olist{columns:1}
+    .cols3{grid-template-columns:1fr;gap:32px}
+  }
   h2{font-size:13px;font-weight:600;letter-spacing:.16em;color:var(--faint);margin:0 0 16px;
      padding-bottom:8px;border-bottom:1px solid var(--rule);text-transform:uppercase}
   h2 em{font-style:normal;color:var(--red);letter-spacing:.06em}
@@ -103,7 +117,7 @@
    "publisher":{"@id":"https://xuyuanlab.com/#org"}},
   {"@type":"Organization","@id":"https://xuyuanlab.com/#org",
    "name":"联翩实验室","alternateName":"Lianpian Lab","url":"https://xuyuanlab.com/",
-   "description":"一个人用 AI 干活的地方：观察（每天扫公开源挑出值得看的）、实践（做出来的东西）、思考（想明白的一句）。",
+   "description":"一个人用 AI 干活的地方：观察（每天扫 21 类公开源，一期三条）、写下的（一篇篇长稿）、做出来的（能跑的东西）、想明白的（一句话判断）。",
    "knowsAbout":["AI 工程实践","GEO / AI 引用研究","内容资产化","人格冲突设计"],
    "sameAs":["https://github.com/daorucuo"]}
  ]
@@ -115,17 +129,15 @@
 
   <div class="masthead">
     <h1>联翩实验室</h1>
-    <p class="sub">AI 时代的内容与事实 · 观察 ／ 实践 ／ 思考</p>
+    <p class="sub">AI 时代的内容与事实 · 观察 ／ 写下的 ／ 做出来的 ／ 想明白的</p>
   </div>
 
   <p class="lede">写下来的，都是<b>我读过的</b>和<b>我做过的</b>。</p>
 
-  <div class="cols">
+  <section class="band">
+    <h2><em>观察</em> · 每天一期 · 21 类公开源</h2>
 
-    <!-- 左栏：观察 -->
-    <div class="col">
-      <h2><em>观察</em> · 每天一期 · 21 类公开源</h2>
-
+    <div class="band-in">
       <!-- OBS:HOME:START -->
       <a class="lead-item" href="/watch/2026-12-03">
         <p class="lm">No.24 · 2026-12-03 · 3 条</p>
@@ -155,11 +167,15 @@
         <li><a href="/watch/2026-11-12"><span class="od">No.5 · 2026-11-12 · 4 条</span><span class="ot">前十名之间的差距，比测试本身的误差还小</span></a></li>
       </ul>
 <!-- OBS:HOME:END -->
+    </div>
 
-      <p class="note-inline">每期：主标签＋判词，三段逻辑（发生了什么／这意味着什么／所以要关注什么）。<b>缺一段就不发。</b></p>
-      <p class="more"><a href="/watch/">全部各期 →</a></p>
+    <p class="note-inline">每期：主标签＋判词，三段逻辑（发生了什么／这意味着什么／所以要关注什么）。<b>缺一段就不发。</b></p>
+    <p class="more"><a href="/watch/">全部各期 →</a></p>
+  </section>
 
-    <!-- 写下的 · 文章（篇） -->
+  <div class="cols3">
+
+    <div class="c3">
       <section>
         <h2><em>写下的</em> · 一篇一篇的 ｜ 每篇都注明读了什么、核到哪一步</h2>
         <!-- NOTES:PRACTICE:START -->
@@ -192,12 +208,9 @@
         <!-- NOTES:PRACTICE:END -->
         <p class="more"><a href="/notes/">全部 60 篇 →</a></p>
       </section>
-
     </div>
 
-    <!-- 右栏：做出来的 + 想明白的 -->
-    <div class="rail">
-
+    <div class="c3">
       <section>
         <h2><em>做出来的</em> · 一件一件的 ｜ 能跑、有维护成本</h2>
         <ul class="plist">
@@ -211,7 +224,9 @@
             <span class="pd">公众号连载，从诊断到形态：毒酒 → 空地 → 抽梯 → 上桌 → 资格 → 形态 → 次序。</span></li>
         </ul>
       </section>
+    </div>
 
+    <div class="c3">
       <section>
         <h2><em>想明白的</em> · 一句一句的 ｜ 抽掉上下文还能站住</h2>
         <ul class="qlist">
@@ -229,8 +244,8 @@
             <a class="qs" href="/notes/ai-output-narrative-price">← 旧稿</a></li>
         </ul>
       </section>
-
     </div>
+
   </div>
 
   <div class="idx">
