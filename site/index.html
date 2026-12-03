@@ -61,6 +61,21 @@
   .rlist li{padding:12px 0;border-top:1px solid var(--rule)}
   .rlist a{text-decoration:none;color:var(--ink);display:block}
   .rlist a:hover .rt{color:var(--red)}
+  /* 做出来的 · 一件一件的（项目·件） */
+  .plist{list-style:none;padding:0;margin:0}
+  .plist li{padding:12px 0;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.6}
+  .plist a{text-decoration:none;color:var(--ink)}
+  .plist a:hover .pn{color:var(--red)}
+  .plist .pn{font-weight:600;font-size:15px}
+  .plist .ps{color:var(--faint);font-size:12px;letter-spacing:.04em;margin-left:7px;white-space:nowrap}
+  .plist .pd{display:block;color:#3d4a5c;font-size:13px;line-height:1.6;margin-top:3px}
+  /* 想明白的 · 一句一句的（一句话·句） */
+  .qlist{list-style:none;padding:0;margin:0}
+  .qlist li{padding:2px 0 12px 12px;border-left:2px solid var(--rule);margin:0 0 12px}
+  .qlist .qc{display:block;color:var(--red);font-size:12px;letter-spacing:.1em;margin-bottom:3px}
+  .qlist .qt{display:block;font-size:15px;line-height:1.7}
+  .qlist .qs{display:block;color:var(--faint);font-size:12px;text-decoration:none;margin-top:4px;border-bottom:1px dotted var(--rule)}
+  .qlist .qs:hover{color:var(--red)}
   .proj{display:inline-block;font-size:11.5px;letter-spacing:.08em;color:var(--red);
     border:1px solid var(--red);padding:0 6px;border-radius:2px;margin-bottom:5px}
   .proj.th{color:var(--ink);border-color:var(--rule)}
@@ -143,13 +158,10 @@
 
       <p class="note-inline">每期：主标签＋判词，三段逻辑（发生了什么／这意味着什么／所以要关注什么）。<b>缺一段就不发。</b></p>
       <p class="more"><a href="/watch/">全部各期 →</a></p>
-    </div>
 
-    <!-- 右栏：实践 + 思考 -->
-    <div class="rail">
-
+    <!-- 写下的 · 文章（篇） -->
       <section>
-        <h2><em>实践</em> · 做出来的东西</h2>
+        <h2><em>写下的</em> · 一篇一篇的 ｜ 每篇都注明读了什么、核到哪一步</h2>
         <!-- NOTES:PRACTICE:START -->
         <ul class="rlist">
           <li><a href="/notes/mediators-change-protagonists">
@@ -178,34 +190,57 @@
           </a></li>
         </ul>
         <!-- NOTES:PRACTICE:END -->
+        <p class="more"><a href="/notes/">全部 60 篇 →</a></p>
+      </section>
+
+    </div>
+
+    <!-- 右栏：做出来的 + 想明白的 -->
+    <div class="rail">
+
+      <section>
+        <h2><em>做出来的</em> · 一件一件的 ｜ 能跑、有维护成本</h2>
+        <ul class="plist">
+          <li><a href="/watch/"><span class="pn">AI 观察线</span><span class="ps">🟢 在跑</span></a>
+            <span class="pd">每天扫 21 类公开源，一期只放三条＋一个没搞懂的。已出 <b>24</b> 期。</span></li>
+          <li><a href="/about"><span class="pn">收割机 ＋ 搅拌机</span><span class="ps">🟢 每天自己跑</span></a>
+            <span class="pd">抓取 → 过筛 → 成稿的一条流水线：抓多少、扔多少、立几条，每天自己记账。</span></li>
+          <li><a href="/index/"><span class="pn">素材库</span><span class="ps">🟢 在长</span></a>
+            <span class="pd"><b>2,235</b> 条，逐条标注来源性质（一手／二手）与可引用范围。它是我所有稿子的底。</span></li>
+          <li><a href="/notes/killing-thirst-with-poison"><span class="pn">「媒体的下一步」七篇</span><span class="ps">✅ 已发 4／7</span></a>
+            <span class="pd">公众号连载，从诊断到形态：毒酒 → 空地 → 抽梯 → 上桌 → 资格 → 形态 → 次序。</span></li>
+        </ul>
       </section>
 
       <section>
-        <h2><em>思考</em> · 想明白的一句话</h2>
-        <ul class="rlist">
-          <li><a href="/notes/original-or-revised-checklist">
-            <span class="proj th">验收</span>
-            <span class="rt">分数不是可靠性，是这张卷子上的一次成绩</span>
-          </a></li>
-          <li><a href="/notes/ai-output-narrative-price">
-            <span class="proj th">定价</span>
-            <span class="rt">AI 内容拿到的是叙事价，不是内容价</span>
-          </a></li>
+        <h2><em>想明白的</em> · 一句一句的 ｜ 抽掉上下文还能站住</h2>
+        <ul class="qlist">
+          <li><span class="qc">披露</span>
+            <span class="qt">标注能标出「这是 AI 做的」，标不出「这是拿谁的做的」。</span>
+            <a class="qs" href="/notes/labeled-ai-not-owned">← 出自《AI 混进工序，规矩只能自己写》</a></li>
+          <li><span class="qc">叙述</span>
+            <span class="qt">中介很少造假，它只是挑一个主角，然后让所有事实绕着这个人排队。</span>
+            <a class="qs" href="/notes/mediators-change-protagonists">← 出自《中介不造假，它换主角》</a></li>
+          <li><span class="qc">评价</span>
+            <span class="qt">好评给的是结论，差评给的是理由——而理由可被检验。</span>
+            <a class="qs" href="/notes/negative-reviews-need-evidence">← 出自《差评要举证，好评不用》</a></li>
+          <li><span class="qc">定价</span>
+            <span class="qt">AI 内容拿到的是叙事价，不是内容价。</span>
+            <a class="qs" href="/notes/ai-output-narrative-price">← 旧稿</a></li>
         </ul>
       </section>
 
     </div>
-
-    <div class="idx">
-      <b>索引</b>　<a href="/index/">研究 54 篇 ／ 工具 30+ ／ 标准条目 →</a>　　<b>关于</b>　<a href="/about">谁在写 · 这台机器怎么跑 · 更正记录 →</a>
-    </div>
-
-    <footer>
-      <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0 ·
-      联翩实验室 · 最后更新 2026-12-01
-    </footer>
-
   </div>
+
+  <div class="idx">
+    <b>索引</b>　<a href="/index/">研究 54 篇 ／ 工具 30+ ／ 标准条目 →</a>　　<b>关于</b>　<a href="/about">谁在写 · 这台机器怎么跑 · 更正记录 →</a>
+  </div>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0 ·
+    联翩实验室 · 最后更新 2026-12-03
+  </footer>
 
 </main>
 </body>
