@@ -366,6 +366,17 @@
 
 ---
 
+## 人文长期线（2026-12-04 立 · 与媒体线、广告线并列）
+
+> **追的不是「读过什么」，是「人怎么理解自己」。** 六个格子：阅读／哲理／反思／小说／电影／文化·生活。底料 **374 条**（一手 **122**／二手 **164**／S 11／C 77）。
+> **一条铁律**：引观点可以引二手，**引事实必须回到原书／原片／原文**；引用处一律写明「据某某书评」，⛔ 不写「这本书说」。
+
+- **已有五篇**（都不是按线写的，是按问题写的）：难受＝起效的观念史 `https://xuyuanlab.com/notes/side-effects-feel-like-efficacy`｜人是不是用语言思考 `https://xuyuanlab.com/notes/language-is-not-the-engine-of-thought`｜把困境说成气质问题 `https://xuyuanlab.com/notes/masculinity-crisis-sells-rent-crisis-does-not`｜人格是有方向的缺陷 `https://xuyuanlab.com/notes/lottery-to-character-conflict`｜会盯屏幕不会读长文 `https://xuyuanlab.com/notes/screens-and-long-texts`
+- **这条线最硬的一个约束**：**二手比一手多**（B 164 vs A 122）。书评是二手、影评是二手、连「这本书讲了什么」都常是二手。⇒ 每写一篇，至少一处直接引原书或指一段可复看的镜头。
+- **排队三篇**：AI 写小说缺的不是文笔，是「谁在受苦」／一本书被总结之后剩下的那一半是什么／影像不替人反思，只替人记住。
+
+---
+
 ## 广告长期线（2026-12-03 起 · 与媒体线并列）
 
 > 一条长期盯的位移：**广告业的入口、位子、计价三样在同时换主人**。不预测，只记账；每一格都要有前后两个时点的数。
