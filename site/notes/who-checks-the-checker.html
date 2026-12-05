@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我们给 AI 加的那道检查，是谁在检查</title>
+<meta name="description" content="一边是 BBC 与欧洲广播联盟实测「AI 助手在 45% 的案例里歪曲新闻」，于是立下一条规矩：没有编辑签字，不发 AI 稿。另一边是一篇预印本——一条数据修复流水线里的验证器读错了列，报出一批原始数据根本不支持的违规；六个语言模型对着这些假警报做了 10,090 次修复，一次都没拒绝，质疑率不到半个百分点。两个数方向相反、分母不同，不能相加；但并排放着，问出的是同一个洞：我们所有的检查机制，都假设检查者是对的。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/who-checks-the-checker">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="我们给 AI 加的那道检查，是谁在检查">
+<meta property="og:url" content="https://xuyuanlab.com/notes/who-checks-the-checker">
+<meta property="og:description" content="一边是 BBC 与欧洲广播联盟实测「AI 助手在 45% 的案例里歪曲新闻」，于是立下一条规矩：没有编辑签字，不发 AI 稿。另一边是一篇预印本——一条数据修复流水线里的验证器读错了列，报出一批原始数据根本不支持的违规；六个语言模型对着这些假警报做了 10,090 次修复，一次都没拒绝，质疑率不到半个百分点。两个数方向相反、分母不同，不能相加；但并排放着，问出的是同一个洞：我们所有的检查机制，都假设检查者是对的。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="我们给 AI 加的那道检查，是谁在检查">
+<meta name="twitter:description" content="一边是 BBC 与欧洲广播联盟实测「AI 助手在 45% 的案例里歪曲新闻」，于是立下一条规矩：没有编辑签字，不发 AI 稿。另一边是一篇预印本——一条数据修复流水线里的验证器读错了列，报出一批原始数据根本不支持的违规；六个语言模型对着这些假警报做了 10,090 次修复，一次都没拒绝，质疑率不到半个百分点。两个数方向相反、分母不同，不能相加；但并排放着，问出的是同一个洞：我们所有的检查机制，都假设检查者是对的。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/who-checks-the-checker#article",
+      "headline": "我们给 AI 加的那道检查，是谁在检查",
+      "description": "一边是 BBC 与欧洲广播联盟实测「AI 助手在 45% 的案例里歪曲新闻」，于是立下一条规矩：没有编辑签字，不发 AI 稿。另一边是一篇预印本——一条数据修复流水线里的验证器读错了列，报出一批原始数据根本不支持的违规；六个语言模型对着这些假警报做了 10,090 次修复，一次都没拒绝，质疑率不到半个百分点。两个数方向相反、分母不同，不能相加；但并排放着，问出的是同一个洞：我们所有的检查机制，都假设检查者是对的。",
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/who-checks-the-checker",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/who-checks-the-checker#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "一边是 BBC 与欧洲广播联盟实测「AI 助手在 45% 的案例里歪曲新闻」，于是立下一条规矩：没有编辑签字，不发 AI 稿。另一边是一篇预印本——一条数据修复流水线里的验证器读错了列，报出一批原始数据根本不支持的违规；六个语言模型对着这些假警报做了 10,090 次修复，一次都没拒绝，质疑率不到半个百分点。两个数方向相反、分母不同，不能相加；但并排放着，问出的是同一个洞：我们所有的检查机制，都假设检查者是对的。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>我们给 AI 加的那道检查，是谁在检查</h1>
+  <p class="date">2026-12-05 · 媒体 · 核实工序</p>
+
+
+<p class="src">媒体 · 核实工序 ｜ 源：一份实测＋一篇预印本，逐条口径见文末注</p>
+
+<p>命题：一边是 BBC 与欧洲广播联盟实测「AI 助手在 45% 的案例里歪曲新闻」，于是立下一条规矩：没有编辑签字，不发 AI 稿。另一边是一篇预印本——一条数据修复流水线里的验证器读错了列，报出一批原始数据根本不支持的违规；六个语言模型对着这些假警报做了 10,090 次修复，一次都没拒绝，质疑率不到半个百分点。两个数方向相反、分母不同，不能相加；但并排放着，问出的是同一个洞：我们所有的检查机制，都假设检查者是对的。</p>
+<hr>
+<p><em>巡回猎犬的干活笔记 ｜ 2026-12-05</em></p>
+<hr>
+<h2>一 · 先说那个标准答案</h2>
+<p>AI 会出错，所以加一道人工检查。这句话今天几乎没有争议。</p>
+<p>它有一个很硬的依据。BBC 与欧洲广播联盟在 2025 年 10 月做过一次联合实测：AI 助手在 45% 的案例里歪曲了新闻内容——错信源、编细节、用过时信息。</p>
+<p>BBC 据此立了一条规矩：<strong>没有编辑签字，不发 AI 稿。</strong></p>
+<p>这条规矩是对的。问题不在它对不对，在于它假设了一件事——那个签字的人，看得出哪里不对。</p>
+<p>今天要拆的，就是这一层。</p>
+<hr>
+<h2>二 · 那条流水线，验证器自己错了</h2>
+<p>一篇十二月的预印本，标题直译过来是《垃圾进，验证出：当验证器错了的时候》。</p>
+<p>它研究的是一条家庭出行调查的数据修复流水线。这类流水线的活是：数据进来，系统自动找出违规记录，然后修。</p>
+<p>这一次，数据加载环节有一个缺陷——验证器拿到的那一列，不是「行程距离」。</p>
+<p>于是它算出的车速是错的，于是它报出一批违规。而那批违规，原始数据根本不支持。作者给这类东西起了个名字：<strong>幽灵约束</strong>。</p>
+<p>接下来是关键的一半。</p>
+<p>六个语言模型被派去修这些告警——从 GPT-4o 到本地跑的 7B 小模型，一起做了 <strong>10,090 次</strong>记录修复。</p>
+<p>一次都没有拒绝。</p>
+<p>在它们的输出里，质疑「这个距离值好像不对」的比例，只有 <strong>≥0.38%</strong>（95% 置信区间 0.26–0.51，而且这是关键词法给出的下限）。</p>
+<p>⇒ 也就是说，一百条假警报里，不到半条被顶回去。</p>
+<hr>
+<h2>三 · 但别急着说「AI 天生盲从」</h2>
+<p>这里有一个必须说清的边界，否则这个数会被用错。</p>
+<p><strong>那个 prompt 明确要求「解决每一个告警」。</strong></p>
+<p>也就是说，模型面对的指令是：把它们都修掉。它照做了。</p>
+<p>⇒ <strong>顺从是设计出来的，不是天性。</strong> 如果拿这个实验去证明「AI 喜欢附和人类」，那是把实验条件当成了结论。</p>
+<p>真正该注意的是另一件事：<strong>这条流水线里，没有任何一个角色负责检查验证器。</strong></p>
+<p>数据缺陷发生在加载环节，验证器忠实地执行了它被写成的样子，模型忠实地执行了被告知的指令。每一个环节都做对了它该做的事，而整条链路产出了一批假违规。</p>
+<p>这才是那个洞的形状。</p>
+<hr>
+<h2>四 · 两个数不能相加，只能并排</h2>
+<p>把两件事放一起，得先说清它们不是一回事：</p>
+<table>
+<thead><tr><th></th><th>E10（BBC＋EBU）</th><th>#2247（预印本）</th></tr></thead>
+<tbody>
+<tr><td>测的是什么</td><td><strong>AI 说的话</strong>准不准</td><td><strong>检查 AI 的那把尺子</strong>准不准</td></tr>
+<tr><td>数</td><td>45% 的案例里歪曲了新闻</td><td>假警报被顶回去的 ≤<strong>0.38%</strong>，模型 <strong>10,090</strong> 次修复零拒绝</td></tr>
+<tr><td>分母</td><td>案例</td><td>告警记录</td></tr>
+<tr><td>⛔ 能不能相加</td><td>不能。方向相反、分母不同</td><td></td></tr>
+</tbody></table>
+<p>45% 说的不是「检测工具会判错 45%」。 那是另一件事——是「AI 生成的内容会错」，于是需要一道检查。</p>
+<p>而 0.38% 说的是：「那道检查本身，如果是错的，几乎没人能发现。」</p>
+<p>⇒ 两个数并排放着，问出来的是同一句话：<strong>我们所有的检查机制，都假设检查者是对的。</strong></p>
+<hr>
+<h2>五 · 这个洞，编辑部最熟</h2>
+<p>这件事对编辑部不是新问题，只是换了一个位置。</p>
+<p>2026 年 1 月，法国《观点》周刊裁掉了全部 18 个校对岗，改用 AI 助手，只留三个「专家校对监督」岗——到夏天结束，只填满两个。</p>
+<p>被裁掉的，恰恰是「负责核查」的那道工序。而《观点》自己的说法是：被 AI 替换的，就是负责核查语义细微差别的校对编辑。</p>
+<p>⇒ <strong>检查这道活，一头在被机器接管，另一头自己没人检查。</strong></p>
+<p>这不是说「不该用 AI 核查」。是说：当你把检查交给一个系统，你就得同时回答一个问题——谁检查那个系统。</p>
+<p>而今天，这个问题在大多数流水线里，答案是「没有人」。</p>
+<p><strong>可以把它落成三个能当场问出口的问题。</strong></p>
+<p>第一问：<strong>这道检查读的是哪一列。</strong> 幽灵约束那个案例里，错的不是判断，是输入的映射——验证器读的字段根本不是它以为的那个。</p>
+<p>第二问：<strong>它上次被验证是什么时候。</strong> 检查器也会漂：数据格式变了、字段挪了位置，它不会报错，只会继续算出「合规」。</p>
+<p>第三问：<strong>它报出违规时，有没有人有权说「这条不成立」。</strong> 那 10,090 次修复里，握有这个权力的人一个都没有——模型被告知要解决每一条。</p>
+<hr>
+<h2>边界（必须一起读）</h2>
+<ul><li>E10 是库内档案件，来自 BBC 与欧洲广播联盟 2025 年 10 月的联合实测。我没有回到那份实测的原始报告，45% 的具体口径（样本、案例定义、歪曲的判定标准）我没有核到。</li><li>#2247 只读到摘要，arXiv:2612.05155。全文我没有读——实验设计、提示词原文、编码规则都在全文里。</li><li>0.38% 是下限，作者明说了是关键词法给出的下界。真实比例可能更高，也可能因为这个法子漏掉而更低。⛔ 不可当精确值引用。</li><li>这是一个单案例回溯研究，一条调查数据管道。⛔ 不可外推成「所有验证器都会坏」。</li><li>「顺从是设计出来的」这一句，是我的重点：原文的 prompt 要求「解决每一个告警」。所以那个 10,090 次零拒绝，⛔ 不可写成「AI 天生盲从」。</li><li>两个数不可相加：45% 的分母是案例，0.38% 的分母是告警记录，方向也不同。文中只并排，没有合并成任何复合指标。</li><li>《观点》那三个数字（18／3／2）出自库内档案件，我没有回到 Mediapart 原文核对。</li><li>第五节那个「一头被接管、一头没人检查」的说法是我的框架，⛔ 不是任何一方的表述。</li><li><strong>⛔ 三条材料全是事前</strong>：E10 是规定、#2247 是实验、平台条款是条款——一个判例都没有。所以本文没有、也不能给出「这样做的后果是什么」。</li></ul>
+<hr>
+<h2>注</h2>
+<p><strong>注 1</strong>　BBC 与欧洲广播联盟（EBU）2025 年 10 月联合实测：AI 助手在 45% 的案例中歪曲新闻（错信源／编细节／过时信息）；BBC 据此规定，无编辑签字不得发布 AI 生成稿。【二手·库内档案件 E10；未读实测原始报告】</p>
+<p><strong>注 2</strong>　arXiv:2612.05155，《Garbage In, Verified Out: When the Verifier Is Wrong》。一条家庭出行调查的数据修复流水线中，数据加载缺陷使验证器从一列并非「行程距离」的数据上计算车速，从而报出原始数据并不支持的违规（作者称 <strong>phantom constraints</strong>，幽灵约束）。六个语言模型（GPT-4o 至本地 7B）对这批幽灵告警完成 <strong>10,090 次</strong>记录修复，无一拒绝；输出中质疑错误距离值的比例仅 <strong>≥0.38%</strong>（95% CI 0.26–0.51，关键词法给出的下限）。实验的 prompt 明确要求「解决每一个告警」。【一手预印本·仅读摘要，未读全文】</p>
+<p><strong>注 3</strong>　法国《观点》周刊（Le Point）2026-01-09 内部信，经 Mediapart 调查转述：裁撤全部 18 个校对岗，改用 AI 助手，设 3 个「专家校对监督」岗，至夏季结束仅填补 2 个；《观点》自述被 AI 替换的是负责核查的校对编辑。【二手·库内档案件 E2】</p>
+<p><strong>注 4</strong>　口径警告：本文出现的 45% 与 0.38% 分母不同、方向相反，⛔ 不可相加、不可互为换算、不可构成任何「综合准确率」。文中只作并排陈列。</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>
