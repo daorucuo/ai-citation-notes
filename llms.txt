@@ -4,4 +4,4 @@
 
 ## 文章
 
-- [AI 办公的十亿广告，正在替自研做市场教育](https://example.local/notes/ai-office-ad-spend.html) — 2026-12-06：2027 年上半年，阿里为千问办公准备约四亿元广告，字节为豆包工作备了同量级预算，加上腾讯的 WorkBuddy，半年合计超过十亿元。就在预算敲定的同一周，一线销售传回的是另一种数
+- [AI 办公的十亿广告，正在替自研做市场教育](https://daorucuo.github.io/ai-citation-notes/notes/ai-office-ad-spend.html) — 2026-12-06：2027 年上半年，阿里为千问办公准备约四亿元广告，字节为豆包工作备了同量级预算，加上腾讯的 WorkBuddy，半年合计超过十亿元。就在预算敲定的同一周，一线销售传回的是另一种数
