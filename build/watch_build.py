@@ -304,7 +304,18 @@ if __name__ == "__main__":
         rest = "\n".join(
             f'        <li><a href="/watch/{r["date"]}"><span class="od">No.{r["no"]} · {r["date"]} · {r["n"]} 条</span>'
             f'<span class="ot">{html.escape(r["lead"])}</span></a></li>' for r in rows[1:1 + HOME_LIST])
-        replace_region("index.html", "HOME", lead + "\n\n      <ul class=\"olist\">\n" + rest + "\n      </ul>")
+        # 🔴 2026-12-06 加（起因 #2258 第③条「发出去的东西本身在求人」）：
+        #    首页观察横带底部原来是一句静态说明 + 一个**写死的期数**（实测停在「全部 24 期」，
+        #    而当天已经是第 27 期 —— 谁手改都会再烂一次）。
+        #    ⇒ 把「已出 N 期 ＋ 今天这一期的判词 ＋ 全部 N 期」放进机器段里一起生成，**它就不会再过期**。
+        # ⚠️ 不能用 len(rows)：OBS 列表有上限（LIMIT_INDEX=20），rows 是被截断后的。
+        #    实测第一版就写成了「已出 20 期」—— 而当天是第 27 期。总期数必须**另数文件**。
+        total = sum(1 for f in CONTENT.glob("*.md")
+                    if not f.name.startswith("_") and f.name.lower() != "readme.md")
+        foot = (f'<p class="note-inline"><b>已出 {total} 期</b>　'
+                f'今天第 {w["no"]} 期：{html.escape(w["lead"])}　'
+                f'<a class="inl" href="/watch/">全部 {total} 期 →</a></p>')
+        replace_region("index.html", "HOME", lead + "\n\n      <ul class=\"olist\">\n" + rest + "\n      </ul>\n\n    " + foot)
         wl = "\n".join(
             f"""  <a class="entry" href="/watch/{r['date']}">
     <p class="date">No.{r['no']} · {r['date']} · {r['n']} 条</p>
