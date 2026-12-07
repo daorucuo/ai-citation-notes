@@ -15,7 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "watch"
 SITE = ROOT / "site"
-HARVEST = Path("/Users/xuyuan/WorkBuddy/素材库/materials/收割机/3_报告")
+# 🔴 2026-12-07 改：收割机已搬进 inkforge（搬家不是抄家，生产线在新区跑）
+HARVEST = Path("/Users/xuyuan/WorkBuddy/inkforge/抓/收割机/3_报告")
 LIMIT_INDEX = 20   # /watch/ 列表上限（版面容量，不是数量目标）
 HOME_LIST = 6      # 首页观察横带里「其余各期」只放 6 条（2 列 × 3 行）——
                    # 2026-12-03 导演令：观察和写下的要同在第一屏，列表必须砍短
