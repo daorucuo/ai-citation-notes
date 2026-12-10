@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>媒体可以给会造工具的记者当孵化器</title>
+<meta name="description" content="新闻室里一直有一批会造东西的人，编码代理让他们第一次能一个人交付过去要一个团队的活。可产品造出来接不进发布系统，三道门把它挡在外面。这篇不给哀叹，给一个正向的提法：编辑部可以把自己做成孵化器——用名字替这些产品担保，用位置和数据权限换产品，趁背书还值钱的时候把这笔交易做成；也把两类人怎么留写清——做成的和没做成的，留法完全不同。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/media-as-incubator">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="媒体可以给会造工具的记者当孵化器">
+<meta property="og:url" content="https://xuyuanlab.com/notes/media-as-incubator">
+<meta property="og:description" content="新闻室里一直有一批会造东西的人，编码代理让他们第一次能一个人交付过去要一个团队的活。可产品造出来接不进发布系统，三道门把它挡在外面。这篇不给哀叹，给一个正向的提法：编辑部可以把自己做成孵化器——用名字替这些产品担保，用位置和数据权限换产品，趁背书还值钱的时候把这笔交易做成；也把两类人怎么留写清——做成的和没做成的，留法完全不同。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="媒体可以给会造工具的记者当孵化器">
+<meta name="twitter:description" content="新闻室里一直有一批会造东西的人，编码代理让他们第一次能一个人交付过去要一个团队的活。可产品造出来接不进发布系统，三道门把它挡在外面。这篇不给哀叹，给一个正向的提法：编辑部可以把自己做成孵化器——用名字替这些产品担保，用位置和数据权限换产品，趁背书还值钱的时候把这笔交易做成；也把两类人怎么留写清——做成的和没做成的，留法完全不同。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/media-as-incubator#article",
+      "headline": "媒体可以给会造工具的记者当孵化器",
+      "description": "新闻室里一直有一批会造东西的人，编码代理让他们第一次能一个人交付过去要一个团队的活。可产品造出来接不进发布系统，三道门把它挡在外面。这篇不给哀叹，给一个正向的提法：编辑部可以把自己做成孵化器——用名字替这些产品担保，用位置和数据权限换产品，趁背书还值钱的时候把这笔交易做成；也把两类人怎么留写清——做成的和没做成的，留法完全不同。",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/media-as-incubator",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/media-as-incubator#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "新闻室里一直有一批会造东西的人，编码代理让他们第一次能一个人交付过去要一个团队的活。可产品造出来接不进发布系统，三道门把它挡在外面。这篇不给哀叹，给一个正向的提法：编辑部可以把自己做成孵化器——用名字替这些产品担保，用位置和数据权限换产品，趁背书还值钱的时候把这笔交易做成；也把两类人怎么留写清——做成的和没做成的，留法完全不同。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>媒体可以给会造工具的记者当孵化器</h1>
+  <p class="date">2026-12-10 · 媒体 · 编辑部</p>
+
+<div class="lead"><p>新闻室里一直有一批会造东西的人，编码代理让他们第一次能一个人交付过去要一个团队的活。可产品造出来接不进发布系统，三道门把它挡在外面。这篇不给哀叹，给一个正向的提法：编辑部可以把自己做成孵化器——用名字替这些产品担保，用位置和数据权限换产品，趁背书还值钱的时候把这笔交易做成；也把两类人怎么留写清——做成的和没做成的，留法完全不同。</p></div>
+<p class="src">媒体 · 编辑部 ｜ 2026-12-10</p>
+
+<hr>
+<h2>一 · 一个记者做了个税务计算器</h2>
+<p>报税季来了，他做了个交互式工具：读者填几个数，就知道自己该交多少、哪些抵扣能用。</p>
+<p>这种东西过去做不出来。不是想法难，是要前端、要后端、要接进站点的发布系统，一条腿缺了都上不了线。</p>
+<p>现在他一个人做出来了。</p>
+<p>然后它卡在门口。</p>
+<h2>二 · 会造东西的人，一直都有</h2>
+<p>Jaemark Tordecilla 在 Nieman Lab 的年度预测里给这群人起过名字，叫「建造者」——看见一个新东西，第一反应是弄明白自己能拿它干什么〔注 1〕。</p>
+<p>他们是最早用上个人电脑的那批。一九八二年，记者 James Fallows 在《大西洋月刊》上写他用电脑的感受：坐下来写信或者写稿，只要敲键盘，字就出现在屏幕上。</p>
+<p>后来是桌面出版、电子表格、博客、社交媒体、数据新闻，现在是编码代理。</p>
+<p>同一批人，同一个动作：把新工具塞进自己的活儿里。</p>
+<h2>三 · 今天真正变了的一点</h2>
+<p>变化不在「一个人也能写代码」。</p>
+<p>Tordecilla 的说法是：有了编码代理，建造者型记者能自己开发并交付过去要一整个团队才做得出的东西〔注 1〕。</p>
+<p>关键词是交付。过去那个税务计算器要说服技术部门排期，排半年，做完还不一定上得了。现在他从零做到能用，只要几周。</p>
+<p>生产这一端通了。</p>
+<h2>四 · 卡在几道门上</h2>
+<p>原文最硬的一段在这里：今天新闻室的工作流，是按前 AI 时代设计的。记者造出仪表盘或交互式计算器，没有一条现成的路把它接进发布系统〔注 1〕。</p>
+<p>具体三道门。一是安全审查。二是集成复杂度，要接进付费墙和既有发布系统，不是挂个静态页。三是「不是我们这儿发明的」症候群——技术团队收到记者交来的东西，心里那句话是「这算谁的」〔注 1〕。</p>
+<p>前两道是工程问题，花钱能解。</p>
+<p>第三道不是工程问题。它问的是编制、归属和功劳，而这三样从来没写进任何一份编辑部流程。</p>
+<h2>五 · 第一笔交易：媒体给名字，记者给产品</h2>
+<p>这是这篇最想说的部分。</p>
+<p>一个记者做出一个工具，最缺的往往不是技术，是有人信。读者凭什么在一个陌生链接里填自己的收入数字？因为他知道这东西背后是谁。</p>
+<p>机构的招牌在这里值钱。它替一个陌生的产品做了担保，而担保这件事，一个人自己做不了——他可以给自己的项目起名，但名字在第一天没有任何信用。</p>
+<p>于是有一笔交易成立：</p>
+<p>媒体出三样——名字、位置、数据权限。名字是信用，位置是能挂上线的地址，数据权限是接入真实业务的口子。</p>
+<p>记者出一样——产品。</p>
+<p>这就是孵化器的定义。不是给钱，不是给工位，是<strong>用机构已有的信用，替一个还没有信用的东西背书</strong>。</p>
+<p>Tordecilla 的判断更克制：多数媒体机构还没有准备好承接这份价值〔注 1〕。承接这两个字用得准，它预设了东西已经在门口。</p>
+<h2>六 · 窗口期是有限的</h2>
+<p>为了让上面这笔交易显得划算，得说清它为什么不等人。</p>
+<p>原文的推论是：建造者可能发现，自己不再需要属于一家新闻机构，也能开发、分发、变现自己的产品——尤其当他们继续被机构的技术部门折腾的时候〔注 1〕。</p>
+<p>这句话反过来读就是窗口期。</p>
+<p>初期，他需要背书，因为没人知道他是谁。可背书的价值随着他的作品一起衰减：一旦有了受众、有了口碑、有了收入，机构的招牌对他就不再稀缺。</p>
+<p>所以他越成功，这笔交易对他越不划算。孵化器如果动作慢，做的永远是最后一轮。</p>
+<h2>七 · 上一次发生过一样的事</h2>
+<p>原文自己给了类比，给得很准。</p>
+<p>当年社交媒体创作在新闻室里是「次要技能」，不算一条正经的路。结果一批有才华的创作者在外面建起了受众、品牌和生意，机构眼看着人走了，才回头承认那是一门手艺。</p>
+<p>作者还补了一句扎人的对比：今天做一个数据仪表盘，耗时和做一条 TikTok 短视频差不多〔注 1〕。</p>
+<p>同样的手艺、同样的耗时，被当成正经活的进了编制，另一种被当成副业。</p>
+<h2>八 · 孵化器怎么搭：三件能落地的事</h2>
+<p>原文给的方向是「像养创作者那样养建造者」〔注 1〕。这句话拆开，是三件事。</p>
+<p>一是给位置，不给头衔。仪表盘需要一个能挂上去的地址、一份能跑起来的权限，不需要「创新工作室」的牌子。牌子是给人的，位置是给产品的，先给产品。</p>
+<p>二是把技术部门从守门人变成合作方。三道门里有两道是他们的，用流程解掉：记者交来的产品必须给一次书面评审答复，不许无限期拖着。答复可以是拒绝，但要有理由。</p>
+<p>三是把建造写进考核。不写进考核的事，在编辑部里活不过两个季度。</p>
+<p>再加一条原文没提、但顺着它的逻辑该有的：<strong>给分成。</strong> 如果产品真的带来了订阅或广告收入，造它的人该分到一份。名字可以白给，收入不能。</p>
+<h2>九 · 接纳不成功，人往哪去</h2>
+<p>一个记者花两个月做了个工具，没人用，或者技术部门最后没接。这时候怎么办？</p>
+<p>多数机构的默认动作是：项目结束，人回原岗，此事不提。代价在下次——他不会再做第二个。</p>
+<p>判断有三条。</p>
+<p>一是项目可以死，能力不能连坐。砍掉时要写清为什么砍：没人用、接不进去，还是方向错了。</p>
+<p>二是允许「造了没用」的东西进档案。编辑部只记发过的稿，不记造过的东西，于是造工具在考核里永远是零。</p>
+<p>三是同一个人第二次提想法时，第一次失败不该被当成他的履历。</p>
+<h2>十 · 接纳成功，人怎么留</h2>
+<p>这一问比失败那问更少人提，也更难。</p>
+<p>工具做成了，用的人多，然后会怎样？</p>
+<p>三种走向，原文没写，按常见路径列。</p>
+<p>一是被别处挖走。这是最轻的一种，至少他还在这个行业里。</p>
+<p>二是变成部门之间的争夺对象：工程团队要人、编辑部要人，最后他一半时间在开会。</p>
+<p>三是机构发现自己养出了一个能独立接活的人，于是开始防他。</p>
+<p>判断只有一句：<strong>接纳成功的标志不是把他升成主管，是给他第二个项目。</strong></p>
+<p>升职是把人从做事的位置挪到管事的位置，那恰好是掐死这类人最快的方法。</p>
+<h2>十一 · 反证与缺口</h2>
+<p>先说三条不利于本文的。</p>
+<p>一，「不是我们这儿发明的」在原文里是推测语气，我写成这句时要留着这个分寸：没有证据说明多数技术团队因为这个才拖，安全与集成复杂度是更常见的原因。</p>
+<p>二，「耗时差不多」是作者经验，没有测量。</p>
+<p>三，没有成功案例。原文没给一家机构把建造者的产品顺利接进发布系统的例子。这可能是篇幅所限，也可能是例子本来就少，两种情况含义完全不同，我没有材料分辨。</p>
+<p>缺口更干脆：没有任何一家机构给出这类工具的成本、收入或岗位变化数据。</p>
+<p>所以这篇停在一个具体的提法上——<strong>做孵化器</strong>，而不是停在一个判断上。它能不能成，要看有没有机构愿意先拿出一块位置、一条数据权限、一份分成比例。</p>
+<h2>边界（必须一起读）</h2>
+<ul><li>建造者传统、三道门、创作者类比、「可能不再需要新闻机构」、「多数机构未准备好承接」全部出自 Tordecilla 那篇原文〔注 1〕，我读的是全文。</li><li>「孵化器」「第一笔交易」「窗口期」「给分成」是我的提法，⛔ 不是原文结论，也不是行业共识。</li><li>「不是我们这儿发明的」在原文里是推测语气，本文已按推测处理〔注 1〕。</li><li>「做一个仪表盘与一条短视频耗时差不多」是作者经验，无测量数据。</li><li>文中没有任何机构的成本、收入、岗位变化数据。⛔ 不许推导「做孵化器就一定能留住人」。</li><li>第八节的「给分成」没有任何案例支撑，是顺着逻辑的提法，⛔ 当建议看，别当经验。</li></ul>
+<h2>注</h2>
+<p><strong>注 1</strong>〔一手·原文〕Jaemark Tordecilla, “The builder-journalist is the new creator-journalist”，Nieman Lab，2026-12-07。要点：新闻室内一直存在「建造者」传统（个人电脑、桌面出版、电子表格、博客、社交媒体、数据新闻、AI），文中引 James Fallows 一九八二年《大西洋月刊》评论文《Living with a computer》；编码代理使建造者能独立交付过去需一个团队的产品；但新闻室工作流按前 AI 时代设计，记者所作仪表盘与交互式计算器难以接入发布系统，机构技术团队常因安全顾虑、接入付费墙与发布系统的复杂度、以及「非我发明」症候群而拖延（原文对第三项用 likely）；作者判断多数机构尚未准备好承接这份价值；并类比创作者经济：社媒创作曾被视作次要技能，结果创作者在机构外建立受众、品牌与生意；作者推论建造者可能不再需要属于新闻机构即可开发、分发与变现；建议机构如培育创作者般培育建造者。</p>
+<p><strong>注 2</strong>〔一手·原文·旁证〕Sonali Verma, “News organizations will finally understand the value of what they produce”，Nieman Lab，2026-12-07。要点：新闻业的困境是焦点问题而非财务问题；机构想对太多人做太多事，数据泛滥却未据此行动；预测机构将定出真正独特之处并停掉其余，并提出「真正的价值不在文章，而在文章背后的知识与流程」。本文用作旁证：机构最缺的是可交付物。</p>
+<p><strong>注 3</strong>〔二手·行业报道·旁证〕Brooklee Han, “Why broker-owners are ditching ‘hope,’ trimming their tech for 2027”，HousingWire，2026-12-07。要点：HomeServices of America 首席执行官称将技术供应商由一百三十家削减至三家，借《Nudge》中 nudge／sludge 一说，称过去采购的大量工具属「淤积」。该数字为受访者自述，与本篇议题不构成因果，仅说明「说不清价值的东西最先被砍」。</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>
