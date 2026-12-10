@@ -55,6 +55,18 @@ def readings(date):
             #   同一类坑第二次（11-25 那次是 `逐源.NewsNow.抓回`）：**字段名一变，读数就静默变假。**
             _lk = d.get("料仓") or {}
             r["stored"] = _lk.get("今日条目") or _lk.get("今日条数")
+            # ★★★ 2026-12-10 修：收割机把**整份报告**的键名换成了英文
+            #   （`报告/日期/料仓` → `date/line/granary`，`逐源` → `sources`），
+            #   中文键一个都不剩 ⇒ stored/scan 全空，页面印「读数未取」。
+            #   对账过：`granary.items` 就是旧 `料仓.今日条目` 的同一个量 ——
+            #     12-09 报告 `料仓.今日条目` = 954 ＝ 当日站上「今日落仓 954 条」；
+            #     12-10 报告 `granary.items` = 597 ＝ `granary.composition`
+            #     （A1 50 ＋ RSS 140 ＋ arXiv 407）之和，构成口径与旧版逐项对齐。
+            #   ⛔ 只映射这一个对得上的字段；别把 granary.batches 当条数、也别把
+            #   搅/覆盖件的「进料 870」塞进来（那是另一套口径，含旧链）。
+            _g = d.get("granary") or d.get("granary_today") or {}
+            if r["stored"] is None and isinstance(_g, dict):
+                r["stored"] = _g.get("items")
             if r["scan"] is None:
                 nn2 = ((d.get("逐源") or {}).get("NewsNow") or {})
                 r["scan"] = nn2.get("抓回")
