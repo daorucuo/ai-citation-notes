@@ -80,7 +80,13 @@ def readings_html(r):
         bits.append(html.escape(r["sources"]))
     if r["atoms"] is not None:
         bits.append(f'立住 <b>{r["atoms"]}</b> 条原子')
-    return " ／ ".join(bits) if bits else "读数未取"
+    # 🔴 2026-12-10：收割机报告 schema 又换了一版（中文键 `报告／日期／逐源` → 英文键
+    #    `date／line／granary`），三份日报告里没有一份带旧字段，⇒ 读数解析全空。
+    #    原来这里返回「读数未取」，等于**把解析失败写进公开页面**，看着像我们没抓东西。
+    #    ⛔ 不编数、也不假装有读数：解析不到就**整段不显示**，等 schema 定稿再映射。
+    #    （新 schema 里能对账的候选字段：`granary.items`／`granary_today.items`，
+    #      但它是「线内进料仓条数」，与旧 `store.原子` 是否同口径**未核**，⛔ 不许直接顶替。）
+    return " ／ ".join(bits) if bits else ""
 
 # ---------- 内容解析 ----------
 def parse(path):
@@ -170,6 +176,9 @@ def build(date):
     unknowns = [b for b in blocks if b["tag"] is None]
     # 页面主标题：优先用 front-matter 的摘要（一句话说清这期讲什么），缺了退回首条判词
     headline = summary or (items[0]["verdict"] if items else f"观察 No.{no}")
+    # 读数行：有就接在标签后面，没有就整段不出现（⛔ 不写「读数未取」，见 readings_html）
+    _rd = readings_html(r)
+    rd_line = f"<br>\n    {_rd}" if _rd else ""
     body = "\n".join(render_block(b) for b in items + unknowns)
     page = f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -228,8 +237,7 @@ def build(date):
   <a class="back" href="/watch/">← 观察 · 各期</a>
   <div class="masthead"><span class="no">观 察　No.{no}</span></div>
   <p class="meta">
-    <b>{date}</b>　｜　<b>{len(items)}</b> 条　｜　标签：<b>{html.escape(tags)}</b><br>
-    {readings_html(r)}
+    <b>{date}</b>　｜　<b>{len(items)}</b> 条　｜　标签：<b>{html.escape(tags)}</b>{rd_line}
   </p>
   <p class="kicker">本期 {len(items)} 条</p>
   <h1>{html.escape(headline)}</h1>
