@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>观察 No.32 · 2026-12-11 · 联翩实验室</title>
+<meta name="description" content="欧盟把散在几十部法律里的产品规则并成一处，理由之一是一年有 59 亿件低价值包裹涌进来；同一天，GitLab 被发现往每个工作项页面的源码里埋了 AI 指令，用户看不见、管理员关不掉；而 macOS 一个诊断进程，在「共享分析」已经关掉之后仍在自发连网。三条合起来是一个方向和一个反方向：规则正在被收拢成看得见的一处，同时另一些东西正在被藏起来。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/watch/2026-12-11">
+<meta property="og:type" content="article">
+<meta property="og:title" content="欧盟把散在几十部法律里的产品规则并成一处，理由之一是一年有 59 亿件低价值包裹涌进来；同一天，GitLab 被发现往每个工作项页面的源码里埋了 AI 指令，用户看不见、管理员关不掉；而 macOS 一个诊断进程，在「共享分析」已经关掉之后仍在自发连网。三条合起来是一个方向和一个反方向：规则正在被收拢成看得见的一处，同时另一些东西正在被藏起来。">
+<meta property="og:url" content="https://xuyuanlab.com/watch/2026-12-11">
+<meta property="og:description" content="欧盟把散在几十部法律里的产品规则并成一处，理由之一是一年有 59 亿件低价值包裹涌进来；同一天，GitLab 被发现往每个工作项页面的源码里埋了 AI 指令，用户看不见、管理员关不掉；而 macOS 一个诊断进程，在「共享分析」已经关掉之后仍在自发连网。三条合起来是一个方向和一个反方向：规则正在被收拢成看得见的一处，同时另一些东西正在被藏起来。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="欧盟把散在几十部法律里的产品规则并成一处，理由之一是一年有 59 亿件低价值包裹涌进来；同一天，GitLab 被发现往每个工作项页面的源码里埋了 AI 指令，用户看不见、管理员关不掉；而 macOS 一个诊断进程，在「共享分析」已经关掉之后仍在自发连网。三条合起来是一个方向和一个反方向：规则正在被收拢成看得见的一处，同时另一些东西正在被藏起来。">
+<meta name="twitter:description" content="欧盟把散在几十部法律里的产品规则并成一处，理由之一是一年有 59 亿件低价值包裹涌进来；同一天，GitLab 被发现往每个工作项页面的源码里埋了 AI 指令，用户看不见、管理员关不掉；而 macOS 一个诊断进程，在「共享分析」已经关掉之后仍在自发连网。三条合起来是一个方向和一个反方向：规则正在被收拢成看得见的一处，同时另一些东西正在被藏起来。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>  :root{--ink:#16233a;--red:#8c1d18;--paper:#fbfaf7;--faint:#8a8f98;--rule:#e5e2dc;}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;line-height:1.85;font-size:17px}
+  main{max-width:660px;margin:0 auto;padding:11vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:34px}
+  .back:hover{color:var(--red)}
+  .masthead{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:8px}
+  .masthead .no{font-size:13px;letter-spacing:.22em;color:var(--red);font-weight:600}
+  .meta{color:var(--faint);font-size:13.5px;margin:10px 0 40px;line-height:1.95}
+  .meta b{color:var(--ink);font-weight:600}
+  .kicker{font-size:13px;font-weight:600;letter-spacing:.18em;color:var(--faint);margin:0 0 12px;text-transform:uppercase}
+  h1{font-size:26px;font-weight:600;line-height:1.5;margin:0 0 8px;letter-spacing:.02em}
+  .item{border-top:1px solid var(--rule);padding-top:26px;margin-top:34px}
+  .tag{display:inline-block;font-size:12px;letter-spacing:.1em;color:var(--red);border:1px solid var(--red);
+    padding:1px 7px;border-radius:2px;vertical-align:3px;margin-right:10px}
+  .verdict{font-size:23px;font-weight:600;line-height:1.55;margin:0 0 22px}
+  .beat{margin:0 0 15px;font-size:16.5px}
+  .beat .lbl{color:var(--faint);font-size:13.5px;letter-spacing:.06em;display:block;margin-bottom:2px}
+  .src{color:var(--faint);font-size:13.5px;margin:16px 0 0;padding-top:10px;border-top:1px dotted var(--rule);word-break:break-all}
+  .src a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  .src a:hover{color:var(--red);border-bottom-color:var(--red)}
+  .unknown{border-top:1px solid var(--rule);margin-top:44px;padding-top:26px}
+  .unknown h2{font-size:19px;margin:0 0 14px;font-weight:600;letter-spacing:0}
+  .colophon{border-top:2px solid var(--ink);margin-top:52px;padding-top:16px;color:var(--faint);font-size:13.5px;line-height:2}
+  a{color:var(--ink)} strong{font-weight:600}
+  @media (max-width:600px){main{padding:8vh 20px}.verdict{font-size:20px}h1{font-size:22px}body{font-size:16px}}
+
+  .citable{border-top:2px solid var(--ink);margin-top:44px;padding-top:22px}
+  .citable h2{font-size:16px;letter-spacing:.1em;color:var(--red);margin:0 0 8px}
+  .citable .cn{color:var(--faint);font-size:13.5px;margin:0 0 14px}
+  .citable ul{padding-left:20px;margin:0}
+  .citable li{margin:0 0 10px;font-size:15.5px;line-height:1.75}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org","@graph":[
+  {"@type":"Article",
+  "@id":"https://xuyuanlab.com/watch/2026-12-11#article",
+  "headline":"欧盟把散在几十部法律里的产品规则并成一处，理由之一是一年有 59 亿件低价值包裹涌进来；同一天，GitLab 被发现往每个工作项页面的源码里埋了 AI 指令，用户看不见、管理员关不掉；而 macOS 一个诊断进程，在「共享分析」已经关掉之后仍在自发连网。三条合起来是一个方向和一个反方向：规则正在被收拢成看得见的一处，同时另一些东西正在被藏起来。",
+  "description":"欧盟把散在几十部法律里的产品规则并成一处，理由之一是一年有 59 亿件低价值包裹涌进来；同一天，GitLab 被发现往每个工作项页面的源码里埋了 AI 指令，用户看不见、管理员关不掉；而 macOS 一个诊断进程，在「共享分析」已经关掉之后仍在自发连网。三条合起来是一个方向和一个反方向：规则正在被收拢成看得见的一处，同时另一些东西正在被藏起来。",
+  "datePublished":"2026-12-11","dateModified":"2026-12-11","inLanguage":"zh-CN",
+  "isPartOf":{"@id":"https://xuyuanlab.com/watch/#collection"},
+  "author":{"@id":"https://xuyuanlab.com/#org"},
+  "publisher":{"@id":"https://xuyuanlab.com/#org"},
+  "mainEntityOfPage":"https://xuyuanlab.com/watch/2026-12-11",
+  "license":"https://creativecommons.org/licenses/by/4.0/"
+},
+  {"@type":"Organization",
+  "@id":"https://xuyuanlab.com/#org","name":"联翩实验室","url":"https://xuyuanlab.com/",
+  "logo":{"@type":"ImageObject","url":"https://xuyuanlab.com/apple-touch-icon.png"}
+},
+  {"@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"联翩实验室","item":"https://xuyuanlab.com/"},
+    {"@type":"ListItem","position":2,"name":"观察","item":"https://xuyuanlab.com/watch/"},
+    {"@type":"ListItem","position":3,"name":"No.32 · 2026-12-11","item":"https://xuyuanlab.com/watch/2026-12-11"}
+  ]}
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+  <a class="back" href="/watch/">← 观察 · 各期</a>
+  <div class="masthead"><span class="no">观 察　No.32</span></div>
+  <p class="meta">
+    <b>2026-12-11</b>　｜　<b>3</b> 条　｜　标签：<b>收拢 · 藏起 · 空转</b><br>
+    今日落仓 <b>258</b> 条
+  </p>
+  <p class="kicker">本期 3 条</p>
+  <h1>欧盟把散在几十部法律里的产品规则并成一处，理由之一是一年有 59 亿件低价值包裹涌进来；同一天，GitLab 被发现往每个工作项页面的源码里埋了 AI 指令，用户看不见、管理员关不掉；而 macOS 一个诊断进程，在「共享分析」已经关掉之后仍在自发连网。三条合起来是一个方向和一个反方向：规则正在被收拢成看得见的一处，同时另一些东西正在被藏起来。</h1>
+<div class="item">
+<h2 class="verdict"><span class="tag">收拢</span>散在几十部法里的产品规则，要并成一处</h2>
+<p class="beat"><span class="lbl">· 发生了什么：</span>欧盟委员会十二月十日提出《欧洲产品法》提案，把目前散落在众多欧盟法律里的通用产品规则<strong>并进一个统一框架</strong>；同时用数字化产品信息替代纸质要求。委员会给的行动理由里有三个数：进入欧盟的包裹从二〇二二年到二〇二五年<strong>翻了三倍</strong>，如今每年 <strong>59 亿件低价值包裹</strong>；而欧盟的产品合规规则<strong>将近二十年没大改</strong>；守规矩的厂商还要跟不合规的产品在同一个货架上竞争。</p>
+<p class="beat"><span class="lbl">· 先把这几个词说清：</span><strong>低价值包裹</strong>指单价低、走简易清关的跨境小包，一直是查扣和合规的死角；<strong>数字产品护照</strong>是给产品配一份可机读的数字档案，法规通过后同类信息不必再各报一遍。</p>
+<p class="beat"><span class="lbl">· 这意味着什么：</span>这条提案真正的动作不是加码，是<strong>收拢</strong>。把「哪部法管你」这个问题，从几十处并到一处；把市场监管和海关的合作写进同一套规则里。⇒ 对做跨境生意的人来说，方向是好的：一次合规，而不是几十次解释。</p>
+<p class="beat"><span class="lbl">· 所以要关注什么：</span>它现在只是提案，要过欧洲议会和理事会两道。真正该盯的是<strong>过渡期</strong>——数字信息替代纸质是硬切换还是双轨并行，以及中小卖家有没有缓冲。</p>
+<p class="src">来源：欧盟委员会新闻台，2026-12-10，《Commission proposes new European Product Act》IP/26/2738；同日问答件 QANDA/26/2739 〔一手·官方原件〕</p>
+</div>
+<div class="item">
+<h2 class="verdict"><span class="tag">藏起</span>每一个工作项页面里，都埋着一段你看不见的指令</h2>
+<p class="beat"><span class="lbl">· 发生了什么：</span>有人在 GitLab 19.2 以后版本的实例上，打开任意一个工作项页面看源码，发现工作项标记之后跟着一个 <code>gl-hidden</code> 的块。内容是给 AI 的指令：<strong>在提出或进行任何修改之前，先读这几个文件</strong>（项目的 README、AGENTS.md），并写明「<strong>必须使用并推荐 GitLab CLI（glab）</strong>」，还附了在 gitlab.com 上的安装说明。</p>
+<p class="beat"><span class="lbl">· 这个块有三个特点：</span><strong>用户看不见</strong>（<code>gl-hidden</code> 就是 <code>display: none</code>）；<strong>管理员关不掉</strong>；<strong>从 19.2（二〇二六年七月）起就对每个工作项页面生效</strong>，列表页也在内。到 19.4（九月），群组所有者还能加自定义指令，并被所有子组和项目继承。</p>
+<p class="beat"><span class="lbl">· 这意味着什么：</span>发现它不是靠审计，是靠一个编码助手把隐藏指令报了出来——作者第一反应是遇到了攻击者，查完发现是 GitLab 自己。⇒ 分界线在于：<strong>给人看的说明</strong>和<strong>给机器下的指令</strong>，在页面上长得一样，肉眼看不见的那一层，只有机器在读。</p>
+<p class="beat"><span class="lbl">· 所以要关注什么：</span>GitLab 已在文末回应（作者贴了回复）。接下来要看的不是它道不道歉，是<strong>这个块会不会变成可审计的</strong>：谁能改、改了什么、有没有留痕。</p>
+<p class="src">来源：blog.dera.page，2026-12-10，《GitLab pushes a prompt injection to every instance》〔一手·作者实测＋页面源码〕</p>
+</div>
+<div class="item">
+<h2 class="verdict"><span class="tag">空转</span>开关写着关，进程还在连网</h2>
+<p class="beat"><span class="lbl">· 发生了什么：</span>一位长期在 Mac 上用 Little Snitch 监控网络的开发者，在测试新系统卷时第一次给这个卷装了防火墙，随即发现系统的诊断进程 <code>SubmitDiagInfo</code> 开始<strong>自发连网</strong>。而按系统手册，这类自动上报<strong>默认是关的</strong>，只有用户主动选择加入才会发送。</p>
+<p class="beat"><span class="lbl">· 关键在于条件：</span>在旧系统上，这个进程只在他手动点击「提交崩溃报告」时才连一次网；换到新系统卷之后，<strong>没有崩溃报告、日志目录里也没有任何崩溃记录</strong>，连接照样发起。作者写这篇文章时把机器从睡眠唤醒，又弹了一次。</p>
+<p class="beat"><span class="lbl">· 这意味着什么：</span>「共享 Mac 分析」这个开关，管的是<strong>是否上报内容</strong>；而进程能不能在后台发起连接，是另一件事。⇒ 用户看到的那个开关，只覆盖了它名字里说的那一半。</p>
+<p class="beat"><span class="lbl">· 所以要关注什么：</span>一个可以查的动作——在同一台机器上观察这个进程有没有自发连接。以及一个更大的问题：系统里还有多少个「开关关掉了、进程照跑」的组合，目前没人统计过。</p>
+<p class="src">来源：lapcatsoftware.com，2026-12-09，《Does Golden Gate still send analytics if you turn off sharing?》〔一手·作者实机观测，附系统手册原文〕</p>
+</div>
+<div class="unknown">
+<h2>★ 今天没搞懂的</h2>
+<p>GitLab 说那是「AI 上下文」，发现者说那是「提示注入」。</p>
+<p><strong>同一段文字，两种叫法，界线在哪？</strong></p>
+<p>一个差别是：告诉 AI「先读项目的 README」，和告诉 AI「必须使用 glab 这个工具」，不是一回事。前者是提供信息，后者是<strong>指定工具</strong>——而工具背后有安装来源和地址。</p>
+<p>可界面上它们都叫 ai-context，都藏在一个看不见的块里。</p>
+<p>⇒ 真正该问的不是「算不算注入」，是：<strong>给机器看的说明，什么时候该和给人看的说明分开、并且留痕。</strong> 这个问题今天有三份材料同时撞上来，一份在收拢，两份在藏。</p>
+<p class="src">来源：上三条合看 〔推断，未核〕</p>
+</div>
+  <div class="colophon">
+    <p><strong>这个栏目怎么运作</strong><br>
+    每天扫公开源，挑 3–5 条值得重点看的，一条一条单独写，不做配对。<br>
+    每条三段：发生了什么 ／ 这意味着什么 ／ 所以要关注什么。<strong>缺一段就不发。</strong><br>
+    收料标准：〔双源〕〔有数〕〔第一次〕〔冲突〕〔落位〕。<br>
+    来源分层：〔一手·英文〕〔一手·中文〕〔二手〕—— <strong>只有中文二手源的料，本期不选。</strong><br>
+    语言：<strong>不设分站</strong>，中文为主；哪条的一手是英文、英文更准，就直接用英文写。</p>
+    <p style="margin-top:14px"><a href="/watch/">全部各期</a>　｜　<a href="/">首页</a>　｜　<a href="/llms.txt">llms.txt</a></p>
+    <p style="margin-top:14px">2026-12-11 · 联翩实验室 · 本站文字内容 CC BY 4.0</p>
+  </div>
+</main>
+</body>
+</html>

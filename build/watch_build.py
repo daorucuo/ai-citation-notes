@@ -67,6 +67,23 @@ def readings(date):
             _g = d.get("granary") or d.get("granary_today") or {}
             if r["stored"] is None and isinstance(_g, dict):
                 r["stored"] = _g.get("items")
+            # 🔴 2026-12-11 修：`granary.items` 不是「新链落仓」，是**旧链**那条的数。
+            #   12-11 实测：json 说 457，而人读件 `收割机报告_20261211.md` 写「料仓 35 批 / 258 条」，
+            #   并与 `覆盖_20261211.md` 的「新链 258／旧链 457」对得上 ⇒ 457 是旧链，258 才是今天的活。
+            #   ⇒ 人读件里有「料仓 N 批 / M 条」就以它为准；json 只作兜底。
+            #   ⚠️ 这会改写历史几期的读数（12-09：954→252、12-10：597→273），
+            #      因为旧的 jar 数一直是**旧链**那条线的量。取新链＝当天这条产线真正落的料，
+            #      与 `覆盖_<日期>.md` 的「新链」一致。
+            _md = sorted(Path("/Users/xuyuan/WorkBuddy/inkforge/抓/状态/报告").glob(f"收割机报告_{ymd}.md"))  # 人读件不在 3_报告 下
+            for _f in _md:
+                try:
+                    _t = _f.read_text(encoding="utf-8")
+                except OSError:
+                    continue
+                _m = re.search(r"料仓\s*(\d+)\s*批\s*/\s*(\d+)\s*条", _t)
+                if _m:
+                    r["stored"] = int(_m.group(2))
+                    break
             if r["scan"] is None:
                 nn2 = ((d.get("逐源") or {}).get("NewsNow") or {})
                 r["scan"] = nn2.get("抓回")
