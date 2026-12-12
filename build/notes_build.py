@@ -12,7 +12,7 @@ import html, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"
+SITE = ROOT / "docs"
 LIMIT = 7          # 大卡 1 篇 ＋ 列表 6 篇 —— 与观察横带一致（2 列 × 3 行），
                    # 2026-12-03 导演令：列表高度要和大卡齐平，两条横带才齐
 START = "<!-- NOTES:PRACTICE:START -->"

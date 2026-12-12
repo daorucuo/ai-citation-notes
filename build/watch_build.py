@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "watch"
-SITE = ROOT / "site"
+SITE = ROOT / "docs"
 # 🔴 2026-12-07 改：收割机已搬进 inkforge（搬家不是抄家，生产线在新区跑）
 HARVEST = Path("/Users/xuyuan/WorkBuddy/inkforge/抓/收割机/3_报告")
 LIMIT_INDEX = 20   # /watch/ 列表上限（版面容量，不是数量目标）
