@@ -728,6 +728,36 @@ def update_sitemap(entries):
     return p
 
 
+# 🔴 2026-12-12 补：PAGES 是手维护的，2026-12-12 就因为漏插三条差点让稿子上不了站。
+#    ⇒ 草稿箱里有、PAGES 里没有的，一律按「文件名 ＋ 稿头」自动补上；PAGES 里写过的照旧优先。
+#    这样以后加稿只要把草稿丢进草稿箱，不必再改这个文件。
+def _自动补():
+    有 = {x[0] for x in PAGES}
+    补 = []
+    for f in sorted(DRAFT.glob("草稿_*.md")):
+        m = re.match(r"^草稿_(.+)_(\d{8})\.md$", f.name)
+        if not m:
+            continue
+        slug, _日 = m.group(1), m.group(2)
+        if slug in 有:
+            continue
+        try:
+            md = f.read_text(encoding="utf-8")
+        except Exception:
+            continue
+        标 = next((l[2:].strip() for l in md.split("\n") if l.startswith("# ")), slug)
+        命 = next((re.sub(r"^[*【]*命题[*】]*[:：]", "", l).strip()
+                   for l in md.split("\n") if "命题" in l[:10]), "")
+        标行 = next((l.strip("*").strip() for l in md.split("\n") if l.startswith("*") and "｜" in l), "")
+        类 = 标行.split("｜")[0].strip() or "观察"
+        补.append((slug, f.name, 标, 命[:220], 类))
+    if 补:
+        print(f"  ➕ 自动补 {len(补)} 条（PAGES 里没写的草稿）：" + "、".join(x[0] for x in 补))
+    return 补
+
+
+PAGES = _自动补() + PAGES
+
 def main():
     built = []
     for slug, src, title, desc, tag in PAGES:
