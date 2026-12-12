@@ -10,7 +10,7 @@ import html, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "docs"
+SITE = ROOT / "site"
 # 🔴 2026-12-10：旧地草稿箱已转只读（搬家后封存），改指新库。
 #    新库用 `播/网站/进站.py` 把库内稿转成这里的格式。
 DRAFT = Path("/Users/xuyuan/WorkBuddy/inkforge/播/网站/草稿箱")
@@ -770,9 +770,9 @@ def main():
     _p, _n = insert_index([(b[0], b[1], b[2], b[3], b[5]) for b in built])
     import subprocess
     subprocess.run([sys.executable, str(ROOT / "build" / "notes_build.py")], check=True)
-    print(f"  ✅ docs/notes/index.html 顶部插入 {_n} 条（幂等：已存在的不重复插）")
+    print(f"  ✅ site/notes/index.html 顶部插入 {_n} 条（幂等：已存在的不重复插）")
     update_sitemap(built)
-    print("  ✅ docs/sitemap.xml")
+    print("  ✅ site/sitemap.xml")
 
 
 if __name__ == "__main__":

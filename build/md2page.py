@@ -8,7 +8,7 @@ import html, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "docs" / "index"
+OUT = ROOT / "site" / "index"
 CSS = """
   :root{--ink:#16233a;--red:#8c1d18;--paper:#fbfaf7;--faint:#8a8f98;--rule:#e5e2dc;}
   *{box-sizing:border-box}
