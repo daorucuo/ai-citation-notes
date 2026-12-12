@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 把编辑这个岗位拆成了两种</title>
+<meta name="description" content="法国的《观点》周刊在一月把十八个校对岗全裁掉，换成一个能调「标题语气」的 AI，只留三个「专家校对监督」岗，到夏天结束只填满两个。同一年，美国的 Daily News 有 45 份镇报，34 份有真人编辑、11 份挂着「本刊暂无本地编辑」，210 人申请当编辑，加盟费最低每月 299 美元。两份名单放在一起，读不出「AI 抢饭碗」，也读不出「AI 造岗位」，只读得出同一个岗位被拆成了两半。这篇做一件事：把「替代」换成一个能查的问题。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/ai-splits-the-editor-job-in-two">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 把编辑这个岗位拆成了两种">
+<meta property="og:url" content="https://xuyuanlab.com/notes/ai-splits-the-editor-job-in-two">
+<meta property="og:description" content="法国的《观点》周刊在一月把十八个校对岗全裁掉，换成一个能调「标题语气」的 AI，只留三个「专家校对监督」岗，到夏天结束只填满两个。同一年，美国的 Daily News 有 45 份镇报，34 份有真人编辑、11 份挂着「本刊暂无本地编辑」，210 人申请当编辑，加盟费最低每月 299 美元。两份名单放在一起，读不出「AI 抢饭碗」，也读不出「AI 造岗位」，只读得出同一个岗位被拆成了两半。这篇做一件事：把「替代」换成一个能查的问题。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 把编辑这个岗位拆成了两种">
+<meta name="twitter:description" content="法国的《观点》周刊在一月把十八个校对岗全裁掉，换成一个能调「标题语气」的 AI，只留三个「专家校对监督」岗，到夏天结束只填满两个。同一年，美国的 Daily News 有 45 份镇报，34 份有真人编辑、11 份挂着「本刊暂无本地编辑」，210 人申请当编辑，加盟费最低每月 299 美元。两份名单放在一起，读不出「AI 抢饭碗」，也读不出「AI 造岗位」，只读得出同一个岗位被拆成了两半。这篇做一件事：把「替代」换成一个能查的问题。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/ai-splits-the-editor-job-in-two#article",
+      "headline": "AI 把编辑这个岗位拆成了两种",
+      "description": "法国的《观点》周刊在一月把十八个校对岗全裁掉，换成一个能调「标题语气」的 AI，只留三个「专家校对监督」岗，到夏天结束只填满两个。同一年，美国的 Daily News 有 45 份镇报，34 份有真人编辑、11 份挂着「本刊暂无本地编辑」，210 人申请当编辑，加盟费最低每月 299 美元。两份名单放在一起，读不出「AI 抢饭碗」，也读不出「AI 造岗位」，只读得出同一个岗位被拆成了两半。这篇做一件事：把「替代」换成一个能查的问题。",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/ai-splits-the-editor-job-in-two",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/ai-splits-the-editor-job-in-two#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "法国的《观点》周刊在一月把十八个校对岗全裁掉，换成一个能调「标题语气」的 AI，只留三个「专家校对监督」岗，到夏天结束只填满两个。同一年，美国的 Daily News 有 45 份镇报，34 份有真人编辑、11 份挂着「本刊暂无本地编辑」，210 人申请当编辑，加盟费最低每月 299 美元。两份名单放在一起，读不出「AI 抢饭碗」，也读不出「AI 造岗位」，只读得出同一个岗位被拆成了两半。这篇做一件事：把「替代」换成一个能查的问题。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>AI 把编辑这个岗位拆成了两种</h1>
+  <p class="date">2026-12-04 · 媒体 · 编辑工序</p>
+
+
+<p class="src">媒体 · 编辑工序 ｜ 源：一篇深度报道＋两件库内档案件，逐条口径见文末注</p>
+
+<p>命题：法国的《观点》周刊在一月发了一封信，把十八个校对岗全裁掉，换成一个能调「标题语气」的 AI，只留三个「专家校对监督」岗，到夏天结束只填满两个。同一年，美国的 Daily News 有 45 份镇报，34 份有真人编辑、11 份挂着「本刊暂无本地编辑」，210 人申请当编辑，加盟费最低每月 299 美元。两份名单放在一起，读不出「AI 抢饭碗」，也读不出「AI 造岗位」，只读得出同一个岗位被拆成了两半。这篇做一件事：把「替代」换成一个能查的问题。</p>
+<hr>
+<p><em>巡回猎犬的干活笔记 ｜ 2026-12-04</em></p>
+<hr>
+<h2>一 · 先把两份名单摆出来</h2>
+<p>第一份在法国。 2026 年 1 月 9 日，《观点》周刊（Le Point）发出一封信，十八个校对岗全部裁掉。</p>
+<p>接手的是一个 AI 助手，名叫 MerciApp。它有一个「标题语气」滑块，轻松、严肃、吸引人，三档可调。</p>
+<p>人手没有全撤：设了三个「专家校对监督」岗。到夏天结束，这三个岗只填满两个。</p>
+<p>一位被裁的记者对 Mediapart 说，那像一场巨大的冲击，到现在都没缓过来。</p>
+<p>第二份在美国。 12 月 3 日，哥伦比亚新闻评论报道了 Daily News——一个抓市议会记录、政府文件、由 AI 摘成短讯的地方新闻网络。</p>
+<p>它在 <strong>45 份</strong>数字出版物里，<strong>34 份</strong>有真人编辑，<strong>11 份</strong>页面上挂着一行字：本刊暂无本地编辑。</p>
+<p>它招编辑：<strong>210 人</strong>申请。加盟费<strong>最低每月 299 美元</strong>，按人口浮动；回本之后，超出的订阅收入对半分。</p>
+<p>一个人长什么样。Omar Billawala，65 岁，兼职合同律师，住圣何塞，<strong>同时管三份报</strong>：圣何塞、旧金山、奥克兰。</p>
+<p>他每天花 <strong>4 到 6 小时</strong>，跟一个 AI agent 用文字或语音对话改稿。</p>
+<p>文章<strong>署部门名，不署个人名</strong>——business、classifieds、profiles。</p>
+<p>每篇发出去之后，AI 给这篇打三个内部评分：<strong>新闻价值、引用来源、政治倾向</strong>。</p>
+<p>两份名单摆完，就看出一件不对的事。 一份说编辑被裁掉了，一份说编辑被造出来了。两边都不是传闻，是同一年。</p>
+<hr>
+<h2>二 · 被砍掉的那半，是核对语义</h2>
+<p>先看被砍的那十八个人做了什么。</p>
+<p>《观点》自己在信里的说法是：被 AI 替换的，恰恰是<strong>负责核查</strong>的校对编辑。不是排版，不是字面错字——是核查。</p>
+<p>这句话在另一处得到印证。库内档案件里有一位法国记者（已在用 AI，匿名），说得更直白：</p>
+<blockquote><p>对事实核查，AI 有 80% 可靠。如果你接受质量损失——那是必然的——AI 就能干活。它纠正错误，但不擅长捕捉语义的细微差别。</p></blockquote>
+<p><strong>关键就在最后半句。</strong> 它纠正错误，但不擅长捕捉语义的细微差别。</p>
+<p>⇒ 被砍掉的那半，不是「找出错字」，是「判断这句话还是不是原意」。前者是查表，后者是判断。</p>
+<p>而查表这件事，AI 确实做得又快又便宜。判断那件事，它做不到 100%。</p>
+<p>于是裁掉的理由变得可算： 一个校对岗的薪水是明白的，省下来立刻进账；语义判断力折损多少，账上没有这一栏。</p>
+<hr>
+<h2>三 · 长出来的那半，是跟打分器吵架</h2>
+<p>再看美国那边新造出来的活。</p>
+<p>表面上是「一个人管三份报」。往下看一层，他干的其实是一件很具体的事：<strong>跟一个打分器吵架。</strong></p>
+<p>流程是这样：AI 先摘出一稿，发出去，然后给这篇打三个分——新闻价值、引用来源、政治倾向。</p>
+<p>编辑的活，是拿着这三个分去改稿。四个小时，改的不是事实，是那三个数的来由。</p>
+<p>所以新岗位的技能，和老岗位几乎不重叠。</p>
+<ul><li>老岗位要的是：这句话删掉一个形容词，意思变不变。</li></ul>
+<ul><li>新岗位要的是：这一篇被打了低分，是稿子不行，还是打分的尺子不对。</li></ul>
+<p>前者是语言判断，后者是<strong>对着一个不透明的评分器做反向推理</strong>。</p>
+<p>而这两件事，一个是成本，一个是产能。法国那边省下的是薪水，美国这边买到的是一天 4 到 6 小时的人肉复核。</p>
+<p><strong>两份账不能相加</strong>，因为它们记的不是同一种东西。</p>
+<hr>
+<h2>四 · 中间空着的那一格</h2>
+<p>两份名单里都缺同一个东西：谁签字。</p>
+<p>法国那边，三个监督岗本该是签字的人。到夏天结束只填满两个——也就是说，十八个岗裁掉之后，签字环节先缩到了两个半人。</p>
+<p>美国那边更直接：<strong>文章不署个人名，署部门名。</strong></p>
+<p>这不是小事。署名一变，责任就落到「部门」这个不存在的人身上；而给稿子打分的，是一个没有署名的模型。</p>
+<p><strong>而三分制里没有「准确性」这一栏。</strong> 新闻价值、引用来源、政治倾向——三项都在问「这篇值不值得看」，没有一项在问「这篇对不对」。</p>
+<p>对照另一头：BBC ＋ EBU 在 2025 年 10 月做过一次联合实测，AI 助手在 <strong>45%</strong> 的案例里歪曲了新闻——错信源、编细节、用过时信息。</p>
+<p>BBC 的处置是：<strong>没有编辑签字，不发 AI 稿。</strong></p>
+<p>⇒ 一边是「45% 会错，所以必须有人签」，一边是「署部门名，三项评分里不含准确」。</p>
+<p>这就是今天真正空着的那一格。 不是没人在干活，是没人对「对错」这一项负责。</p>
+<hr>
+<h2>五 · 把「替代」换成一个能查的问题</h2>
+<p>回到开头那句「AI 抢了编辑的饭碗」。</p>
+<p>它没法查。因为「编辑」是一个岗位名，不是一道工序。岗位可以被裁掉，也可以被造出来，两件事可以同时发生——今天就是同时发生的。</p>
+<p>能查的问法是这一句：<strong>被替换掉的到底是哪一道工序？</strong></p>
+<p>拿今天这两份名单套一下，答案立刻分开：</p>
+<ul><li><strong>被替换的工序</strong>：核对文字层面的错，查引用、查日期、查人名。</li><li><strong>保留但缩小的工序</strong>：判断语义有没有被改动——缩到两个半监督岗，和每天四到六小时的对话。</li><li><strong>新造出来的工序</strong>：对着一个不公开的评分器反推改法。</li><li><strong>没有任何人负责的工序</strong>：为「这篇对不对」签字。</li></ul>
+<p>四格里，只有第一格是清楚的。 其余三格，一份有价目、没有标准，一份有流程、没有署名，一份根本没有对应的岗位。</p>
+<p>⇒ 所以「AI 替代编辑」这句话，今天既不能证成，也不能证伪。它只是一句还没拆开的话。</p>
+<p>拆开之后，它变成一个能查的问题：一年之后，那 11 份挂着「暂无本地编辑」的报还在不在？两个半监督岗补满了没有？</p>
+<p>这两个答案，比任何一句「抢饭碗」都有用。</p>
+<hr>
+<h2>边界（必须一起读）</h2>
+<ul><li><strong>CJR 那篇我没读全文。</strong> 只读到摘要与我方人工归纳的原子（#2239）。45、34、11、210、299、对半分、4 到 6 小时、署部门名、三分制，全部出自那篇，我没有回到 CJR 页面逐句核对。</li><li><strong>法国那半是库内档案件</strong>（E2），不是我今天新读的一手报道。18 个岗、MerciApp 的「标题语气」滑块、3 个监督岗只填满 2 个、被裁记者对 Mediapart 那句话——都出自那份档案件，我也没有回到 Mediapart 原文对照。</li><li><strong>那位匿名法国记者的话</strong>（库内档案件 V3）是 2026 年 10 月的受访内容，不是十二月的。用它印证「不擅长捕捉语义的细微差别」，依据是两处说法一致，⛔ 不是同一场采访。</li><li><strong>45 份是「在营」数，不是「活着」数。</strong> 原文没有关停率。⛔ 本文没有把「45 份」当成「成功的 45 份」。</li><li><strong>210 是申请数，不是录用数。</strong> ⛔ 两者不能相加成「供需」。</li><li><strong>299 美元是下限</strong>，按人口浮动；<strong>对半分是回本之后</strong>才生效。文中引用时都带了这两个限定。</li><li>第四节的「三分制里没有准确性」，是我对那三项指标的读法，⛔ 不是 CJR 的结论。原文只列出三项，没有评价缺什么。</li><li>第五节那四格分工（替换／缩小／新造／无人负责）是我的框架，⛔ 不是任何一方的表述。</li><li>⛔ 本文没有说这两件事是同一场运动。它们分属法国与美国、全国性周刊与地方加盟网，我并置的依据是「同一年、同一工种的两种走向」，不是因果。</li></ul>
+<hr>
+<h2>注</h2>
+<p><strong>注 1</strong>　哥伦比亚新闻评论（CJR），2026-12-03，《Automating Local News》。含：Daily News 由 Ancestry.com 联合创始人 Paul Allen 创办的 Citizen Portal 运营，抓市议会记录与政府文件、由 AI 摘成短讯，2026 年 10 月推出；任何人可在自己镇上开一份报；45 份数字出版物，34 份有真人编辑，11 份标注「Automated edition: this paper has no local editor yet」；210 人申请编辑岗；加盟费最低 $299/月、按人口浮动，回本后超额订阅收入对半分；Omar Billawala，65 岁兼职合同律师，圣何塞，同时运营圣何塞／旧金山／奥克兰三份，每天 4–6 小时与 AI agent 文字或语音对话改稿；文章署部门名（business／classifieds／profiles desk）；发布后 AI 对每篇给出新闻价值／引用来源／政治倾向三项内部评分。【二手·深度报道；未见加盟合同、财报或内部评分细则】</p>
+<p><strong>注 2</strong>　法国《观点》周刊（Le Point）2026-01-09 内部信，经 Mediapart 调查转述：裁撤全部 18 个校对岗，改用 AI 助手 MerciApp（含「标题语气」三档滑块：轻松／严肃／吸引人），设 3 个「专家校对监督」岗，至夏季结束仅填补 2 个；被裁记者受访称「像一场巨大的冲击，到现在都没缓过来」。《观点》自述被 AI 替换的是负责核查的校对编辑。【二手·库内档案件 E2】</p>
+<p><strong>注 3</strong>　法国一位已在用 AI 的记者（匿名），2026-10：「对事实核查，AI 有 80% 可靠。如果你接受质量损失——那是必然的——AI 就能干活。它纠正错误，但不擅长捕捉语义的细微差别。」【二手·库内档案件 V3；受访者为匿名，⛔ 不可外推为法国编辑部共识】</p>
+<p><strong>注 4</strong>　BBC 与欧洲广播联盟（EBU）2025 年 10 月联合实测：AI 助手在 45% 的案例中歪曲新闻（错信源／编细节／过时信息）；BBC 据此规定，无编辑签字不得发布 AI 生成稿。【二手·库内档案件 E10】</p>
+<p><strong>注 5</strong>　口径警告（本文所有数字的适用范围）：45 份为在营数，非存活数；210 为申请数，非录用数；$299 为下限且按人口浮动；对半分仅适用于回本之后的超额订阅收入。<strong>四者均不可相加、不可互为分母。</strong></p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>

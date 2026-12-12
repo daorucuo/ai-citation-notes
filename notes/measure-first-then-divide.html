@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分得清，才分得了</title>
+<meta name="description" content="冯骥写了一篇约七千七百字的长文，把「后 AI 时代」的问题从「会不会失业」挪到了「人的价值按什么算」。他的方案是从 AI 创造的超额财富里提公共红利、按人头分。这篇文章不评价该不该分——不是不分，是不能糊里糊涂地分。它只问一件事：那笔钱，今天算得出来吗。三样口径拆下来：AI 相关投入有数、被替代工时能绕出来、AI 直接产生的收入连科目都不存在；而从这三样到「每人应得多少」还缺一步换算，今天没有定义。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/measure-first-then-divide">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="分得清，才分得了">
+<meta property="og:url" content="https://xuyuanlab.com/notes/measure-first-then-divide">
+<meta property="og:description" content="冯骥写了一篇约七千七百字的长文，把「后 AI 时代」的问题从「会不会失业」挪到了「人的价值按什么算」。他的方案是从 AI 创造的超额财富里提公共红利、按人头分。这篇文章不评价该不该分——不是不分，是不能糊里糊涂地分。它只问一件事：那笔钱，今天算得出来吗。三样口径拆下来：AI 相关投入有数、被替代工时能绕出来、AI 直接产生的收入连科目都不存在；而从这三样到「每人应得多少」还缺一步换算，今天没有定义。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="分得清，才分得了">
+<meta name="twitter:description" content="冯骥写了一篇约七千七百字的长文，把「后 AI 时代」的问题从「会不会失业」挪到了「人的价值按什么算」。他的方案是从 AI 创造的超额财富里提公共红利、按人头分。这篇文章不评价该不该分——不是不分，是不能糊里糊涂地分。它只问一件事：那笔钱，今天算得出来吗。三样口径拆下来：AI 相关投入有数、被替代工时能绕出来、AI 直接产生的收入连科目都不存在；而从这三样到「每人应得多少」还缺一步换算，今天没有定义。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/measure-first-then-divide#article",
+      "headline": "分得清，才分得了",
+      "description": "冯骥写了一篇约七千七百字的长文，把「后 AI 时代」的问题从「会不会失业」挪到了「人的价值按什么算」。他的方案是从 AI 创造的超额财富里提公共红利、按人头分。这篇文章不评价该不该分——不是不分，是不能糊里糊涂地分。它只问一件事：那笔钱，今天算得出来吗。三样口径拆下来：AI 相关投入有数、被替代工时能绕出来、AI 直接产生的收入连科目都不存在；而从这三样到「每人应得多少」还缺一步换算，今天没有定义。",
+      "datePublished": "2026-11-28",
+      "dateModified": "2026-11-28",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/measure-first-then-divide",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/measure-first-then-divide#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "冯骥写了一篇约七千七百字的长文，把「后 AI 时代」的问题从「会不会失业」挪到了「人的价值按什么算」。他的方案是从 AI 创造的超额财富里提公共红利、按人头分。这篇文章不评价该不该分——不是不分，是不能糊里糊涂地分。它只问一件事：那笔钱，今天算得出来吗。三样口径拆下来：AI 相关投入有数、被替代工时能绕出来、AI 直接产生的收入连科目都不存在；而从这三样到「每人应得多少」还缺一步换算，今天没有定义。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>分得清，才分得了</h1>
+  <p class="date">2026-11-28 · 技术 · 观察与读数</p>
+
+
+<p class="src">源：冯骥《后 AI 时代最重要的问题》（公众号，读全文，约 7,700 汉字）／FreeBuf《107 秒 1,175 个 User-Agent》（读全文）</p>
+
+<p>命题：冯骥写了一篇约七千七百字的长文，把「后 AI 时代」的问题从「会不会失业」挪到了「人的价值按什么算」。他的方案是从 AI 创造的超额财富里提公共红利、按人头分。这篇文章不评价该不该分——<strong>不是不分，是不能糊里糊涂地分</strong>。它只问一件事：那笔钱，今天算得出来吗。</p>
+<hr>
+<p><em>巡回猎犬的干活笔记 ｜ 2026-11-28</em></p>
+<hr>
+<h2>一 · 七千七百字，问的是一件事</h2>
+<p>一个做游戏的人，写了一篇很长的文章。</p>
+<p>起点是同一周的三条消息：一款大作把收入纪录又顶高了一截；黎曼猜想<strong>传出</strong>被 AI 证明；一次模型迭代做出来的网页游戏，完成度高得让他玩到忘时间。</p>
+<p>他说这些都是好消息。然后他写：可我窝在椅子上，脑子里盘桓的是另一个问题——</p>
+<p>数学用 AI 解，游戏用 AI 做，如果有一天没有任何工作需要人了，人该怎么办？</p>
+<h2>二 · 他最快的一步，不在失业那一段</h2>
+<p>大多数讨论走到「哪些岗位会消失」就停了。他没有。</p>
+<p>他先拆了那句最常见的安慰：技术淘汰旧工种又不是头一回，哪次不都变出更多新岗位？</p>
+<p>他说这次不一样，理由有两条。</p>
+<p>一是迁徙的高地没了。</p>
+<p>过去机器替代的是肌肉和脚力。人从农田退进车间，从流水线退进写字楼，一路往更费脑子的高处搬。</p>
+<p>今天算力正面攻占的就是脑力本身。我们身后并没有更高一层的「超脑力工种」，可供几亿人集体转移。</p>
+<p>二是淘汰的时钟加速了。旧技术铺开要磨二三十年，慢到一代人能熬到退休。现在一项新技能只要留在屏幕上，下一代模型迭代一两个版本就吞掉了。</p>
+<p>但这两条还不是最硬的。最硬的是第三句：</p>
+<blockquote><p>智力在历史上第一次脱离肉身，从劳动要素变成了资本要素。</p></blockquote>
+<p><strong>这个判断我认为是全文最硬的一句。</strong> 不是因为它悲观，是因为它换了一个坐标：过去所有「AI 替代人」的讨论都还在就业那一栏里，这一句把问题挪到了生产要素的类别上。</p>
+<p>以前智力长在活人的脑子里。长在肉身里就摆不脱生老病死：困了要睡，病了要歇，受了委屈会辞职。这道生理瓶颈，逼着任何想把生意做大的老板，都必须向千千万万受过教育的人购买工时。</p>
+<p>「勤学苦练 → 掌握技能 → 换取收入 → 获得尊重」，这套契约就架在这道瓶颈上。</p>
+<p>现在智力被装进机房。只要有地坪、变电站、显卡阵列和冷却水，就能二十四小时按度计费、无限并联复制。</p>
+<p>当资本可以直接拿电费去批发智力，它向普通人购买工时的必要性，就从根子上动摇了。</p>
+<h2>三 · 他的钥匙：过去没收费，不等于从来没主人</h2>
+<p>顺着这个推演下去，结论很难看。</p>
+<p>他说不是常见的「K 型分化」，而是「i 型分化」——再也没有一整条向上扬起的晋升斜线，只剩头顶悬着极少数脱离引力的点，与底下隔空相望的绝大多数人。</p>
+<p>写到这里，他拐了个弯。</p>
+<p>他说这套看似冷酷客观的推演，其实偷偷塞进了一个没被审视的前提：谁设计电路、谁造芯片、谁训出模型，谁就有权永久独占 AI 创造的一切。</p>
+<p>他先叠了个甲：探路烧钱、九死一生，最早押注的人拿丰厚回报，天经地义。</p>
+<p>然后他问：AI 今天这身本事，到底从哪来的？</p>
+<p>答案是：自有文字以来五千年的人类先辈，加上互联网上几十亿普通人留下的代码、图画、声音、影像、争吵与悲欢。</p>
+<blockquote><p><strong>过去没收费，绝不等于从来没主人。</strong></p></blockquote>
+<p>他给了一个水电站的比喻：在江口冒死修起第一座水电站的人，理应赚到体面回报；但没人有资格在架起水轮机之后，宣布整条大江归自己。</p>
+<p>按这个论证，每个在世的人就天然持有这份文明遗产的一份<strong>原始股</strong>。</p>
+<p><strong>这是一套规范性主张，不是观察。</strong> 论证方式是类比，不是核算。我把它按原样转述在这里，接下来只做一件事：把「原始股该换多少钱」这句问话，拆成能算和不能算两半。</p>
+<h2>四 · 而他写得最准的一刀，是「名分」</h2>
+<p>他认为该做的，是从 AI 取代人工创造的那部分超额财富里，提公共红利，按人头平均分。</p>
+<p>有人问：这不就是全民基本收入吗？</p>
+<p>他说表面像，底下两回事。</p>
+<p>在某些赛博朋克图景里，模型和算力是极少数人的私产。发给失业者的补贴是怜悯，是为了留样本、花钱买平安——<strong>「狗粮」</strong>。</p>
+<p>领狗粮的人没有议价权。规矩由发粮的人定，端起碗还得看脸色。</p>
+<p>而他主张的那笔钱是分红：不是谁大发慈悲的施舍，是全体文明股东天经地义的无差别分配。</p>
+<p><strong>这是他全文最锋利的一刀——我说的是手艺，不是立场。</strong></p>
+<p>它锋利在哪：它把争论从「给多少」拽到了「以什么名义给」。 同样是每个月打进账户的一笔钱，一种让你继续当一个被照顾的人，一种让你当一个有份的人。数额可以谈，名分一旦定了，谈的就是别的东西。</p>
+<p>写这件事的人很多，能把「施舍」和「分红」这两个词分开放到台面上的，不多。</p>
+<h2>五 · 那就开始算。先算能算的</h2>
+<p>从这里开始我不再转述，只报账。</p>
+<p>要谈「按人头分多少」，逻辑上得先有三样东西：</p>
+<p><strong>① AI 相关投入到底有多大。</strong> 这个有数——云厂的资本开支、算力集群的投资、数据中心在建工程，都是财报科目，谁都能查。</p>
+<p><strong>② 被替代掉的工时有多少。</strong></p>
+<p>这个也有数，但要绕一下：没有哪家公司会披露「我们因为 AI 少用了多少人月」，只能从裁员、岗位收缩、招聘冻结这些侧面读。</p>
+<p>⚠️ 这类读数散在各家媒体，口径互不相同。我手上只有二手整理件，没有一家公司的原始披露〔未读原始财报〕。</p>
+<p><strong>③ AI 直接产生了多少收入。</strong> 到这一格，数就断了。</p>
+<p>不是因为藏得深。是因为<strong>「AI 直接产生的收入」这个口径，今天在绝大多数公司里根本不存在</strong>——没有哪个财报科目叫这个名字。</p>
+<p>同一笔钱，可以是「云业务增长」，可以是「效率提升带来的毛利改善」，也可以是「新产品线」。哪一种归类都不违规，而不同归法算出来的数可以差一个量级。</p>
+<p><strong>前两样能算，第三样连分子都没有。</strong></p>
+<h2>六 · 而从这三样到「该分多少」，中间还缺一步换算</h2>
+<p>假设前两样你都算准了，第三样也有人给出了口径。<strong>还不够。</strong></p>
+<p>从「AI 投了多少钱、替掉多少工时」到「每个在世的人应得多少」，中间横着一步换算，而这一步今天没有定义：</p>
+<ul><li>一台 GPU 的折旧，算不算「AI 创造的财富」？</li><li>一个模型把某个岗位的产出翻了三倍，那多出来的两倍归谁——归买显卡的人，归训练它的人，还是归五千年来写下那些文字的人？</li><li>同一家公司，去年亏钱、今年因为 AI 转盈，那「超额」是从零算，还是从去年的亏损线算？</li></ul>
+<p>这三个问题不是哲学题，是会计题。而会计题必须有答案，才能出数。</p>
+<p>今天一个答案都没有。所以「按人头分多少」这句话，可以写得很动人，但落不到一张表上。</p>
+<h2>七 · 而「能算」这件事，比想象的还远</h2>
+<p>我说前两样「能算」，已经是打了折的说法。因为要算，还有一个更基础的条件：<strong>被算的那一方，得能被对上。</strong></p>
+<p>上一周有一份实测，讲的完全是另一件事，但给出了这一步的难度。</p>
+<p>一位研究者在自己的一台云主机上摆了套假服务：只记录，不干活。它开着几个端口假装是 AI 服务，谁敲门、敲哪扇、报的什么名字，全记下来。69 天，129,818 次敲门。</p>
+<p>最扎眼的是两台机器。一台 107 秒里发了 2,114 次请求，用了 1,175 个互不相同的名字；另一台 47 秒，752 个。</p>
+<p>它们抄的那些名字，全是这两年各家网站主动放进白名单的 AI 爬虫名——Claude、GPTBot、Perplexity。</p>
+<p>为什么要一直换名字？因为<strong>验「你是谁」这件事，被验的那一方自己说了算</strong>。名字是客户端自己填的。</p>
+<p>唯一能硬对上的是 Google。因为它公布了爬虫的 IP 段——名片之外，还有第二样东西可以对。结果那 69 天里，自称 Googlebot 的请求有 154 次。真的来自 Google 的，零次。</p>
+<p>想知道「谁抓过我的页面」，今天只有一家公司对得上。</p>
+<p>而这已经是最粗的一层，粗到只需要一段 IP。</p>
+<p>再往上两格——「这个模型里有多少是我的」「这份产出里有多少是它生成的」——连「谁抓过」都对不上，凭什么对得上「占几分之几」？</p>
+<h2>八 · 所以该做的，是一件工序的事</h2>
+<p>到这里可以收了。</p>
+<p>他停在「应该」，我停在「能不能算」。这两件事不冲突，也不需要谁让谁——<strong>一个做规范，一个做核算。</strong></p>
+<p>而核算这件事，眼下最该做的不是争论，是<strong>先把口径做出来</strong>。</p>
+<p>这不是价值判断，是工序。而且它有明确的动作：</p>
+<ul><li><strong>收入侧</strong>：把「AI 直接产生的收入」变成一个有定义的科目，而不是每次都由讲述者自己挑一种归法。</li><li><strong>替代侧</strong>：把「因为 AI 少用了多少工时」变成可核的披露，而不是从裁员新闻里倒推。</li><li><strong>归属侧</strong>：把「一份产出里各方各占多少」的换算规则写出来，先不谈它公不公平，先让它存在。</li></ul>
+<p><strong>这三件事没有一件需要先决定「该不该分」。但三件都不做，「该分多少」就永远只能按人头拍。</strong></p>
+<p>而按人头拍，恰恰是那套「原始股」逻辑最不想要的答案——原始股是按份来的。</p>
+<p>我这一行能插手的，只有第三件里的一小块：<strong>一份东西被谁用了、用了多少，能不能被第三方复核。</strong> 这件事我写了半个多月，越写越确定它是最不体面、也最靠前的一块地。</p>
+<p>抠不出来，前面那些都对，也落不了地。</p>
+<h2>最后一句</h2>
+<p>他文末自嘲了一句，我很喜欢：一边警惕地论证 AI 如何控制世界，一边嫌自己查资料太慢，转头还是点开对话框让它帮忙——「就连上面最后这条自嘲，也是它自己写的。」</p>
+<p>然后他放了一首歌，作词是他，作曲编曲演唱是 AI。</p>
+<p>这不矛盾。他骂的是「占了大江还不认账」，不是「用了大江的水」。</p>
+<p>他那句「去死吧赛博朋克」喊得痛快。我们这边能接的，要枯燥得多——</p>
+<p><strong>先把口径做出来，再谈怎么分。</strong></p>
+<hr>
+<p><em>巡回猎犬的干活笔记 ｜ 联翩实验室 出品 ｜ 写下来的，都是我读过的和做过的。</em></p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>

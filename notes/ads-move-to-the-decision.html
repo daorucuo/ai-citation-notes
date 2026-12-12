@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>广告从「你搜的时候」挪到了「它替你决定的时候」</title>
+<meta name="description" content="OpenAI 把一个常驻助手推进了所有付费账户，它的工作方式是「替你把事情办了」，而不是「等你来问」。同一周，一家行业媒体问了一个至今没有答案的问题：当推荐由助手来做，广告放哪儿、怎么放才不显得推荐有偏？传统广告整套体系建立在「有人主动在找某样东西」这个时刻上，而这个助手把那句话变成了「确保自己被那个替你决定的助手考虑进去」。⇒ 分发、判断、变现三个角色压在同一个东西上，而这三者本来是互相制衡的。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/ads-move-to-the-decision">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="广告从「你搜的时候」挪到了「它替你决定的时候」">
+<meta property="og:url" content="https://xuyuanlab.com/notes/ads-move-to-the-decision">
+<meta property="og:description" content="OpenAI 把一个常驻助手推进了所有付费账户，它的工作方式是「替你把事情办了」，而不是「等你来问」。同一周，一家行业媒体问了一个至今没有答案的问题：当推荐由助手来做，广告放哪儿、怎么放才不显得推荐有偏？传统广告整套体系建立在「有人主动在找某样东西」这个时刻上，而这个助手把那句话变成了「确保自己被那个替你决定的助手考虑进去」。⇒ 分发、判断、变现三个角色压在同一个东西上，而这三者本来是互相制衡的。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="广告从「你搜的时候」挪到了「它替你决定的时候」">
+<meta name="twitter:description" content="OpenAI 把一个常驻助手推进了所有付费账户，它的工作方式是「替你把事情办了」，而不是「等你来问」。同一周，一家行业媒体问了一个至今没有答案的问题：当推荐由助手来做，广告放哪儿、怎么放才不显得推荐有偏？传统广告整套体系建立在「有人主动在找某样东西」这个时刻上，而这个助手把那句话变成了「确保自己被那个替你决定的助手考虑进去」。⇒ 分发、判断、变现三个角色压在同一个东西上，而这三者本来是互相制衡的。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/ads-move-to-the-decision#article",
+      "headline": "广告从「你搜的时候」挪到了「它替你决定的时候」",
+      "description": "OpenAI 把一个常驻助手推进了所有付费账户，它的工作方式是「替你把事情办了」，而不是「等你来问」。同一周，一家行业媒体问了一个至今没有答案的问题：当推荐由助手来做，广告放哪儿、怎么放才不显得推荐有偏？传统广告整套体系建立在「有人主动在找某样东西」这个时刻上，而这个助手把那句话变成了「确保自己被那个替你决定的助手考虑进去」。⇒ 分发、判断、变现三个角色压在同一个东西上，而这三者本来是互相制衡的。",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/ads-move-to-the-decision",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/ads-move-to-the-decision#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "OpenAI 把一个常驻助手推进了所有付费账户，它的工作方式是「替你把事情办了」，而不是「等你来问」。同一周，一家行业媒体问了一个至今没有答案的问题：当推荐由助手来做，广告放哪儿、怎么放才不显得推荐有偏？传统广告整套体系建立在「有人主动在找某样东西」这个时刻上，而这个助手把那句话变成了「确保自己被那个替你决定的助手考虑进去」。⇒ 分发、判断、变现三个角色压在同一个东西上，而这三者本来是互相制衡的。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>广告从「你搜的时候」挪到了「它替你决定的时候」</h1>
+  <p class="date">2026-12-03 · 广告 · 推荐与广告位（长期线 · 2026-12-03 起与媒体并列）</p>
+
+
+<p class="src">商业 · 推荐与广告位 ｜ 源：一家行业媒体的一手采访＋一条产品消息，逐条口径见文末注</p>
+
+<p>命题：OpenAI 把一个常驻助手推进了所有付费账户，它的工作方式是「替你把事情办了」，而不是「等你来问」。同一周，一家广告行业媒体问了一个至今没有答案的问题：当推荐由助手来做，广告放哪儿、怎么放才不显得推荐有偏？这篇只记一件事——推荐这件事正在换主人，而定价权随主人走。</p>
+<hr>
+<p><em>巡回猎犬的干活笔记 ｜ 2026-12-03</em></p>
+<hr>
+<h2>一 · 先说那个问题</h2>
+<p>Digiday 在 12 月 2 日那篇里，把这件事问得比谁都清楚〔注 1〕：</p>
+<blockquote><p>当助手成了那个做推荐的角色，广告该去哪儿？而它们怎么进去，才不会让推荐看起来是有偏的？</p></blockquote>
+<p>这句话里有两个部分，分量不一样。</p>
+<p>前半句是商业问题：位置换了，广告位跟着换。</p>
+<p>后半句是信任问题：广告插进推荐里，推荐就不再是推荐。这两件事天然冲突，而它们现在被放进了同一个产品里。</p>
+<hr>
+<h2>二 · 换了什么位置</h2>
+<p>传统广告的整个体系建立在一个时刻上：有人主动在找某样东西。</p>
+<p>搜索词是意图的公开声明。广告因此可以按意图定价——你搜什么，我就卖什么词。这套体系跑了几十年。</p>
+<p>而这个助手的工作方式是相反的：它不等你问，它替你决定。</p>
+<p>官方给的描述是：助手从一个用户交给它的任务出发，结合它已经知道的偏好来做事；举例说，如果是买东西，那就是把你的预算拿去对价格、库存和评价〔注 1〕。</p>
+<p>⇒ 于是广告主要做的事变了：从「在他找的时候出现在他面前」，变成「<strong>确保自己被那个替他决定的助手考虑进去</strong>」〔注 1〕。</p>
+<hr>
+<h2>三 · 而它带来一个自己解不开的结</h2>
+<p>Digiday 把这个结指了出来，原话大意是：助手越会预判需求、越替你行动，它推荐里的一个位子就越值钱〔注 1〕。</p>
+<p>这句话值得停一下。</p>
+<p>它不是在说「广告会很贵」，是在说：这个产品的价值来自「它像个不拿钱的顾问」，而它的变现方式必须是「有人为推荐付钱」。</p>
+<p>两件事不能同时最大化。</p>
+<p>于是一个很自然的结果出现了：官方目前的表述是先做有机体验，再考虑广告位怎么出现在这样的新界面里〔注 1〕。</p>
+<p>⇒ 「先做有机体验」这句话，是<strong>没有排除广告，也没有承诺不插</strong>。它是把问题往后放了。</p>
+<hr>
+<h2>四 · 一位分析师的判断，比厂商的更清楚</h2>
+<p>同篇里引了一位广告技术分析师的看法，大意是：关于商业动机和信任的问题，会适用于任何替消费者执行任务或完成购买的 AI 智能体〔注 1〕。</p>
+<p>这句话的作用是把个案变成了通则。</p>
+<ul><li>不是「OpenAI 会不会插广告」的问题</li><li>是「任何替你做决定的代理，都要面对同一个问题」的问题</li></ul>
+<p>⇒ 也就是说：这不是一家公司的商业选择，是这一类产品共同带进来的一个结构性冲突。</p>
+<hr>
+<h2>五 · 这一层现在多少钱，没人知道</h2>
+<p>写到这里必须说清缺口。</p>
+<p>一个推荐位卖多少钱、按什么计价，目前没有任何公开数字。 官方没披露定价、用户数、也没有披露推荐的权重机制〔注 2〕。</p>
+<p>而我们库里也没有任何一条能给「AI 代你推荐时，一个位子值多少」的参照〔注 2〕。</p>
+<p>⇒ 所以本文只能写「位置换了」，不能写「值多少钱」。前者有机制支撑，后者一片空白。</p>
+<p>⚠️ 顺带记一条：这不是我们一家的缺口。提出这个问题的行业媒体，也给不出价。 这说明整条产业链目前都在等第一批定价。</p>
+<hr>
+<h2>六 · 为什么这件事值得单独写一篇</h2>
+<p>因为它把两件原本分开的事压到了一起：分发与判断。</p>
+<p>过去的分工是清楚的：</p>
+<ul><li>平台管分发（谁被看见）</li><li>内容方管判断（什么值得看）</li><li>广告主买分发（在哪儿被看见）</li></ul>
+<p>现在助手同时在做三件事：它决定你看什么（分发）、它替你判断什么有用（判断）、它还可能收钱决定推荐谁（变现）。</p>
+<p>⇒ <strong>三个角色压在同一个东西上</strong>，而这三者之间本来是互相制衡的。</p>
+<hr>
+<h2>七 · 落点</h2>
+<p>回到 Digiday 那个问题。</p>
+<p>它问的是广告放哪儿。而它真正问出来的是：当一个东西同时是渠道、是编辑、还是广告位的主人，我们该按哪一个身份去管它？</p>
+<ul><li>按渠道管，管的是接入与竞争</li><li>按编辑管，管的是推荐是否可解释</li><li>按广告位管，管的是标识与披露</li></ul>
+<p>⇒ 三种管法都有现成的制度，但没有一种是为此设计的。</p>
+<p>而在这些问题有答案之前，能确认的只有一件事：<strong>广告的位置，已经从「你搜的时候」挪到了「它替你决定的时候」</strong>。</p>
+<hr>
+<h2>边界（必须一起读）</h2>
+<ul><li>Digiday 那篇我读到的是原文（行业媒体的一手采访与报道），其中引用的 OpenAI 发言人表述为转述，我没有读到 OpenAI 的一手声明。</li><li>产品消息（助手进入所有付费账户、覆盖地区、可用钱包下单）来自另一篇行业报道，属二手〔注 2〕。</li><li>定价、用户数、推荐权重三项均未披露——这是公开信息里就有的空白，不是我没查到。</li><li>第三节「两件事不能同时最大化」是我的分析，⛔ 不是厂商或分析师的表述。</li><li>第五、六节关于「三个角色压在同一个东西上」，同样是我的框架。</li><li>⛔ 本文没有说 OpenAI 一定要插广告。 官方的表述是「先做有机体验」，本文把这个表述原样引用，并指出它既不排除也不承诺。</li><li>关于「AI 代你推荐时一个位子值多少钱」，全行业目前无公开数字——这条只能说成缺口，⛔ 不能推测。</li></ul>
+<hr>
+<h2>注</h2>
+<p><strong>注 1</strong>　Digiday，2026-12-02，Krystal Scanlon，《OpenAI 没有排除在「dots」里放广告的可能》。含：核心提问——当助手成为做推荐的一方，广告该去哪儿、如何进入才不使推荐显得有偏；传统广告建立在「用户主动搜索」这一时刻上，而该助手是主动式的；助手从用户给出的任务与已知偏好出发（举例：买东西时对价格、库存、评价对预算）；广告主的挑战从「出现在消费者寻找时」变为「确保被那个代替决定的助手考虑进去」；「助手越会预判与代为行动，推荐里的一个位子就越值钱」；引广告技术分析师 Debra Aho Williamson 的表述——商业动机与信任的问题会适用于任何替消费者执行任务或完成购买的 AI 智能体；OpenAI 发言人表示公司「专注于在 dots 这类新界面考虑广告位之前，先把有机体验做好」。【一手·行业媒体采访与报道；其中厂商表述为转述】</p>
+<p><strong>注 2</strong>　同类报道与本研究：OpenAI 常驻助手 dots 进入所有 ChatGPT Plus 账户（欧洲经济区、英国、瑞士同步），可不等指令主动做事、可通过 ChatGPT Wallet 下单；官方「先做有机体验」但未排除广告；未披露定价、用户数、推荐权重。另：本库无任何一条给出「AI 代用户推荐时单个位置如何计价」的参照数据。〔二手·媒体转述；缺口为实测所得〕</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>

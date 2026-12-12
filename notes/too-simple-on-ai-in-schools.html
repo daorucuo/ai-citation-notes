@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>反对还是支持：我们都把 AI 进校园想得太简单了</title>
+<meta name="description" content="关于 AI 进校园，现在是两派在吵：一派说不让孩子碰 AI 是耽误他们，一派说这是拿孩子做实验。两派问的是同一个问题——该不该让它进来。而代顿这所替代学校把这个问题的层数露出来了：它已经进来第二年。AI 机器人不像换一块电子白板那么简单——白板不参与关系、不产生关于学生的记录、不评价学生，这三件它都做。于是老师不知道因果、家长不知道过程、学生不知道对错，而最要紧的是：这把尺子还没造出来。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/too-simple-on-ai-in-schools">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="反对还是支持：我们都把 AI 进校园想得太简单了">
+<meta property="og:url" content="https://xuyuanlab.com/notes/too-simple-on-ai-in-schools">
+<meta property="og:description" content="关于 AI 进校园，现在是两派在吵：一派说不让孩子碰 AI 是耽误他们，一派说这是拿孩子做实验。两派问的是同一个问题——该不该让它进来。而代顿这所替代学校把这个问题的层数露出来了：它已经进来第二年。AI 机器人不像换一块电子白板那么简单——白板不参与关系、不产生关于学生的记录、不评价学生，这三件它都做。于是老师不知道因果、家长不知道过程、学生不知道对错，而最要紧的是：这把尺子还没造出来。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="反对还是支持：我们都把 AI 进校园想得太简单了">
+<meta name="twitter:description" content="关于 AI 进校园，现在是两派在吵：一派说不让孩子碰 AI 是耽误他们，一派说这是拿孩子做实验。两派问的是同一个问题——该不该让它进来。而代顿这所替代学校把这个问题的层数露出来了：它已经进来第二年。AI 机器人不像换一块电子白板那么简单——白板不参与关系、不产生关于学生的记录、不评价学生，这三件它都做。于是老师不知道因果、家长不知道过程、学生不知道对错，而最要紧的是：这把尺子还没造出来。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/too-simple-on-ai-in-schools#article",
+      "headline": "反对还是支持：我们都把 AI 进校园想得太简单了",
+      "description": "关于 AI 进校园，现在是两派在吵：一派说不让孩子碰 AI 是耽误他们，一派说这是拿孩子做实验。两派问的是同一个问题——该不该让它进来。而代顿这所替代学校把这个问题的层数露出来了：它已经进来第二年。AI 机器人不像换一块电子白板那么简单——白板不参与关系、不产生关于学生的记录、不评价学生，这三件它都做。于是老师不知道因果、家长不知道过程、学生不知道对错，而最要紧的是：这把尺子还没造出来。",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/too-simple-on-ai-in-schools",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/too-simple-on-ai-in-schools#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "关于 AI 进校园，现在是两派在吵：一派说不让孩子碰 AI 是耽误他们，一派说这是拿孩子做实验。两派问的是同一个问题——该不该让它进来。而代顿这所替代学校把这个问题的层数露出来了：它已经进来第二年。AI 机器人不像换一块电子白板那么简单——白板不参与关系、不产生关于学生的记录、不评价学生，这三件它都做。于是老师不知道因果、家长不知道过程、学生不知道对错，而最要紧的是：这把尺子还没造出来。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>反对还是支持：我们都把 AI 进校园想得太简单了</h1>
+  <p class="date">2026-12-01 · 教育 · AI 与课堂</p>
+
+
+<p class="src">教育观察 · AI 进入学校之后 ｜ 源：一份 NPR 调查报道＋厂商四份公开件，见文末注</p>
+
+<p>e_d8 · 教育观察稿 · 2026-12-01</p>
+<p>命题：关于 AI 进校园，现在是两派在吵：一派说不让孩子碰 AI 是耽误他们，一派说这是拿孩子做实验。两派吵得凶，但问的是同一个问题——该不该让它进来。俄亥俄州代顿的一所替代学校把这件事的层数露出来了：它已经进来了，而且是第二年。这篇不问该不该，只问一件事：<strong>拿什么量</strong>。進來以后到底发生了什么，一件一件摆出来：采购写不出规格、验收只能到感知、老师拿不到因果、家长拿到的是告知不是同意、学生不知道自己被打分。三件事有证据，两件事只有问题。</p>
+<hr>
+<h2>一 · 这场争论，两边问的是同一个问题</h2>
+<p>关于 AI 进校园，现在大致两派。</p>
+<p>一派说不让孩子碰 AI，就是耽误他们。另一派说这是拿孩子做实验。</p>
+<p>美国最大的两个学区，去年的选择是后者。纽约市对学前到八年级的学生端 AI 下了一年禁令；洛杉矶跟进，禁止学生在学校设备上使用〔注 1〕。</p>
+<p>这两派吵得很凶，但它们问的是同一个问题：<strong>该不该让它进来。</strong></p>
+<p>而这个问题下面还压着一个更靠前的问题：<strong>拿什么量？</strong></p>
+<p>俄亥俄州西南部有座城市叫代顿。代顿公立学区下面，有一所替代学校，全称 Alternative School at Jackson Center。</p>
+<p>这类学校收的学生，多数本来会被停学或开除。学校教职工告诉 NPR，这里的学生常常同时有行为上和学业上的困难。</p>
+<p>上学年，这个学区付给教育科技公司 SchoolAI 72,600 美元，买了一批 AI 工具。这批工具里有一个社交情感学习聊天机器人，叫 <strong>Jordan</strong>。</p>
+<p>一个代号 K 的高二学生，跟它聊过一段时间，只待了高二的一部分。</p>
+<p>⇒ 这件事值得看，不是因为它最先进，而是因为它把 AI 放到了<strong>最难的一个位置上</strong>：最容易被制度放下的学生，和最不好量化的东西——情绪。</p>
+<p>它不是该不该的问题——<strong>它已经进来了，而且第二年了。</strong></p>
+<hr>
+<h2>二 · 先说那块白板</h2>
+<p>电子白板进校园的时候，也有一场"值不值"的争论。</p>
+<p>英国的评估和文献回顾，大体指向同一个方向：对课堂互动和动机的证据比较强，对学业成绩的证据有限，效果取决于老师怎么用。这条我记的是结论方向，报告原文没拿到，见文末边界。</p>
+<p>但白板这件事，无论怎么争，<strong>都是算得清的</strong>：买了多少块、培训了多少小时、坏了谁修、哪节课因为设备没上成。</p>
+<p>它有三件事不做：不参与关系、不产生关于学生的记录、不评价学生。</p>
+<p>AI 机器人三件都做。</p>
+<p>⇒ 所以"像换一块白板"这个类比，只在最外面那一层成立——采购、培训、使用。往里走三层，全断。</p>
+<hr>
+<h2>三 · 第一层：采购，写不出规格</h2>
+<p>传统教具的采购，写的是一张规格清单：多少席位、什么功能、能不能跑、保修多久。</p>
+<p>而代顿这个学区花掉的那 72,600 美元，合同里的表述是 <strong>"multiple AI tools"</strong>——多个 AI 工具。就这么一句，没有功能清单。</p>
+<p>而这批工具里的 Jordan，不是选型买来的成品。原文写的是：学校管理者<strong>与公司、以及一位外部顾问共同设计</strong>了它〔注 1〕。</p>
+<p>⇒ 也就是说，签合同的时候，要买的那个东西还没写完。</p>
+<p>⇒ 缺的是采购那一把：<strong>没有功能清单，就没有验收的刻度。</strong></p>
+<hr>
+<h2>四 · 第二层：验收，只到感知</h2>
+<p>第二个学年，学区续了约，<strong>78,650 美元</strong>，比上一年多 6,050〔注 1〕。</p>
+<p>续约的依据是什么？学区请来的外部顾问 Mike Kentz 说得很清楚：证据来自<strong>聊天记录，以及学生和教职工的反馈</strong>。</p>
+<p>他还有一句话，是这件事里最诚实的一句：</p>
+<blockquote><p>「每一个我想用某种具体方式去衡量的测试、每一个实验，我能做到的只到『感知』这一层。」〔注 1〕</p></blockquote>
+<p>Kentz 同时说，他不认为这套东西已经可以推广到全学区〔注 1〕。</p>
+<p>⇒ 缺的是验收那一把：钱续了，<strong>量的东西还是没有。</strong></p>
+<hr>
+<h2>五 · 老师不知道因果</h2>
+<p>"只能测到感知"不是他一个人的困难。</p>
+<p>同一个报道里，堪萨斯州威奇托学区的 AI 负责人 Katelyn Schoenhofer 说的是同一件事：</p>
+<blockquote><p>「我们一直在纠结，AI 使用里的成功到底是什么意思？要用什么指标去评？我们到现在还没有答案。」〔注 1〕</p></blockquote>
+<p>厂商自己标称的证据，也停在同一层。SchoolAI 官网挂着三项 ESSA Level III，也就是《每个学生成功法》里的"有前景的证据"，由第三方复核，日期是 2026 年 3 月、4 月、6 月〔注 4〕：</p>
+<table>
+<thead><tr><th>研究</th><th>设计</th><th>样本</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>学生产出</td><td>横断面调查</td><td>1,070 名学生／36 所学校</td><td>五类指标显著，d = 0.58–0.65</td></tr>
+<tr><td>教师效能</td><td>横断面调查</td><td>390 名教育者／48 个州</td><td>三类指标显著，d = 0.30–0.42</td></tr>
+<tr><td>批判性思维</td><td>单学区两年实施研究</td><td>82 名教师／13,882 段对话</td><td>均分 1.38 → 1.77（+28.3%）</td></tr>
+</tbody></table>
+<p>官网对前两项用的动词是 <strong>predicted</strong>——"经常使用 SchoolAI 预测了更好的产出"。预测，不是造成〔注 4〕。</p>
+<p>第三项的结果，是从平台内的对话里算出来的分数〔注 4〕。</p>
+<p>而斯坦福对 800 多篇论文的复核结论是：关于学校该怎么用 AI，证据"极其有限"〔注 1〕。</p>
+<p>⇒ 老师手上有的，是一台"学生愿意开口"的机器；拿不到的，是"它到底改变了什么"。</p>
+<p>⇒ 缺的是因果那一把：<strong>这一把连刻度都没有。</strong></p>
+<hr>
+<h2>六 · 家长不知道过程</h2>
+<p>按管理者的说法，家庭与学生被告知：聊天记录可能被学校员工、外部评估者、以及 SchoolAI 的员工查看〔注 1〕。</p>
+<p>原文用的词是 notified，告知。</p>
+<p>这里要分三件事，它们不是一回事：告知，是你知道你孩子在学校用一个机器人；同意，是你签过字；查阅，是你可以要求看那些记录。</p>
+<p>报道只覆盖了第一件。而三方查看名单里，<strong>没有家长</strong>。</p>
+<p>条款里其实有一条路。厂商的数据保护附件第 11 节，把 SchoolAI 指定为 FERPA 意义上的 <strong>"School Official"</strong>，处在学区的直接控制之下〔注 3〕。也就是说，这些对话如果构成教育记录，家长本来是有查阅权的。</p>
+<p>但报道里没有任何一方提到这件事。学校没提，公司没提，家长也没被问到。</p>
+<p>⇒ 缺的是知情那一把：<strong>知道到什么程度算知道，没有标准。</strong></p>
+<hr>
+<h2>七 · 学生不知道对错</h2>
+<p>这台机器不直接问学生"你感觉怎么样"。它让学生给它建议，然后按<strong>参与度与真实性</strong>给学生的话打分〔注 1〕。</p>
+<p>"参与度"可以猜：回了多少、回了多长。"真实性"怎么算，公开件里一个字都没有〔注 2〕〔注 3〕。</p>
+<p>⚠️ 这里有一条我必须标明：报道里没有一个字说学生知道自己正在被打分。</p>
+<p>所以这件事现在有两种可能，而它们完全不同：一是学生知道有分、但不懂标准，那是不知道对错；二是学生根本不知道自己被打分，那是没有人告诉他。</p>
+<p>我没有材料分辨是哪一种。</p>
+<p>⇒ 缺的是评分那一把：<strong>"真实性"这三个字的刻度，从来没公开过。</strong></p>
+<hr>
+<h2>八 · 同一个国家，两台机器人，两种结局</h2>
+<p>同一篇报道里还有另一个学区。</p>
+<p>纽约州西部的 Salamanca 学区，位于 Seneca Nation 的领地，学生多为原住民。他们付给一家叫 Realbotix 的公司近 <strong>58,000 美元</strong>，买了一个叫 Sally 的类人机器人，原计划秋天进高中课堂〔注 1〕。</p>
+<p>消息传开之后，教师、家长、还有州教育领导，就学生数据隐私等问题提出关切。到 7 月底，这个计划被叫停〔注 1〕。</p>
+<table>
+<thead><tr><th></th><th>代顿替代学校 · Jordan</th><th>Salamanca 学区 · Sally</th></tr></thead>
+<tbody>
+<tr><td>花了多少</td><td>72,600 → 续 78,650 美元</td><td>58,000 美元</td></tr>
+<tr><td>形态</td><td>屏幕里的聊天机器人</td><td>类人机器人</td></tr>
+<tr><td>结局</td><td>继续，且计划部署更多同类</td><td>7 月底叫停</td></tr>
+<tr><td>家长的位置</td><td>被告知</td><td>提出关切</td></tr>
+</tbody></table>
+<p>⇒ 两台机器，一笔继续一笔停。差别不在技术，在<strong>谁被放进了流程</strong>。</p>
+<hr>
+<h2>九 · 值得观察的五件事</h2>
+<p>（1）<strong>"真实性"怎么算。</strong> 评分规则未公开。这一项如果由学校定，它是教育判断；如果由产品定，它是产品判断。两者不是一回事。</p>
+<p>（2）<strong>学生是否被告知被打分。</strong> 报道没写。这一条决定第七节那两种可能里是哪一种。</p>
+<p>（3）<strong>谁会发起删除请求。</strong> 条款写的是"自学区书面请求起九十天内删除"〔注 3〕。触发删除的是请求，不是到期。那么谁会发、多久发一次，决定这些记录实际存在多久。</p>
+<p>（4）<strong>治疗师的位置。</strong> 学区说这些信息对学校治疗师和教职有用。但治疗师既是记录的使用者，原本又是学生倾诉的接收者。这两件事被压到一台机器上会变成什么，报道没写。</p>
+<p>（5）<strong>一条反证，必须放进来。</strong> 学生 K 还说过一段话：「我把自己的处境放进 Jordan 的视角……我是在跟自己说话，从那以后就好多了」〔注 1〕。至少对这一个学生来说，这套机制是他自己识破、然后拿来用的。任何写这件事的文章，都得把这一段放在旁边。</p>
+<hr>
+<h2>十 · 最后说那把尺子</h2>
+<p>一所学校要请一位心理评估师进来，会走一套流程。</p>
+<p>要看学历：什么专业、什么学位。要看资格：有没有执业资质，是哪一级。要做背景调查。</p>
+<p>这些事每一所学校都会做，因为<strong>那把尺子早就造好了，谁都能拿起来量</strong>。</p>
+<p>现在换一个对象。学校要引进一个 AI 智能体，用途是替代一部分心理支持的对话。</p>
+<p>那么问一句：这个智能体该有什么证？</p>
+<p>我把这家公司官网上的合规栏数了一遍，一共八项〔注 5〕：ESSA Level III、ISTE Seal、SOC 2 Type 2、FERPA、COPPA、COPPA Safe Harbor、GDPR、1EdTech TrustEd Apps。</p>
+<p>八项，<strong>没有一项是"能不能做心理支持"这件事的资质</strong>。它们分别是证据等级、产品认证、安全审计、数据合规——四类，一类都不是执业门槛。</p>
+<p>⇒ 也就是说，第二个位置缺的不是材料，是<strong>尺子本身还没生产出来</strong>。</p>
+<p>前面五节各缺一把：采购没有清单、验收没有刻度、因果没有刻度、知情没有标准、评分没有定义。到这里合成一句——<strong>这个位置上该有的那把尺子，压根还没造出来；其余几把，有柄没刻。</strong></p>
+<p>一个岗位要请人，我们有一整套门槛。</p>
+<p>同一个位置换成一个智能体，那套门槛没有对应的东西可以套上去。</p>
+<p>厂商能拿出来的是<strong>证据</strong>，它回答"有没有用"；而资质要回答"够不够格做这件事"。</p>
+<p>这两件事不是一回事，前者的丰富不能替代后者的空缺。</p>
+<p>⇒ 于是第六节和第七节那两个缺口——家长不知道过程、学生不知道对错——说到底不是沟通问题。<strong>当尺子不存在，"知情"和"对错"都无处安放。</strong></p>
+<p>最别扭的地方也在这里：<strong>它替的是一个有门槛的岗位，却没有那个岗位的门槛。</strong></p>
+<hr>
+<h2>边界</h2>
+<ul><li>事件部分只有一个信源：NPR 的报道。学校名、协议原文、学区董事会的采购记录，我都没拿到。</li><li>白板那段引的是英国评估与文献回顾的<strong>结论方向</strong>，报告原文没取到（core.ac.uk 与 Durham 库均返回 403，代理只拿到验证页）。所以这一段不能引数，只能当背景。</li><li>我读到的条款是厂商的<strong>公开通用版</strong>。附件开篇写明：若学区签了州级数据隐私协议并交回 Exhibit E，州级条款优先。代顿实际签的是哪一份，公开件里查不到。</li><li>三项 ESSA 研究有第三方复核，但我<strong>没有读三份报告原文</strong>，只有官网摘要。d 值、样本量都取自官网页面。</li><li>五类产出各自怎么测量，官网没写。我只知道第一项是横断面调查，不知道"学业"那一类是成绩记录还是学生自报。</li><li>第七节那两种可能，我没有材料分辨。</li><li>"外部评估者"这个身份，来源是管理者的转述，我没看到任何协议原文写着这一条。</li><li>有一条我确认不了：这套系统对不满十八岁的学生，是否单独取得了家长同意。</li></ul>
+<hr>
+<h2>注</h2>
+<p><strong>注 1</strong>　NPR，2026-09-28，Lee V. Gaines《Schools are experimenting with AI with little evidence or policy to guide them》。含：代顿公立学区与 Alternative School at Jackson Center、K 为高二学生及其两段引语、Jordan 的示弱式对白、"不直接问感受而是让学生给建议并按参与度与真实性打分"、72,600 美元与续约 78,650 美元、外部顾问 Mike Kentz 的"只能到感知这一层"与"不适合全学区推广"、威奇托 Katelyn Schoenhofer 的"还没有答案"、Stanford 800 多篇论文复核、Salamanca 学区与 Realbotix 的 Sally 及 58,000 美元与叫停、纽约市与洛杉矶的禁令。〔二手·报道，校名与协议未见原件〕</p>
+<p><strong>注 2</strong>　SchoolAI Trust &amp; Safety · Data Protection，2026-11-13 访问。含：与 Anthropic／Google／OpenAI 的 Zero Data Retention 协议、文本对话完全覆盖、图片文件与安全流程可能有短留存窗口、上传文件"存到删除为止"、SchoolAI 自身保留学区数据用于个性化学习且学区可要求删除、不做训练不出售。〔一手·厂商自述〕</p>
+<p><strong>注 3</strong>　SchoolAI《Platform Privacy Notice &amp; Data Protection Addendum》，生效 2026-11-13。第 9 节：书面请求后 ninety (90) 天内删除、终止时安全删除。第 10 节：可创建并共享 De-Identified Data，不在删除请求范围。第 11 节：指定 SchoolAI 为 FERPA "School Official"，处于学区直接控制、仅按指示使用。〔一手·厂商条款〕</p>
+<p><strong>注 4</strong>　SchoolAI Trust &amp; Safety · Research &amp; Evidence，2026-11-13 访问。含：三项 ESSA Level III（第三方复核，2026 年 3／4／6 月）；学生产出＝横断面调查 1,070 名学生／36 校，d = 0.58–0.65；教师效能＝横断面 390 名教育者／48 州，d = 0.30–0.42；批判性思维＝两年实施研究 82 名教师／13,882 段对话，均分 1.38 → 1.77（+28.3%）；官网用词为 predicted。〔一手·厂商页面〕</p>
+<p><strong>注 5</strong>　SchoolAI Trust &amp; Safety · Compliance，2026-11-13 访问。含：Data Protection Policy 标为 Request Access（不公开）；Privacy Notice 存有 2026-06、2026-08-01、2026-11-13 三个版本；ESSA 文档名为"Student Critical Thinking"，与社交情感学习不是同一类结果。〔一手·厂商页面〕</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>

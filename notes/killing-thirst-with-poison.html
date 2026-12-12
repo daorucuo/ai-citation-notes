@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>饮鸩止渴：对传统媒体来说，GEO 是一杯充满诱惑的毒酒</title>
+<meta name="description" content="「媒体的下一步」之一。渴是真的：英美新闻业裁员连续三年在缩，一家 169 年历史、29 份日报的集团同一次内部会上报出付费订阅 −17%、独立访客 −39%。而北京日报、湖南日报已经把 GEO 做成对外产品，十几家媒体在对接。2026 年一项随机对照实验测出，出现 AI 摘要时出版商点击下降 39.8%（与内部会口径的 −39% 是两件事，不能相加）。这杯东西确实甜——但它有三条毒：①它卖的是一个没人能保证的东西（官方文档原文写着进 AI 概览没有任何额外要求，并把市面上最火的五种 GEO 服务逐条列为不必做）；②结算的时候被告是媒体，因为只有它有名字、有主体、有地址；③它单向且缓慢，不是一刀致命，是慢性。它不需要你犯错，只需要你不算那笔看不见的账。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/killing-thirst-with-poison">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="饮鸩止渴：对传统媒体来说，GEO 是一杯充满诱惑的毒酒">
+<meta property="og:url" content="https://xuyuanlab.com/notes/killing-thirst-with-poison">
+<meta property="og:description" content="「媒体的下一步」之一。渴是真的：英美新闻业裁员连续三年在缩，一家 169 年历史、29 份日报的集团同一次内部会上报出付费订阅 −17%、独立访客 −39%。而北京日报、湖南日报已经把 GEO 做成对外产品，十几家媒体在对接。2026 年一项随机对照实验测出，出现 AI 摘要时出版商点击下降 39.8%（与内部会口径的 −39% 是两件事，不能相加）。这杯东西确实甜——但它有三条毒：①它卖的是一个没人能保证的东西（官方文档原文写着进 AI 概览没有任何额外要求，并把市面上最火的五种 GEO 服务逐条列为不必做）；②结算的时候被告是媒体，因为只有它有名字、有主体、有地址；③它单向且缓慢，不是一刀致命，是慢性。它不需要你犯错，只需要你不算那笔看不见的账。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="饮鸩止渴：对传统媒体来说，GEO 是一杯充满诱惑的毒酒">
+<meta name="twitter:description" content="「媒体的下一步」之一。渴是真的：英美新闻业裁员连续三年在缩，一家 169 年历史、29 份日报的集团同一次内部会上报出付费订阅 −17%、独立访客 −39%。而北京日报、湖南日报已经把 GEO 做成对外产品，十几家媒体在对接。2026 年一项随机对照实验测出，出现 AI 摘要时出版商点击下降 39.8%（与内部会口径的 −39% 是两件事，不能相加）。这杯东西确实甜——但它有三条毒：①它卖的是一个没人能保证的东西（官方文档原文写着进 AI 概览没有任何额外要求，并把市面上最火的五种 GEO 服务逐条列为不必做）；②结算的时候被告是媒体，因为只有它有名字、有主体、有地址；③它单向且缓慢，不是一刀致命，是慢性。它不需要你犯错，只需要你不算那笔看不见的账。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/killing-thirst-with-poison#article",
+      "headline": "饮鸩止渴：对传统媒体来说，GEO 是一杯充满诱惑的毒酒",
+      "description": "「媒体的下一步」之一。渴是真的：英美新闻业裁员连续三年在缩，一家 169 年历史、29 份日报的集团同一次内部会上报出付费订阅 −17%、独立访客 −39%。而北京日报、湖南日报已经把 GEO 做成对外产品，十几家媒体在对接。2026 年一项随机对照实验测出，出现 AI 摘要时出版商点击下降 39.8%（与内部会口径的 −39% 是两件事，不能相加）。这杯东西确实甜——但它有三条毒：①它卖的是一个没人能保证的东西（官方文档原文写着进 AI 概览没有任何额外要求，并把市面上最火的五种 GEO 服务逐条列为不必做）；②结算的时候被告是媒体，因为只有它有名字、有主体、有地址；③它单向且缓慢，不是一刀致命，是慢性。它不需要你犯错，只需要你不算那笔看不见的账。",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/killing-thirst-with-poison",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/killing-thirst-with-poison#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "「媒体的下一步」之一。渴是真的：英美新闻业裁员连续三年在缩，一家 169 年历史、29 份日报的集团同一次内部会上报出付费订阅 −17%、独立访客 −39%。而北京日报、湖南日报已经把 GEO 做成对外产品，十几家媒体在对接。2026 年一项随机对照实验测出，出现 AI 摘要时出版商点击下降 39.8%（与内部会口径的 −39% 是两件事，不能相加）。这杯东西确实甜——但它有三条毒：①它卖的是一个没人能保证的东西（官方文档原文写着进 AI 概览没有任何额外要求，并把市面上最火的五种 GEO 服务逐条列为不必做）；②结算的时候被告是媒体，因为只有它有名字、有主体、有地址；③它单向且缓慢，不是一刀致命，是慢性。它不需要你犯错，只需要你不算那笔看不见的账。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>饮鸩止渴：对传统媒体来说，GEO 是一杯充满诱惑的毒酒</h1>
+  <p class="date">2026-11-29 · 技术 · 媒体的下一步（系列之一）</p>
+
+
+
+
+<p><strong>——对传统媒体来说，GEO 是一杯充满诱惑的毒酒</strong></p>
+<blockquote><p>系列说明：这是「媒体的下一步」第一篇。七篇各讲一件事，单独看都能立住。</p></blockquote>
+<hr>
+<h2>一 · 先承认：渴是真的</h2>
+<p>不谈渴，谈什么都是空的。</p>
+<p>英国一家行业刊物做着一件很笨但有用的事：把英美新闻业当年的裁员一条一条记下来，按月归档。到 11 月 20 日，那张表里有 79 个机构、11 个月度小节。</p>
+<p>它给出的往年总数：<strong>2023 年约 6,000 人；2024 年至少 3,875；2025 年至少 3,434。2026 年，尚未给总数</strong>〔注 1〕。</p>
+<p>订阅那头的数更难堪。</p>
+<p>一家 169 年历史、29 份日报、横跨 14 个州的报业集团，今年 9 月裁掉 90 多名记者，11 月 6 日的内部大会上宣布建「AI 原生运营模式」。<strong>同一次会上报出的两个数：付费数字订阅一年 −17%，独立访客 −39%</strong>〔注 2〕。</p>
+<p>而要说清因果方向：<strong>重建发生在订阅和访客已经下滑之后</strong>，不是"因为上了 AI 才掉"。</p>
+<p>⚠️ 这两个数出自高管在内部会上的口径、媒体转述、未经审计。裁员那张表把裁员、买断、关站、散工不续放在同一个标签下记，所以总数不能跨年直接比。<strong>本文所有数字均为二手，未读任何原始财报。</strong></p>
+<p>补一组更硬的数：2026 年一项<strong>随机对照实验</strong>测出，出现 AI 摘要时出版商的点击下降 <strong>39.8%</strong>〔注 6〕。</p>
+<p>⚠️ 这个 39.8% 和上面那个 −39% 是两件事，不能混：<strong>一个是点击，一个是访客；一个来自随机实验，一个来自内部会上的口径。</strong> 放在一起只能说方向一致，不能相加，也不能互相印证。</p>
+<p>⇒ <strong>一个行业连续三年在缩，第四年还没缩完。这就是渴。</strong></p>
+<hr>
+<h2>二 · 递过来的那杯</h2>
+<p>渴到这一步，有人递过来一杯东西。</p>
+<p>9 月 22 日，北京日报社发布「智源GEO」；10 月 21 日接入百度搭子生态，对外提供六个技能：页面诊断、标题生成、科普长文、榜单评测、品牌对比，以及从诊断到改造再到测评的连续链路〔注 3〕。</p>
+<p>湖南日报社走另一条路：联合 360 集团发布「智眸可信GEO」〔注 3〕。</p>
+<p>而规模是这样：<strong>据其负责人在行业会上自述，来对接、想聊这条路径能不能复制的媒体，现在是十几家，年底可能到几十家，明年年初会更多〔注 4〕。</strong></p>
+<p><strong>十几家，年底几十家。这不是零星试水，这是一整个行业在往同一个方向移动。</strong></p>
+<p>而这杯东西确实甜——它立刻就有收入，讲得清、卖得动、客户还听得懂。</p>
+<p><strong>这就是"诱惑"两个字的全部含义：它不是骗你，它真的能解一点渴。</strong></p>
+<hr>
+<h2>三 · 但它是毒，有三条理由</h2>
+<h3>第一条：它卖的是一个没人能保证的东西</h3>
+<p>GEO 客户买什么？<strong>买"保证我被 AI 提到更多次"。</strong></p>
+<p>而这件事今天没有任何人能保证。</p>
+<p>我们核过一份官方文档。搜索平台的站长文档在 2026 年 7 月更新后的原文写着：想让页面出现在 AI 概览与 AI Mode 里，<strong>「没有任何额外要求，也没有其他特殊优化的必要」</strong>〔注 5〕。</p>
+<p>同一节里，它把下面五条<strong>逐条列为不必做</strong>：</p>
+<p>① llms.txt 这类特殊文件——原话是「Google Search itself doesn't use them」； ② 把内容切块； ③ 为 AI 特意改写； ④ 追逐不真实的提及； ⑤ 过度堆结构化数据。</p>
+<p>而这五条，正好是市面上卖得最火的五种 GEO 服务。</p>
+<p>⚠️ 这句话的<strong>适用范围</strong>要说准：它出自搜索产品的站长文档。<strong>同一家公司不同产品对 llms.txt 的说法并不一致</strong>〔注 7〕。所以准确的说法是"搜索这一侧没有额外要求"，不是"这家公司说了不用做"。</p>
+<p>⇒ <strong>所以 GEO 卖出去的，不是一项服务，是一份对赌：</strong> 你给我钱，我保证一个我自己都控制不了的分配结果。</p>
+<p><strong>而对赌总有结算的那一天。</strong></p>
+<h3>第二条：结算的时候，被告是媒体</h3>
+<p>设想一下那个场景：客户付了钱，三个月后后台数字没动。</p>
+<p>他会去找谁？<strong>不会去找 AI 公司——他找不到。他会来找媒体，因为媒体有名字、有主体、有地址，可以被投诉、被起诉、被举报。</strong></p>
+<p>⇒ <strong>毒发的形态不是赔钱，是"赔名字"。</strong></p>
+<p><strong>一家媒体赔掉一笔钱，明年还能赚回来。赔掉"这家说话算数"这个印象，赚不回来。</strong></p>
+<h3>第三条：它是单向的，而且很慢</h3>
+<p><strong>卖一次「帮你被引用」，公信力就开始折价。这个过程不可逆。</strong></p>
+<p><strong>因为客户买的不是你的人力，是你的名字。</strong>而一家媒体只要一边收品牌的钱把它推到 AI 答案里，一边对外说"我们能核实 AI 说了什么"——<strong>第二句话就永远需要先解释第一句话。</strong></p>
+<p>⇒ <strong>它不是一刀致命，是慢性。</strong> 而慢性的东西最难戒，因为每一天看起来都还正常。</p>
+<h3>把这三条合起来看</h3>
+<p>三条加起来只说明一件事：<strong>收益归当期，代价归资产。</strong></p>
+<p><strong>收益有账，代价没有账。</strong> <strong>而一笔没有账的代价，永远不会出现在季度会上。</strong></p>
+<p>⇒ 所以<strong>它不需要你犯错，它只需要你不算那笔看不见的账。</strong></p>
+<hr>
+<h2>四 · 而这杯酒，解的不是真渴</h2>
+<p>这是我最想说的一点。</p>
+<p><strong>媒体真正渴的，不是"没有新收入"，是"读者为什么还需要我"。</strong></p>
+<p>订阅掉 17%、访客掉 39%——那不是收入问题，是<strong>存在理由</strong>的问题。</p>
+<p>而 GEO 完全不回答这个问题。<strong>它回答的是"品牌为什么需要我"——那是另一门生意的问句。</strong></p>
+<p>⇒ <strong>所以喝下去之后，渴会回来，而且比原来更渴。</strong> 因为你把仅剩的那点区别性，换成了一个所有广告公司都能提供的服务。</p>
+<hr>
+<h2>五 · 谁在递这杯酒</h2>
+<p>这一节值得单独说，因为分清"谁下的毒"很重要。</p>
+<p><strong>渴，是自己渴的。毒，是别人下的。杯子，是自己端的。</strong></p>
+<p>递酒的有三种人：</p>
+<p><strong>一是技术方。</strong> 他们卖工具、卖集成、卖徽章，这门生意对他们没有风险——<strong>赔名字的是媒体，不是他们。</strong></p>
+<p><strong>二是平台。</strong> 平台乐见媒体去做这件事，因为这意味着媒体会更主动地生产"适合被 AI 抓取"的内容。<strong>而这条路的尽头在哪，下一篇讲。</strong></p>
+<p><strong>三是同行。</strong> 十几家在对接这件事本身就是压力——<strong>你不做，隔壁做了，客户就会问"你们为什么没有"。</strong></p>
+<p>⇒ <strong>三种人各有各的理由，但没有一个人替你承担那个结算日。</strong></p>
+<hr>
+<h2>六 · 所以不是说 GEO 不能碰</h2>
+<p>要把一个容易被误读的地方说清：<strong>我不是说这门生意不存在，也不是说媒体做它就一定亏钱。</strong></p>
+<p><strong>它确实在赚钱。</strong> 有些媒体靠它撑住了一块收入，这是事实。</p>
+<p><strong>我反对的不是这桩买卖，是它的记账方式：收益记在当期，代价记在资产。</strong></p>
+<p><strong>而代价那一栏，今天没有任何人替你记。</strong></p>
+<p>⇒ 一家企业最危险的时刻，从来不是做错决定的时候，<strong>是所有可见的指标都在变好的时候。</strong></p>
+<hr>
+<h2>七 · 那杯酒放下之后呢</h2>
+<p>下一篇讲一件更基础的事：</p>
+<p><strong>为什么"用内容去赢 AI 时代的注意力"这条路，本身可能是徒劳的——不只是 GEO 徒劳，是整条思路。</strong></p>
+<p>因为如果那条路根本不通，那这杯酒连"解一点渴"都做不到，<strong>它只是让你在渴死之前先醉一场。</strong></p>
+<hr>
+<h2>注</h2>
+<p><strong>注 1</strong>　Press Gazette，《Journalism job cuts in 2026 tracked》，滚动更新表，数据截至 2026-11-20；表内 79 个机构条目、11 个月度小节，并给出 2023–2025 三个年度总数。⚠️ 该表把裁员、买断、关站、散工不续、重组放在同一标签下记，<strong>总数不可跨年直接比较</strong>。⚠️ 2026-11-29 复核：该表仍在滚动更新（近期条目含 People Inc 195 人、Telegraph 约 100 人），<strong>但表内是否已给出 2026 年度总数我没能读到</strong>，正文按"截至 11-20 未给总数"写，此句待再核。〔二手整理，未读原始数据·总数待核〕</p>
+<p><strong>注 2</strong>　Nieman Lab，2026-11-18，《After gutting newsrooms, McClatchy plans to rebuild itself around AI》。所述报业集团 169 年历史、29 份日报、横跨 14 州；内部大会 2026-11-06。<strong>两个数（付费数字订阅 −17%、独立访客 −39%）为高管在内部会上的口径，经媒体转述，未经审计。</strong>因果方向须注意：重建启动于订阅与访客下滑之后。〔二手转述，未读会议记录〕</p>
+<p><strong>注 3</strong>　京报网，2026-10-21，《北京日报社智源GEO接入百度搭子》。9 月 22 日发布、10 月 21 日接入、六个技能名称、「信源权威＋安全合规＋自有能力」定位，均出自该篇。<strong>此为机构自有平台发布稿，属自述口径。</strong>湖南日报社「智眸可信GEO」仅据报道标题，功能细节未核，本文不引其能力。〔前半为自述口径〕</p>
+<p><strong>注 4</strong>　北京日报社负责人在 GEO 行业大会（2026-11-21～22）Day 1 上午的公开演讲，逐字稿口径为「十几家」。⚠️ 另有转述版写成「近百家媒体来联系」，本文按逐字稿。〔自述口径〕</p>
+<p><strong>注 5</strong>　Google Search Central，《Optimizing for generative AI search》，2026-07-10 更新，CC BY 4.0；并参同系列《AI Features and Your Website》《Preferred sources》《Spam policies》。「没有任何额外要求，也没有其他特殊优化的必要」及五条「不必做」均出自该文档原文。<strong>此注我在另一篇（《官方否认有特殊优化》）里逐条核过，本篇沿用。</strong>〔读原文〕</p>
+<hr>
+<p><em>2026-11-29 ·「媒体的下一步」之一 · 全文论断为作者判断；标注〔 〕者为材料层级说明，非引文。</em></p>
+<p><strong>注 6</strong>　2026 年一项针对 Google AI 概览与出版商点击的<strong>随机对照实验</strong>，报告点击下降 <strong>39.8%</strong>，被多家行业媒体称为"首个随机化研究"。⚠️ <strong>我只读到报道标题与要点，未读论文原文，未核样本量与随机化方法。</strong> 本篇只把它当作方向性旁证，不用它替代注 2 的内部会口径。〔检索级·未读原文〕</p>
+<p><strong>注 7</strong>　行业媒体报道：Google 对 llms.txt 的指引<strong>取决于问的是哪个产品</strong>，不同产品口径不一致。⚠️ <strong>我只读到标题，未读正文，未核具体是哪些产品、各自怎么说的。</strong> 本篇只把它当作"适用范围要限定"的提示。〔检索级·未读正文〕</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>

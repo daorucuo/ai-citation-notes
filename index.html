@@ -1,11 +1,251 @@
-<!doctype html>
-<html lang="zh-CN"><head>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>巡回猎犬的干活笔记</title>
-<link rel="stylesheet" href="style.css">
-</head><body><div class="wrap">
-<div class="grid"><i style="left:0px;top:0px"></i><i style="left:24px;top:0px"></i><i style="left:48px;top:0px"></i><i style="left:72px;top:0px"></i><i style="left:96px;top:0px"></i><i style="left:0px;top:24px"></i><i style="left:24px;top:24px"></i><i style="left:48px;top:24px"></i><i style="left:72px;top:24px"></i><i style="left:96px;top:24px"></i><i style="left:0px;top:48px"></i><i style="left:24px;top:48px"></i><i style="left:48px;top:48px"></i><i style="left:72px;top:48px"></i><i style="left:96px;top:48px"></i><i style="left:0px;top:72px"></i><i style="left:24px;top:72px"></i><i style="left:48px;top:72px"></i><i style="left:72px;top:72px"></i><i style="left:96px;top:72px"></i><i style="left:0px;top:96px"></i><i style="left:24px;top:96px"></i><i style="left:48px;top:96px"></i><i style="left:72px;top:96px"></i><i style="left:96px;top:96px"></i></div><h1>巡回猎犬的干活笔记</h1><p class="source">一个人用 AI 干活的地方 · 每天读料，只写核得住的</p><div class="list"><a href="notes/ai-office-ad-spend.html"><h3>AI 办公的十亿广告，正在替自研做市场教育</h3><p class="meta">2026-12-06</p><p class="desc">2027 年上半年，阿里为千问办公准备约四亿元广告，字节为豆包工作备了同量级预算，加上腾讯的 WorkBuddy，半年合计超过十亿元。就在预算敲定的同一周，一线销售传回的是另一种数字：一位腾讯云销售八个月卖出一两百个席位</p></a></div>
-<footer>巡回猎犬的干活笔记 · 一个人用 AI 干活的地方 · 每天读料，只写核得住的<br>
-本页由 inkforge 生成于 2026-12-07</footer>
-</div></body></html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>联翩实验室</title>
+<meta name="description" content="观察（每天扫 21 类公开源，挑出值得重点看的）／实践（项目名｜文章名）／思考（主标签｜核心思考）。写下来的，都是我读过的和做过的。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="联翩实验室">
+<meta property="og:url" content="https://xuyuanlab.com/">
+<meta property="og:description" content="观察（每天扫 21 类公开源，挑出值得重点看的）／实践（项目名｜文章名）／思考（主标签｜核心思考）。写下来的，都是我读过的和做过的。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="联翩实验室">
+<meta name="twitter:description" content="观察（每天扫 21 类公开源，挑出值得重点看的）／实践（项目名｜文章名）／思考（主标签｜核心思考）。写下来的，都是我读过的和做过的。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  :root{--ink:#16233a;--red:#8c1d18;--paper:#fbfaf7;--faint:#8a8f98;--rule:#e5e2dc;}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;line-height:1.8;font-size:16.5px}
+  main{max-width:1080px;margin:0 auto;padding:6vh 32px 9vh}
+  .masthead{border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:20px}
+  h1{font-size:30px;font-weight:600;letter-spacing:.02em;margin:0 0 8px}
+  .sub{color:var(--faint);font-size:15px;margin:0}
+  .lede{font-size:17.5px;margin:0 0 34px;max-width:640px;text-wrap:pretty}
+  .lede b{font-weight:600}
+  .lede span.nw{white-space:nowrap}
+  /* 横带：观察（每天更新，占满宽度） */
+  .band{margin:0 0 34px}
+  .band-in{display:grid;grid-template-columns:1fr 1.32fr;gap:36px;align-items:start}
+  .band .olist{columns:2;column-gap:34px}
+  .band .olist li{break-inside:avoid;padding:11px 0}
+  .band .note-inline{margin-top:14px;font-size:13px;color:var(--faint)}
+  .band .note-inline .inl{color:var(--faint);border-bottom:1px solid var(--rule);text-decoration:none}
+  .band .note-inline .inl:hover{color:var(--red)}
+  /* 三栏并列 */
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .c2 section:first-child h2:first-child{margin-top:0}
+  /* 窄屏回落 */
+  @media (max-width:960px){
+    .band-in{grid-template-columns:1fr;gap:20px}
+    .band .olist{columns:1}
+    .cols2{grid-template-columns:1fr;gap:32px}
+  }
+  h2{font-size:13px;font-weight:600;letter-spacing:.16em;color:var(--faint);margin:0 0 16px;
+     padding-bottom:8px;border-bottom:1px solid var(--rule);text-transform:uppercase}
+  h2 em{font-style:normal;color:var(--red);letter-spacing:.06em}
+  /* 观察 */
+  .lead-item{display:block;text-decoration:none;color:var(--ink);margin:0 0 26px;
+    padding:20px 22px;border-left:3px solid var(--red);background:#f6f4ef}
+  .lead-item:hover .lt{color:var(--red)}
+  .lt{font-size:22px;font-weight:600;line-height:1.5;margin:0 0 8px}
+  .lm{color:var(--faint);font-size:13px;margin:0 0 10px;letter-spacing:.04em}
+  .ld{font-size:14.5px;color:#3d4a5c;margin:0;line-height:1.65;
+    display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .olist{list-style:none;padding:0;margin:0}
+  .olist li{padding:13px 0;border-top:1px solid var(--rule)}
+  .olist a{text-decoration:none;color:var(--ink)}
+  .olist a:hover{color:var(--red)}
+  .od{color:var(--faint);font-size:12.5px;letter-spacing:.05em;display:block;margin-bottom:2px}
+  .ot{font-size:16.5px}
+  .more{font-size:13.5px;margin:16px 0 0}
+  .more a{color:var(--faint);text-decoration:none;border-bottom:1px solid var(--rule)}
+  .more a:hover{color:var(--red)}
+  /* 右栏 */
+  .rail h2:first-child{margin-top:0}
+  .rail section{margin-bottom:44px}
+  .rlist{list-style:none;padding:0;margin:0}
+  .rlist li{padding:12px 0;border-top:1px solid var(--rule)}
+  .rlist a{text-decoration:none;color:var(--ink);display:block}
+  .rlist a:hover .rt{color:var(--red)}
+  /* 做出来的 · 一件一件的（项目·件） */
+  .plist{list-style:none;padding:0;margin:0}
+  .plist li{padding:12px 0;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.6}
+  .plist a{text-decoration:none;color:var(--ink)}
+  .plist a:hover .pn{color:var(--red)}
+  .plist .pn{font-weight:600;font-size:15px}
+  .plist .ps{color:var(--faint);font-size:12px;letter-spacing:.04em;margin-left:7px;white-space:nowrap}
+  .plist .pd{display:block;color:#3d4a5c;font-size:13px;line-height:1.6;margin-top:3px}
+  /* 想明白的 · 一句一句的（一句话·句） */
+  .qlist{list-style:none;padding:0;margin:0}
+  .qlist li{padding:2px 0 12px 12px;border-left:2px solid var(--rule);margin:0 0 12px}
+  .qlist .qc{display:block;color:var(--red);font-size:12px;letter-spacing:.1em;margin-bottom:3px}
+  .qlist .qt{display:block;font-size:15px;line-height:1.7}
+  .qlist .qs{display:block;color:var(--faint);font-size:12px;text-decoration:none;margin-top:4px;border-bottom:1px dotted var(--rule)}
+  .qlist .qs:hover{color:var(--red)}
+  .proj{display:inline-block;font-size:11.5px;letter-spacing:.08em;color:var(--red);
+    border:1px solid var(--red);padding:0 6px;border-radius:2px;margin-bottom:5px}
+  .proj.th{color:var(--ink);border-color:var(--rule)}
+  .rt{font-size:15px;line-height:1.6;font-weight:600}
+  .idx{grid-column:1/-1;margin-top:52px;border-top:2px solid var(--ink);padding-top:16px;
+       color:var(--faint);font-size:14px}
+  .idx b{color:var(--ink);font-weight:600}
+  footer{grid-column:1/-1;margin-top:36px;color:var(--faint);font-size:13.5px}
+  footer a{color:var(--faint)}
+  .note-inline{color:var(--faint);font-size:13.5px;margin:14px 0 0;line-height:1.75}
+  @media (max-width:760px){
+    main{padding:7vh 20px 8vh}
+    .cols{grid-template-columns:1fr;gap:40px}
+    h1{font-size:25px}.lt{font-size:19px}
+  }
+</style>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@graph":[
+  {"@type":"WebSite","@id":"https://xuyuanlab.com/#website","url":"https://xuyuanlab.com/",
+   "name":"联翩实验室","alternateName":"Lianpian Lab",
+   "description":"AI 时代的内容与事实。观察每天一期，实践与思考不定期。",
+   "inLanguage":"zh-CN","license":"https://creativecommons.org/licenses/by/4.0/",
+   "publisher":{"@id":"https://xuyuanlab.com/#org"}},
+  {"@type":"Organization","@id":"https://xuyuanlab.com/#org",
+   "name":"联翩实验室","alternateName":"Lianpian Lab","url":"https://xuyuanlab.com/",
+   "description":"一个人用 AI 干活的地方：观察（每天扫 21 类公开源，一期三条）、写下的（一篇篇长稿）、做出来的（能跑的东西）、想明白的（一句话判断）。",
+   "knowsAbout":["AI 工程实践","GEO / AI 引用研究","内容资产化","人格冲突设计"],
+   "sameAs":["https://github.com/daorucuo"]}
+ ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <div class="masthead">
+    <h1>联翩实验室</h1>
+    <p class="sub">一个人用 AI 干活的地方 · 每天读料，只写核得住的</p>
+  </div>
+
+  <p class="lede">写下来的，都是<b>我读过的</b>和<b>我做过的</b>。</p>
+
+  <section class="band">
+    <h2><em>观察</em> · 每天一期 · 21 类公开源</h2>
+
+    <div class="band-in">
+      <!-- OBS:HOME:START -->
+      <a class="lead-item" href="/watch/2026-12-12">
+        <p class="lm">No.33 · 2026-12-12 · 3 条</p>
+        <p class="lt">品牌开始把「人做的」写进标题</p>
+        <p class="ld">一个品牌把「人手做的」写进圣诞广告的标题，同一家公司在地球另一边的市场继续用 AI 卡车；一百六十多位密码学研究者联名要求两家 AI 公司收回限制，理由是不让防守方找漏洞等于帮进攻方；一个部委的资产调剂平台被网友叫作「国资版闲鱼」，二手这件事被重新喊成两万亿的转向。三条都在把价值从一个位置挪到另一个位置：从东西挪到谁做的、从攻击者挪到防守者、从新货挪到旧货。</p>
+      </a>
+
+      <ul class="olist">
+        <li><a href="/watch/2026-12-11"><span class="od">No.32 · 2026-12-11 · 3 条</span><span class="ot">散在几十部法里的产品规则，要并成一处</span></a></li>
+        <li><a href="/watch/2026-12-10"><span class="od">No.31 · 2026-12-10 · 3 条</span><span class="ot">同一批广告位，四档价，还手挑人</span></a></li>
+        <li><a href="/watch/2026-12-09"><span class="od">No.30 · 2026-12-09 · 3 条</span><span class="ot">一条二十九年的曲线，被提前写了讣闻</span></a></li>
+        <li><a href="/watch/2026-12-08"><span class="od">No.29 · 2026-12-08 · 3 条</span><span class="ot">「幽灵外卖」屡禁不止，学界在问处罚到底够不够</span></a></li>
+        <li><a href="/watch/2026-12-07"><span class="od">No.28 · 2026-12-07 · 3 条</span><span class="ot">日本那边，白领的位置还在，养位置的钱没了</span></a></li>
+        <li><a href="/watch/2026-12-06"><span class="od">No.27 · 2026-12-06 · 3 条</span><span class="ot">豆包把 AI 同事放进组织：有身份、有部门、有权限，还要走审批</span></a></li>
+      </ul>
+
+    <p class="note-inline"><b>已出 33 期</b>　今天第 33 期：品牌开始把「人做的」写进标题　<a class="inl" href="/watch/">全部 33 期 →</a></p>
+<!-- OBS:HOME:END -->
+    </div>
+  </section>
+
+  <section class="band">
+    <h2><em>写下的</em> · 一篇一篇的 ｜ 每篇都注明读了什么、核到哪一步</h2>
+
+    <div class="band-in">
+        <!-- NOTES:PRACTICE:START -->
+        <a class="lead-item" href="/notes/nostalgia-print">
+          <p class="lm">2026-12-12 · 行业观察 · 媒体</p>
+          <p class="lt">怀旧消费能卖纸刊，卖的是一个编辑的取舍</p>
+          <p class="ld">一位长期写洛杉矶生活的作者判断：机器把信息流填满之后，印刷杂志会被重新买起来，理由是过刊里有成套的编辑判断。这篇不否定这个方向，只把它拆开——可卖的是那处取舍，不是那张纸。全文没有给出一个数字，三类类比（录像店、黑胶、二手衣）都停在小众与二手市场，所以这条判断能成立的范围比它自己说的小。落到做内容的人身上只有两条判据：有没有一处可指认的编辑签名，有没有一件能被收起来的实物；真想回到纸上，还有四样得先有。</p>
+        </a>
+
+        <ul class="olist">
+          <li><a href="/notes/agentic-irl"><span class="od">2026-12-12 · 行业观察</span><span class="ot">买量正在被写成合同，所以它能交给代理</span></a></li>
+          <li><a href="/notes/nar-creators"><span class="od">2026-12-12 · 行业观察</span><span class="ot">协会请创作者教首购，卖的是别人的信任</span></a></li>
+          <li><a href="/notes/closeness-not-storytelling"><span class="od">2026-12-10 · 媒体</span><span class="ot">亲近：媒体缺的不是好故事</span></a></li>
+          <li><a href="/notes/the-same-place"><span class="od">2026-12-10 · 商业</span><span class="ot">趋势：所有人为了不同，去了同一个地方</span></a></li>
+          <li><a href="/notes/where-presence-lives"><span class="od">2026-12-10 · 媒体</span><span class="ot">在场：媒体开始造一个握得住的东西</span></a></li>
+          <li><a href="/notes/everywhere-means-nowhere"><span class="od">2026-12-10 · 文化</span><span class="ot">到处都有，就没有地方了</span></a></li>
+        </ul>
+        <!-- NOTES:PRACTICE:END -->
+    </div>
+
+    <p class="more"><a href="/notes/">全部 72 篇 →</a></p>
+  </section>
+
+  <div class="cols2">
+
+    <div class="c2">
+      <section>
+        <h2><em>做出来的</em> · 一件一件的 ｜ 能跑、有维护成本</h2>
+        <ul class="plist">
+          <li><a href="/watch/"><span class="pn">AI 观察线</span><span class="ps">🟢 在跑</span></a>
+            <span class="pd">每天扫 21 类公开源，一期只放三条＋一个没搞懂的。已出 <b>24</b> 期。</span></li>
+          <li><a href="/about"><span class="pn">收割机 ＋ 搅拌机</span><span class="ps">🟢 每天自己跑</span></a>
+            <span class="pd">抓取 → 过筛 → 成稿的一条流水线：抓多少、扔多少、立几条，每天自己记账。</span></li>
+          <li><a href="/index/"><span class="pn">素材库</span><span class="ps">🟢 在长</span></a>
+            <span class="pd"><b>2,242</b> 条，逐条标注来源性质（一手／二手）与可引用范围。它是我所有稿子的底。</span></li>
+          <li><a href="/notes/killing-thirst-with-poison"><span class="pn">「媒体的下一步」七篇</span><span class="ps">✅ 已发 4／7</span></a>
+            <span class="pd">公众号连载，从诊断到形态：毒酒 → 空地 → 抽梯 → 上桌 → 资格 → 形态 → 次序。</span></li>
+          <li><a href="/notes/side-effects-feel-like-efficacy"><span class="pn">人文长期线</span><span class="ps">🟢 2026-12-04 立 · 已发 5 篇</span></a>
+            <span class="pd">六格：阅读｜哲理｜反思｜小说｜电影｜文化生活。<b>通读全库后可用 22 条</b>——⑤ 电影只有 <b>1</b> 条、⑥ 文化生活 <b>2</b> 条，两格是空的。铁律：引观点可以引二手，<b>引事实必须回到原书原片</b>。</span></li>
+          <li><a href="/notes/ads-move-to-the-decision"><span class="pn">广告长期线</span><span class="ps">🟢 长期盯 · 已发 1 篇</span></a>
+            <span class="pd">推荐换了主人，广告的四件事一起松了：注意力池子在缩（<b>85%→54%</b>）、入口在换（AI 取信息 <b>38%</b>）、渠道价值换了算法（Meta <b>3.47%</b> 仍无人退出）、而计价还没出现（代理推荐位<b>无报价</b>）。</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="c2">
+      <section>
+        <h2><em>想明白的</em> · 一句一句的 ｜ 抽掉上下文还能站住</h2>
+        <ul class="qlist">
+          <li><span class="qc">披露</span>
+            <span class="qt">标注能标出「这是 AI 做的」，标不出「这是拿谁的做的」。</span>
+            <a class="qs" href="/notes/labeled-ai-not-owned">← 出自《AI 混进工序，规矩只能自己写》</a></li>
+          <li><span class="qc">叙述</span>
+            <span class="qt">中介很少造假，它只是挑一个主角，然后让所有事实绕着这个人排队。</span>
+            <a class="qs" href="/notes/mediators-change-protagonists">← 出自《中介不造假，它换主角》</a></li>
+          <li><span class="qc">评价</span>
+            <span class="qt">好评给的是结论，差评给的是理由——而理由可被检验。</span>
+            <a class="qs" href="/notes/negative-reviews-need-evidence">← 出自《差评要举证，好评不用》</a></li>
+          <li><span class="qc">定价</span>
+            <span class="qt">AI 内容拿到的是叙事价，不是内容价。</span>
+            <a class="qs" href="/notes/ai-output-narrative-price">← 旧稿</a></li>
+          <li><span class="qc">位子</span>
+            <span class="qt">推荐换了主人，定价权跟着走。</span>
+            <a class="qs" href="/notes/ads-move-to-the-decision">← 出自《广告从「你搜的时候」挪到了「它替你决定的时候」》</a></li>
+          <li><span class="qc">归因</span>
+            <span class="qt">难受被当成了起效的证据——这个错比它看起来老得多。</span>
+            <a class="qs" href="/notes/side-effects-feel-like-efficacy">← 出自《为什么难吃、难喝、难受的东西让人觉得有效？》</a></li>
+        </ul>
+      </section>
+    </div>
+
+  </div>
+
+  <div class="idx">
+    <b>索引</b>　<a href="/index/">研究 54 篇 ／ 工具 30+ ／ 标准条目 →</a>　　<b>关于</b>　<a href="/about">谁在写 · 这台机器怎么跑 · 更正记录 →</a>
+  </div>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0 ·
+    联翩实验室 · 最后更新 2026-12-03
+  </footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 混进工序，规矩只能自己写</title>
+<meta name="description" content="同一周两件事：一家报社把禁令写成具体到版本号的一条规矩，一位摄影师用他人的原片当基底做 AI 融图、出事只能由他一个人道歉。差的不是技术，是缺一条写下来的规矩。而这条规矩缺在哪个位置，说出来有点意外——缺在合同里：传统影像合同有拍摄、后期、交付、版权，唯独没有「AI 生成」这一格。所以「审核不严」不是一个人的疏忽，是没有依据可依。当标准缺位，边界实际上是由买方临时写的。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/labeled-ai-not-owned">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 混进工序，规矩只能自己写">
+<meta property="og:url" content="https://xuyuanlab.com/notes/labeled-ai-not-owned">
+<meta property="og:description" content="同一周两件事：一家报社把禁令写成具体到版本号的一条规矩，一位摄影师用他人的原片当基底做 AI 融图、出事只能由他一个人道歉。差的不是技术，是缺一条写下来的规矩。而这条规矩缺在哪个位置，说出来有点意外——缺在合同里：传统影像合同有拍摄、后期、交付、版权，唯独没有「AI 生成」这一格。所以「审核不严」不是一个人的疏忽，是没有依据可依。当标准缺位，边界实际上是由买方临时写的。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 混进工序，规矩只能自己写">
+<meta name="twitter:description" content="同一周两件事：一家报社把禁令写成具体到版本号的一条规矩，一位摄影师用他人的原片当基底做 AI 融图、出事只能由他一个人道歉。差的不是技术，是缺一条写下来的规矩。而这条规矩缺在哪个位置，说出来有点意外——缺在合同里：传统影像合同有拍摄、后期、交付、版权，唯独没有「AI 生成」这一格。所以「审核不严」不是一个人的疏忽，是没有依据可依。当标准缺位，边界实际上是由买方临时写的。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/labeled-ai-not-owned#article",
+      "headline": "AI 混进工序，规矩只能自己写",
+      "description": "同一周两件事：一家报社把禁令写成具体到版本号的一条规矩，一位摄影师用他人的原片当基底做 AI 融图、出事只能由他一个人道歉。差的不是技术，是缺一条写下来的规矩。而这条规矩缺在哪个位置，说出来有点意外——缺在合同里：传统影像合同有拍摄、后期、交付、版权，唯独没有「AI 生成」这一格。所以「审核不严」不是一个人的疏忽，是没有依据可依。当标准缺位，边界实际上是由买方临时写的。",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/labeled-ai-not-owned",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/labeled-ai-not-owned#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "同一周两件事：一家报社把禁令写成具体到版本号的一条规矩，一位摄影师用他人的原片当基底做 AI 融图、出事只能由他一个人道歉。差的不是技术，是缺一条写下来的规矩。而这条规矩缺在哪个位置，说出来有点意外——缺在合同里：传统影像合同有拍摄、后期、交付、版权，唯独没有「AI 生成」这一格。所以「审核不严」不是一个人的疏忽，是没有依据可依。当标准缺位，边界实际上是由买方临时写的。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>AI 混进工序，规矩只能自己写</h1>
+  <p class="date">2026-12-03 · 媒体 · 影像工序与 AI 边界</p>
+
+
+<p class="src">媒体 · 影像工序与 AI 边界 ｜ 源：两家媒体的报道＋两条微博原帖截图，逐条口径见文末注</p>
+
+<p>命题：同一周里出了两件关于影像和 AI 的事。一件是一家报社把禁令写成了具体到版本号的一条规矩；另一件是一位摄影师用他人的原片当基底做 AI 融图，出事之后只能由他一个人道歉。两件事的证据都不缺，缺的是同一个东西——AI 混进拍摄与制作的工序之后，没有任何一份行业标准告诉人该怎么写。这篇记的就是：当标准缺位，边界实际上是由买方临时写的。</p>
+<hr>
+<p><em>巡回猎犬的干活笔记 ｜ 2026-12-03</em></p>
+<hr>
+<h2>一 · 同一周，两件事</h2>
+<p>12 月 1 日，《纽约时报》要求旗下自由摄影师避开某个版本的修图软件〔注 1〕。</p>
+<p>同一天，一位艺人发布了一组港风街拍——后来被指用了他人的原片作为基底做 AI 融图〔注 2〕。</p>
+<p>12 月 2 日，维权与致歉先后发生，那组图被全平台删除〔注 2〕。</p>
+<p>两件事放在一起看，差的不是技术，是有没有人写下过一条规矩。</p>
+<hr>
+<h2>二 · 编辑部写的那条规矩，具体到版本号</h2>
+<p>《纽约时报》的要求写得很硬：执行报社拍摄任务时，避免使用 Adobe Photoshop 2027，28.0.0 版本及后续更新版本〔注 1〕。</p>
+<p>给出的理由是：这款软件的部分功能会以用户无法察觉的方式使用生成式 AI。</p>
+<p>导火索是 11 月那次更新——软件里有些工具对生成式 AI 的标记非常混乱，例如早就存在的自动选区工具，如今被归进了 AI 工具范畴。一旦用了这些工具，照片元数据就可能被打上 AI 编辑标记〔注 1〕。</p>
+<p>报社去年的立场是：不对照片做修图或数字篡改，只做最低限度的色彩调整，以保证还原〔注 1〕。</p>
+<hr>
+<h2>三 · 但它只能管到版本号，管不到人</h2>
+<p>这条规矩有一个很明显的形状：它禁的是软件版本。</p>
+<p>为什么？因为编辑部能控制的只有这个——装哪个版本、开哪个功能。至于摄影师用 AI 做什么（生成还是修图、参考谁的素材、改到什么程度），版本号管不了。</p>
+<p>⇒ <strong>当组织没有标准可依，它写出来的规矩就只剩「配置」这一层。</strong></p>
+<p>这条禁令其实是一次自造标准：它不是在执行某个行业规范，是在没有行业规范的情况下，先给自己划了一条线。</p>
+<hr>
+<h2>四 · 另一件事里，被拿走的不是脸</h2>
+<p>回到那组街拍。</p>
+<p>维权者 @王燃Rann 的原话很具体：</p>
+<blockquote><p>「这张图，直接沿用了<strong>我原图的机位、场景、构图与人物姿态</strong>作为基底进行 AI 融图合成，该使用事前并未获得我的任何授权。」〔注 3〕</p></blockquote>
+<p>她贴出了两张对比图：同一段台阶、同一面墙、地上同一组字、同一辆车，连人坐的位置、歪头的方向都对得上〔注 3〕。原片是她自己 2025 年 10 月 5 日在香港中环的实拍〔注 3〕〔注 2〕。</p>
+<p>⇒ 这里要分清一件容易混的事：生成出来的人还是艺人自己——她的脸、她的身体。被借走的是另一样东西：站在哪、往哪看、什么框架。</p>
+<hr>
+<h2>五 · 双方都不反对 AI</h2>
+<p>这条里有个细节，容易在吵架声里被漏掉。</p>
+<p>维权那位说的是：</p>
+<blockquote><p>「<strong>我不反对 AI 内容</strong>但是不是应该尊重原创拍摄付出了时间与精力。」〔注 3〕</p></blockquote>
+<p>而致歉的摄影师，在开头就给自己定了位：</p>
+<blockquote><p>「作为一名影像创作者，同时也是<strong>人工智能影像创作的探索者</strong>」〔注 4〕</p></blockquote>
+<p>⇒ 两边都不是反 AI 的人。所以这不是「反 AI 对挺 AI」，是一个边界问题：<strong>AI 可以用到什么程度，用的时候要跟谁打招呼——而这件事没有标准答案。</strong></p>
+<hr>
+<h2>六 · 同一双手，另一组图他标了</h2>
+<p>事情发酵后，网友翻出一件对照物：同一位摄影师为同一位艺人拍的另一组写真，在主页上明确标注了「含 AI 生成内容」〔注 2〕。</p>
+<p>一边标了，一边没标。同一双手，同一批物料。</p>
+<p>⇒ 这否掉了「不知道怎么标」这个解释。<strong>不是能力问题，是这一次没标。</strong></p>
+<hr>
+<h2>七 · 平台标了什么，没标什么</h2>
+<p>先给平台记一分：它标了。 在发布那一刻，系统就打上了「疑似包含 AI 生成内容」〔注 2〕。</p>
+<p>但看这个标签标的是哪个问题：</p>
+<table>
+<thead><tr><th>问题</th><th>平台的答案</th></tr></thead>
+<tbody>
+<tr><td>这张图怎么来的（实拍还是 AI 生成）</td><td>标了：「疑似包含 AI 生成内容」</td></tr>
+<tr><td>这张图是谁的（取景、构图、画面的著作权归谁）</td><td>没有标</td></tr>
+</tbody></table>
+<p>⇒ <strong>标注制度解决的是「真不真」，不解决「是谁的」。</strong></p>
+<p>这不是我的类比，有法律口径撑着。按媒体转述的律师意见：标注「AI 生成」只是如实说明创作手段，<strong>不等于取得了原作者的授权</strong>；侵权判断看两件事——<strong>有没有接触过原作、成果是否构成实质性相似</strong>〔注 5〕。</p>
+<p>⇒ 换成这两条来量：致歉里承认「参考素材来源」没审好（＝接触），也承认「生成画面与已有作品高度相似」（＝实质性相似）。两个要件都写在当事人自己的话里。</p>
+<hr>
+<h2>八 · 缺的那一格在合同里</h2>
+<p>前面两件事，落到同一个位置。</p>
+<p>传统影像合同能覆盖的工序是有名字的：拍摄、后期、交付、使用范围、版权归属。这套模板跑了几十年。</p>
+<p>现在多出一道工序——AI 生成——它落在哪一格？</p>
+<table>
+<thead><tr><th>合同里的格子</th><th>装得下 AI 吗</th></tr></thead>
+<tbody>
+<tr><td>素材</td><td>不能。素材指拍到的照片与视频</td></tr>
+<tr><td>后期</td><td>不能。后期指调色、修图、合成</td></tr>
+<tr><td>二次创作</td><td>不能。那是改编，有明确的授权逻辑</td></tr>
+<tr><td>交付物</td><td>只能装下结果，装不下过程</td></tr>
+</tbody></table>
+<p>⇒ <strong>不是某一项没写清，是工序表里没有这一行。</strong></p>
+<p>所以「授权审核不严」这句话，严格说不是一个人的疏忽——<strong>是没有依据可依</strong>。要审就审「参考素材来源」？这一项从来没被写进过任何模板。</p>
+<p><strong>⇒ 标注是事后补的标签，合同是事前做的分配。而事前分配里没有 AI 这一格。</strong></p>
+<hr>
+<h2>九 · 责任落到谁头上，三种说法都真</h2>
+<table>
+<thead><tr><th>谁说的</th><th>主张</th></tr></thead>
+<tbody>
+<tr><td>摄影师</td><td>全部责任在自己的审核疏漏上；已下架、已致歉、保留素材配合核对</td></tr>
+<tr><td>一部分网友</td><td>发布者也该审——账号传播范围最大，受益的也是账号</td></tr>
+<tr><td>另一些声音</td><td>她是实拍之后被合作方的操作失误卷进来的，图不是她做的</td></tr>
+</tbody></table>
+<p>媒体转述的另一条法律意见也在这附近：发布者并非一定免责，要看他是否知晓素材来源有问题、是否尽到合理的版权审核义务；公众人物账号传播范围较广，存在过错的应一并承担相应责任〔注 5〕。</p>
+<p>⇒ 用第八节那个空缺来看，三种说法其实都是真的。</p>
+<p>摄影师说的是工序内的责任，网友说的是发布者的责任，第三种说的是结构性的事实。</p>
+<p>而合同本来是用来把这三者连起来的——<strong>当其中一道工序没有名称，合同就连不上。</strong></p>
+<hr>
+<h2>十 · 下一个场景：商品宣传</h2>
+<p>顺着这个空缺往下推一步，就是另一个场景：当 AI 出现在商品宣传中，给消费者造成了误解，责任归谁。</p>
+<p>我能确定的那一半是：<strong>责任链会稀释，而且是逐层稀释。</strong></p>
+<table>
+<thead><tr><th>层</th><th>它的推脱理由</th></tr></thead>
+<tbody>
+<tr><td>广告主／品牌</td><td>素材是制作方给的</td></tr>
+<tr><td>制作方</td><td>图是 AI 出的，我以为可以用</td></tr>
+<tr><td>模型提供方</td><td>使用者自负，条款里写着</td></tr>
+<tr><td>平台／渠道</td><td>我只是分发</td></tr>
+</tbody></table>
+<p>四层都有「合理」的说法，而消费者站在链条最末端。链条越长，每一环的注意义务越轻，最后落空。</p>
+<p>我不能确定的那一半：法律上到底谁背。</p>
+<p>因为这里至少分四种完全不同的情形——AI 生成图当实拍用（对商品本身误解）／AI 生成「体验者」（对社会评价误解）／AI 美化但商品真实（传统修图边界）／AI 写文案编数据（虚假陈述）。四种的定性与举证都不一样。</p>
+<p>⚠️ 这一节只有问题，没有一手材料——我没有广告法条文、没有监管口径、没有实际判例。⛔ 所以它停在这里，不写成结论。</p>
+<hr>
+<h2>十一 · 没有模板的时代，边界是买方写的</h2>
+<p>回到开头那两件事。</p>
+<p>《纽约时报》那份禁版本号的邮件，本质是一份没有模板可依的临时规范。它粗糙，只能管配置不能管行为——但它存在。所以它的摄影师有边界，出事时编辑部也有据可依。</p>
+<p>另一件事里没有人做这件事：<strong>没有一份「哪些 AI 能用、哪些不能用、参考素材怎么审」的清单。</strong> 所以出事时，责任只能一路追到那个具体的执行者身上，而他没有依据。</p>
+<p>⇒ <strong>谁写下规矩，谁就把边界接到了自己手上；不写规矩的人，把风险留给了链条最末端。</strong></p>
+<p>而这一轮的真相是：<strong>标准还没出来，所以第一批规矩都是买方临时写的。</strong> 写的人现在有据可依，没写的人在下一次出事前，都没有。</p>
+<hr>
+<h2>边界（必须一起读）</h2>
+<ul><li>《纽约时报》那条来自媒体转述，我没读到报社发给摄影师的邮件原文，也没读 Adobe 的版本说明。</li><li>谢娜那件事我读到的是两条微博的截图，不是微博页面原文（<code>m.weibo.cn</code> 搜索需登录，返回 <code>ok:-100</code>）。截图文字我逐字比过，但发帖时间、是否编辑过、有无删改，我核不了。</li><li>两张对比图我是看图判断的（台阶、墙面、地面字、车辆、姿态都对得上），没做像素级比对。⛔ 不许写成「经技术比对确认」。</li><li>「原图发布于 2025-10-5」是我从对比截图里的日期读出来的，与媒体转述的「2025 年 10 月」一致，但没核对原帖本身。</li><li>「另一组写真标了含 AI」出自媒体转述，我没看到那一组的主页原文。</li><li>第七、九节引的律师意见（标注不等于授权／接触＋实质性相似／发布者不一定免责）是媒体汇总转述，没有具名律师与原始出处，⛔ 不能当司法结论引用。</li><li>第八节「合同里没有 AI 这一格」是我的分析框架，不是任何一方的说法；我没有看到谢娜团队与摄影师之间的任何合同或协议——这一节推的是「这类合同普遍如此」，不是「他们那份如此」。</li><li>第十节的四层责任链同样是框架，无一手材料。</li><li>两件事同在一周发生，有没有关联我不知道。⛔ 不许写成「行业开始反思」。</li></ul>
+<hr>
+<h2>注</h2>
+<p><strong>注 1</strong>　IT之家，2026-12-01 22:18，作者潞源，《纽约时报要求旗下摄影师不要用 Photoshop 2027，担忧 AI 功能影响新闻照片真实性》。含：以用户无法察觉的方式使用生成式 AI、11 月更新、自动选区工具被归入 AI 工具范畴、元数据被标记、28.0.0 及后续版本、报社去年关于不修图与最低限度色彩调整的立场。〔二手·转述 The Verge，未见报社内部邮件与 Adobe 版本说明〕</p>
+<p><strong>注 2</strong>　媒体汇总转述（中国蓝新闻等），2026-12-02／03：含 12-01 发布与平台「疑似包含 AI 生成内容」标注、原片为 2025 年 10 月香港中环实拍、全平台删除且本人与工作室未发正式声明、另一组写真已标注含 AI 生成内容、删除后保留真人实拍花絮。〔二手·汇总转述，未见各原始页面〕</p>
+<p><strong>注 3</strong>　微博 @王燃Rann，2026-12-02 17:09（发布于上海）原帖截图。原文：「被 1.26 亿粉的明星 ai 盗图了／今天摄影老师刷到 @谢娜 老师这篇 AI 推文／转发给我我很震惊／这张图，直接沿用了我原图的机位、场景、构图与人物姿态作为基底进行 AI 融图合成，该使用事前并未获得我的任何授权。／我不反对 AI 内容但是不是应该尊重原创拍摄付出了时间与精力。」附两张对比图。〔一手·截图，未见微博页面原文〕</p>
+<p><strong>注 4</strong>　微博 @Seria摄影师，2026-12-02 19:31（发布于北京）原帖截图。原文含：「作为一名影像创作者，同时也是人工智能影像创作的探索者」「我对参考素材的来源和授权审核不够严谨，导致生成画面与已有摄影作品出现高度相似」「我已第一时间联系艺人工作人员，先行下架并删除相关争议图片；后续我会主动与原创作者沟通，妥善处理授权及相关事宜」「保留了相关原始素材与制作记录，配合后续核对」「技术的进步不应成为忽视原创权益的理由」。〔一手·截图，未见微博页面原文〕</p>
+<p><strong>注 5</strong>　媒体汇总转述的律师意见，2026-12-02／03：含「标注『AI 生成』只是如实说明创作手段，不等于取得原作者授权」「侵权判断看是否接触过原作、成果是否构成实质性相似」「发布者并非一定免责，需审查是否知晓素材来源、是否尽到合理版权审核义务；公众人物账号传播范围较广，存在过错的应一并承担相应责任」，以及责任归属的三种分歧说法。〔二手·汇总转述，未见具名律师与原始出处〕</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>

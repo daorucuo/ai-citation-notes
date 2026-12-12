@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>防线该往前挪一格</title>
+<meta name="description" content="过去制造假信息，光编故事不够，还得找渠道——要花几年搭网络、养关系；现在不用了，只要让 AI 把假料吃进去，它自带的信任是免费的。而同一件事还有另一半：真内容也在被榨成提要，「三分钟讲完一本书」同样以「喂」的形态进入。⇒ 上游被污染有两条路：塞假的，和把真的榨干。这一层现在没人守，而理由很硬——内容端够不到链路，模型端没有动机，监管端动的是产出不是原料。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/defense-moves-upstream">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="防线该往前挪一格">
+<meta property="og:url" content="https://xuyuanlab.com/notes/defense-moves-upstream">
+<meta property="og:description" content="过去制造假信息，光编故事不够，还得找渠道——要花几年搭网络、养关系；现在不用了，只要让 AI 把假料吃进去，它自带的信任是免费的。而同一件事还有另一半：真内容也在被榨成提要，「三分钟讲完一本书」同样以「喂」的形态进入。⇒ 上游被污染有两条路：塞假的，和把真的榨干。这一层现在没人守，而理由很硬——内容端够不到链路，模型端没有动机，监管端动的是产出不是原料。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="防线该往前挪一格">
+<meta name="twitter:description" content="过去制造假信息，光编故事不够，还得找渠道——要花几年搭网络、养关系；现在不用了，只要让 AI 把假料吃进去，它自带的信任是免费的。而同一件事还有另一半：真内容也在被榨成提要，「三分钟讲完一本书」同样以「喂」的形态进入。⇒ 上游被污染有两条路：塞假的，和把真的榨干。这一层现在没人守，而理由很硬——内容端够不到链路，模型端没有动机，监管端动的是产出不是原料。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/defense-moves-upstream#article",
+      "headline": "防线该往前挪一格",
+      "description": "过去制造假信息，光编故事不够，还得找渠道——要花几年搭网络、养关系；现在不用了，只要让 AI 把假料吃进去，它自带的信任是免费的。而同一件事还有另一半：真内容也在被榨成提要，「三分钟讲完一本书」同样以「喂」的形态进入。⇒ 上游被污染有两条路：塞假的，和把真的榨干。这一层现在没人守，而理由很硬——内容端够不到链路，模型端没有动机，监管端动的是产出不是原料。",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/defense-moves-upstream",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/defense-moves-upstream#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "过去制造假信息，光编故事不够，还得找渠道——要花几年搭网络、养关系；现在不用了，只要让 AI 把假料吃进去，它自带的信任是免费的。而同一件事还有另一半：真内容也在被榨成提要，「三分钟讲完一本书」同样以「喂」的形态进入。⇒ 上游被污染有两条路：塞假的，和把真的榨干。这一层现在没人守，而理由很硬——内容端够不到链路，模型端没有动机，监管端动的是产出不是原料。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>防线该往前挪一格</h1>
+  <p class="date">2026-12-03 · 媒体 · 信息污染与防御</p>
+
+
+<p class="src">媒体 · 信息污染与防御 ｜ 源：一份年度预测＋一篇中文观察，逐条口径见文末注</p>
+
+<p>命题：Nieman Lab 的年度预测里，有人给了一个很具体的机制判断——过去制造假信息，光编故事不够，还得找渠道，要花几年搭网络、养关系；现在不用了，只要让 AI 把假料吃进去。同一件事的另一面在中文里也能看到：真内容正在被榨成提要。这篇说的是这两半合起来之后的结论——防线该从「查它说了什么」挪到「查它吃了什么」。</p>
+<hr>
+<p><em>巡回猎犬的干活笔记 ｜ 2026-12-03</em></p>
+<hr>
+<h2>一 · 那个机制说得很省</h2>
+<p>Nieman Lab 每年让一批人写「明年会怎样」。今年这一组里，CUNY Tow-Knight 执行主任 Gina Chua 那篇给了一个很具体的对照〔注 1〕。</p>
+<p>大意是：过去要制造假信息，光编故事不够，还得找渠道。</p>
+<p>渠道是什么？是网络、是关系、是一层层愿意替你转发的人。这些东西不是写出来的，是养出来的——要几年。</p>
+<p>⇒ 所以过去造假的门槛不在「编」，在「送」。</p>
+<p>而现在的路径变了：不用建渠道，只要让 AI 把假料吃进去。 模型会替你分发，而且它自带的信任是免费的〔注 1〕。</p>
+<hr>
+<h2>二 · 为什么这条比「假新闻更多」值钱</h2>
+<p>「AI 让假新闻变多」这句话，说了两年，没什么用——它只描述数量。</p>
+<p>而这条说的是位置：攻击面从下游（分发）挪到了上游（投喂）。</p>
+<p>位置一换，三件事跟着变：</p>
+<table>
+<thead><tr><th></th><th>守下游</th><th>守上游</th></tr></thead>
+<tbody>
+<tr><td>要看的东西</td><td>内容</td><td>原料</td></tr>
+<tr><td>判断方式</td><td>这条真不真</td><td>这口料从哪来</td></tr>
+<tr><td>谁能做</td><td>平台、事实核查</td><td>只有掌握训练与检索链路的人</td></tr>
+</tbody></table>
+<p>⇒ 这是这条判断真正的分量：<strong>它把一个「内容问题」变成了一个「供应链问题」</strong>，而供应链上能做核查的人，比内容端少得多。</p>
+<hr>
+<h2>三 · 同一件事的中文另一半</h2>
+<p>如果只有上面那一半，这篇会缺一块：往上游投喂假料，是一种污染；而往上游投喂被榨干的东西，是另一种。</p>
+<p>《三联生活周刊》十二月初那篇讲年度书单的文章，开头有一段：</p>
+<blockquote><p>「三分钟讲完一本书，十分钟看懂一个人物，剪辑好的片段、提炼过的观点，源源不断地填满我们的时间。它们让我们迅速知道一件事，却未……」〔注 2〕</p></blockquote>
+<p>这段说的是同一件事的另一面：内容没有变假，但它被压成了提要。</p>
+<p>⇒ 于是上游被污染有两条路：<strong>塞假的，和把真的榨干</strong>。</p>
+<p>两条路的结果相同：模型吃进去的东西，和原件不是一回事。而模型说出来的，会像原件一样有权威。</p>
+<hr>
+<h2>四 · 那这一层现在谁在守</h2>
+<p>我试着数了一下，答案是：基本没人，而且理由是结构性的。</p>
+<ul><li>内容端（平台、事实核查机构）擅长判「这条真不真」。它们够不到训练与检索链路。</li><li>模型端有能力看原料，但它的动机不是核查——它的目标是「给一个有用的答案」。</li><li>监管端这两天确实在动，但动的都是别的东西：微短剧降题材占比、欧盟把罚款改成营业额的 7%、报社禁一个软件版本〔注 3〕。这些管的是产出与工具，不是原料。</li></ul>
+<p>⇒ 三个可能的位置，各有各的理由不去守上游。</p>
+<hr>
+<h2>五 · 这条判断什么时候会失灵</h2>
+<p>一句判断值不值钱，要看它有没有失效条件。这条至少有两条：</p>
+<p>第一，模型开始对来源做溯源。 如果检索时能给出「这条来自哪一层、是原件还是二传」，投喂就没那么便宜了。</p>
+<p>第二，训练料开始被审计。 只要有机构能查「你的语料里有没有被投喂过的东西」，那口料的成本就上去了。</p>
+<p>⇒ 所以这条成立的前提很明确：<strong>中间那层现在没人管</strong>。</p>
+<p>⚠️ 而这两件事会不会发生、什么时候发生，我没有材料。</p>
+<hr>
+<h2>六 · 一处必须承认的缺口</h2>
+<p>这条判断现在一个数都没有。</p>
+<p>Chua 那篇是评论与预测，不是测量。它给的是机制，不是规模。</p>
+<p>而我们最想要的那个分母——读者读到的内容里，有多大比例先过了一层模型——库里没有任何一条能给〔注 1〕。</p>
+<p>⇒ 所以本文只能写「位置变了」，不能写「变了多少」。这两句话的差别，决定了它能当判断用，还是只能当方向用。</p>
+<hr>
+<h2>七 · 落点</h2>
+<p>把两半合起来：</p>
+<ul><li>造假的门槛从「送」挪到了「喂」</li><li>真内容也在被榨成提要，同样以「喂」的形态进入</li><li>守上游需要掌握链路，而掌握链路的三方都没有这个动机</li><li>所以这一层现在是空的</li></ul>
+<p>⇒ <strong>防线该往前挪一格：从「查它说了什么」，挪到「查它吃了什么」</strong>。</p>
+<p>而这句话现在只能算一个方向——因为「吃了什么」这一层，还没有任何一把公开的尺子。</p>
+<hr>
+<h2>边界（必须一起读）</h2>
+<ul><li>Chua 那段是 Nieman Lab 年度预测专题里的一篇评论，属一手署名文章，但它是预测与机制判断，不是测量。⛔ 不能当数据引用。</li><li>「多少信息消费经过 AI 中介」这个分母，库里没有任何一条。这是本文最大的缺口，已在第六节写明。</li><li>三联那段是媒体观察报道的开头，不是研究；它给的是一种普遍感受，⛔ 不是测量值。</li><li>第四节「三个可能的位置各有理由」是我的分析，不是任何一方的说法。</li><li>第五节那两条失效条件同样是我的判断，无实测。</li><li>第六节列的治理动作（微短剧／欧盟 7%／报社禁版本号）各自都只有二手转述，详见本项目前几篇。</li><li>⛔ 本文没有说「AI 该被限制」。说的是：如果攻击面确实挪到了上游，那防御的位置也得跟着挪。</li></ul>
+<hr>
+<h2>注</h2>
+<p><strong>注 1</strong>　Nieman Lab，2026-08 起连载的年度预测专题（2027 展望）；其中 CUNY Tow-Knight 执行主任 Gina Chua 一篇给出「过去制造假信息需先建渠道（数年搭建网络与关系），现在只需让 AI 吸收假料即可借其分发与信任」的机制判断。另：该专题为署名评论／预测，无数据。〔一手·署名文章；预测性质〕</p>
+<p><strong>注 2</strong>　《三联生活周刊》，2026-12，《快 2027 年了，这 9 本书的含金量还在上升》。开头一段：「三分钟讲完一本书，十分钟看懂一个人物，剪辑好的片段、提炼过的观点，源源不断地填满我们的时间。它们让我们迅速知道一件事，却未……」〔二手·媒体观察报道〕</p>
+<p><strong>注 3</strong>　同批三条治理动作：微短剧专项治理（2026-12-01 会议部署）、欧盟 AI 脱衣禁令 12-02 生效（罚则取全球年营业额 7% 或 3,500 万欧元之高者）、《纽约时报》要求摄影师避开 Photoshop 2027（28.0.0 及后续版本）。三条均见本项目观察第 24 期与前几篇媒体线稿。〔二手·转述〕</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>

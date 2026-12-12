@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>门卫没有工资，就不存在</title>
+<meta name="description" content="检查是一份工作，不是一种态度。十一月读的两篇 agent 长文都在讲怎么检查——一篇的处方全在工程上（沙盒、门禁、熔断，机器拦机器），一篇全在人身上（先写假设、自己考自己，人拦机器）——但没有一篇讲谁来做这份检查。检查有工时、有技能门槛、有产出、能排进日程、也能被砍掉；四条里只要一条不成立，它就变成没人做的事。我自己的账：料仓堆着 16,811 条、至少 18 个批次在等一个「读」字、盘点时 53.6% 的素材从未被引用。自动化不减少工作量，它把工作量全搬到唯一没被自动化的那一格。而机器拦得住「不许做坏事」，拦不住「这件事该不该做」。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/no-wage-no-gatekeeper">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="门卫没有工资，就不存在">
+<meta property="og:url" content="https://xuyuanlab.com/notes/no-wage-no-gatekeeper">
+<meta property="og:description" content="检查是一份工作，不是一种态度。十一月读的两篇 agent 长文都在讲怎么检查——一篇的处方全在工程上（沙盒、门禁、熔断，机器拦机器），一篇全在人身上（先写假设、自己考自己，人拦机器）——但没有一篇讲谁来做这份检查。检查有工时、有技能门槛、有产出、能排进日程、也能被砍掉；四条里只要一条不成立，它就变成没人做的事。我自己的账：料仓堆着 16,811 条、至少 18 个批次在等一个「读」字、盘点时 53.6% 的素材从未被引用。自动化不减少工作量，它把工作量全搬到唯一没被自动化的那一格。而机器拦得住「不许做坏事」，拦不住「这件事该不该做」。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="门卫没有工资，就不存在">
+<meta name="twitter:description" content="检查是一份工作，不是一种态度。十一月读的两篇 agent 长文都在讲怎么检查——一篇的处方全在工程上（沙盒、门禁、熔断，机器拦机器），一篇全在人身上（先写假设、自己考自己，人拦机器）——但没有一篇讲谁来做这份检查。检查有工时、有技能门槛、有产出、能排进日程、也能被砍掉；四条里只要一条不成立，它就变成没人做的事。我自己的账：料仓堆着 16,811 条、至少 18 个批次在等一个「读」字、盘点时 53.6% 的素材从未被引用。自动化不减少工作量，它把工作量全搬到唯一没被自动化的那一格。而机器拦得住「不许做坏事」，拦不住「这件事该不该做」。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/no-wage-no-gatekeeper#article",
+      "headline": "门卫没有工资，就不存在",
+      "description": "检查是一份工作，不是一种态度。十一月读的两篇 agent 长文都在讲怎么检查——一篇的处方全在工程上（沙盒、门禁、熔断，机器拦机器），一篇全在人身上（先写假设、自己考自己，人拦机器）——但没有一篇讲谁来做这份检查。检查有工时、有技能门槛、有产出、能排进日程、也能被砍掉；四条里只要一条不成立，它就变成没人做的事。我自己的账：料仓堆着 16,811 条、至少 18 个批次在等一个「读」字、盘点时 53.6% 的素材从未被引用。自动化不减少工作量，它把工作量全搬到唯一没被自动化的那一格。而机器拦得住「不许做坏事」，拦不住「这件事该不该做」。",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/no-wage-no-gatekeeper",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/no-wage-no-gatekeeper#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "检查是一份工作，不是一种态度。十一月读的两篇 agent 长文都在讲怎么检查——一篇的处方全在工程上（沙盒、门禁、熔断，机器拦机器），一篇全在人身上（先写假设、自己考自己，人拦机器）——但没有一篇讲谁来做这份检查。检查有工时、有技能门槛、有产出、能排进日程、也能被砍掉；四条里只要一条不成立，它就变成没人做的事。我自己的账：料仓堆着 16,811 条、至少 18 个批次在等一个「读」字、盘点时 53.6% 的素材从未被引用。自动化不减少工作量，它把工作量全搬到唯一没被自动化的那一格。而机器拦得住「不许做坏事」，拦不住「这件事该不该做」。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>门卫没有工资，就不存在</h1>
+  <p class="date">2026-11-29 · 技术 · 观察与读数（长文）</p>
+
+
+
+
+<p><strong>——检查是一份工作，不是一种态度</strong></p>
+<p>——</p>
+<h2>两篇好文章，缺了同一个答案</h2>
+<p>十一月我读完两篇讲 agent 的长文，一篇教你怎么搭，一篇教你怎么想。</p>
+<p>第一篇的作者跑了三千多场 agent 主会话，用自己账本里二百多亿 token 的实测，给出三层底座：<strong>纯文本状态、按需执行、物理护栏</strong>。他的处方全在工程上——沙盒、词法门禁、三道熔断、预算上限。<strong>机器拦机器。</strong></p>
+<p>第二篇的作者是另一条路。他把「把活交给 AI」拆成三段：<strong>卸载</strong>（交任务但保留所有权）、<strong>延后</strong>（输出变成你的新输入，结果不再是假设）、<strong>投降</strong>（输出悄悄变成你自己的）。他的处方全在人身上——先写假设、自己考自己、每周手写一次代码、设一条标准并守住。<strong>人拦机器。</strong></p>
+<p>两篇都成立。但我读完有种奇怪的落空感，后来才想明白缺什么：</p>
+<p><strong>两篇都在讲怎么检查，没有一篇讲谁来做这份检查。</strong></p>
+<hr>
+<h2>检查是一份工作，而工作要有工资</h2>
+<p>我这么说不是比喻。</p>
+<p>检查有工时、有技能门槛、有产出、可以排进日程、可以被上级验收、也可以被砍掉。<strong>这四条只要有一条不成立，它就会变成没人做的事。</strong></p>
+<p>我自己的账上有一串现成的数：</p>
+<ul><li>料仓里堆着 <strong>16,811 条</strong>（11-29 实点，逐批数 <code>原始.jsonl</code> 行数）</li><li>其中至少 <strong>18 个批次</strong>在等一个「读」字，单批最多一批 <strong>9,178 条</strong></li><li>素材库盘点过一次：<strong>2,009 条素材里 53.6% 从未被任何产出引用过</strong></li><li>而我的每日观察里，「读不过来」这件事连写了三天</li></ul>
+<p>这些不是懒惰。<strong>是检查没被排进日程，所以它没发生。</strong></p>
+<p>我把抓、存、下载全部自动化了 —— 那些是可用机器替代的活。而<strong>「读」这一环没有自动化，也没有预算</strong>，于是它以每天一两百条的速度堆着，堆到我自己都不敢打开那个目录。</p>
+<p><strong>机器跑得越快，它堆得越高。</strong> 这是我这半年最切实的一条观察：自动化不会减少工作量，它只是把工作量从「取」搬到了「读」，然后因为「读」没人付钱，整条链就卡在那里。</p>
+<hr>
+<h2>为什么自动化反而把这一环放大了</h2>
+<p>这里有个我花半年才看明白的结构。</p>
+<p>我的流水线是分段的：探针找源 → 抓取 → 入料仓 → 存段过筛 → 立原子 → 出产出。前四段全是脚本，<strong>越往后越依赖人。</strong></p>
+<p>而这四段的提速是不对称的：</p>
+<table>
+<thead><tr><th>段</th><th>谁做</th><th>提速幅度</th></tr></thead>
+<tbody>
+<tr><td>找源</td><td>脚本</td><td>从人工翻 RSS 到一次验 78 条候选</td></tr>
+<tr><td>抓取</td><td>脚本</td><td>一天 12 批、上百条，无人值守</td></tr>
+<tr><td>入仓</td><td>脚本</td><td>幂等去重，重复的不再进</td></tr>
+<tr><td><strong>读</strong></td><td><strong>人</strong></td><td><strong>没有变</strong></td></tr>
+</tbody></table>
+<p><strong>前三段被自动化了，第四段没有。</strong> 于是自动化做的不是「减少工作量」，而是<strong>把工作量全部搬到了唯一没被自动化的那一格</strong>，然后堆在那里。</p>
+<p>这不是我的故事，这是一条通用的：<strong>只要有一个环节不能自动化，自动化其他环节只会让这个环节更快变成瓶颈。</strong></p>
+<p>而这一格之所以不能自动化，原因很朴素——<strong>「读」的产出是判断，判断不能外包给同一批被判断的东西。</strong></p>
+<h2>那机器拦机器能拦到这一环吗</h2>
+<p>不能，而且原因很具体。</p>
+<p>沙盒、门禁、熔断、预算上限，拦的都是<strong>已经定义过的问题</strong>：这个命令危险、这个路径敏感、这个额度超了。</p>
+<p>但我要的那道检查是：<strong>这份东西值不值得做、这个结论撑不撑得住、这一段是不是我自己骗自己。</strong></p>
+<p><strong>这三问没有一条能被写成规则</strong>，因为它们不是对动作的约束，是对判断的复核。</p>
+<p>⇒ 工程能守住「不许做坏事」，守不住「这件事该不该做」。</p>
+<p><strong>所以那一格永远得留给人，而给人留的东西必须有预算。</strong> 这就是为什么我说这是一个成本问题，不是一个觉悟问题。</p>
+<hr>
+<h2>那位作者其实摸到了门口</h2>
+<p>第二篇里有一句话，我认为是全篇最重要的一句，而且他自己没意识到有多重要：</p>
+<blockquote><p><strong>认真检查机器是真正的工作，假装不是，就是团队最终不去做的原因。它不是免费的，所以把它列进日程，你才会真的做完。</strong></p></blockquote>
+<p>「它不是免费的」——这句对。</p>
+<p><strong>但他给的处方还是「你自己记得列进日程」。</strong></p>
+<p>而问题恰恰在这里：<strong>「记得列进日程」这项能力，正是投降之后最先失去的东西。</strong></p>
+<p>他已经在那篇文章里把机制讲清楚了：下滑不会发出声音，因为模型变好了，明显错误变少了，没有任何东西会提醒你该查。<strong>那么一个已经滑下去的人，凭什么还记得给检查留工时？</strong></p>
+<p>这就像告诉一个熬夜的人「记得早睡」。<strong>正确，但没用。</strong></p>
+<hr>
+<h2>三条能落地的，都不靠自觉</h2>
+<p>所以我不谈态度。只谈钱和日程。</p>
+<h3>一 · 把检查折算成工时，而不是留出时间</h3>
+<p>「留出时间检查」是假的，因为它没有数量。「这一份要半小时」是真的，因为它可以被排进日历，也可以被算出来不够。</p>
+<p>我现在给自己算的是：<strong>一份三四千字的材料，认真核一遍要四十分钟。</strong> 一天能产出的量，除以四十分钟，就是今天真正能核的上限。</p>
+<p>算完你就知道，很多天我压根不该生产那么多。</p>
+<h3>二 · 检查必须交出一个东西，否则它不成立</h3>
+<p>「我检查过了」不是产出。产出是：一张核过的表、一个能重跑的脚本、一份带标注的清单。</p>
+<p>我现在的做法是<strong>让检查本身留下物证</strong>——数一遍的行数、查过的列数、比对过的字段名。这些东西留在文件里，而不是留在我脑子里。</p>
+<p><strong>看不见的检查，等于没做。</strong> 因为它无法被验收，也就无法被要求。</p>
+<h3>三 · 检查的产物要能被下一个人接手</h3>
+<p>这一条最容易被忽略。如果检查的结论只活在你一个人的记忆里，那它就不是资产，是负债——你一休假，整条链就断了。</p>
+<p>所以检查的产出必须写成<strong>别人能照着做一遍</strong>的东西。哪怕那个「别人」是三个月后的你自己。</p>
+<h3>补一句我自己的换算</h3>
+<p>上面那三个动作，我把它落成了一行很土的东西，每天写一次：</p>
+<p>``<code> 今天产出：材料 N 份 今天核完：M 份 差额：N − M </code>``</p>
+<p>这个差额就是我欠的账。它不为零很正常，<strong>但它必须被看见</strong>——因为不被看见的差额，第二天就会变成「其实也没那么多」。</p>
+<p>我试过一个月。月末那个差额是一个四位数，而那一整月我写了十二篇观察。<strong>也就是说，我读了不到我存的东西的百分之一，然后每天在写「今天读到什么」。</strong></p>
+<p>那份自洽是假的。它不是靠自觉能看破的，得靠那行数在那儿摆着。</p>
+<hr>
+<h2>那两篇教我的，和我自己能补的</h2>
+<p>第一篇教的是：<strong>让机器守住门</strong>。沙盒、熔断、门禁——这些东西的好处是<strong>不需要人记得</strong>，配上就一直在。</p>
+<p>第二篇教的是：<strong>别把钥匙交出去</strong>。他的三道谱系是一把好用的尺子，能量出你滑到哪儿了。</p>
+<p>而我要补的是第三件：<strong>门卫得有工资。</strong></p>
+<p>因为前两件都有各自的失效方式：</p>
+<ul><li>纯靠机器拦，拦得住的只是<strong>已经定义过的问题</strong>——它拦不住「这个产出值不值得做」</li><li>纯靠人记得，人在状态最好的时候也就能守两三周</li></ul>
+<p><strong>只有把它列成一项有预算、有交付物、有接手人的工作，它才会一直存在。</strong></p>
+<hr>
+<h2>最后一句</h2>
+<p>我这几周一直在写同一件事，今天才说清楚它的形状。</p>
+<p><strong>不是「AI 让你不想思考了」，是「没人给思考开工资」。</strong></p>
+<p>一个下午能生成十份材料的人，和一个下午只够认真核完两份的人，如果前者被奖励、后者被当成慢——<strong>那么整条链上就没有人在真的检查，大家只是在生产「检查过」的样子。</strong></p>
+<p>门卫没有工资，就不存在。</p>
+<p>——</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>

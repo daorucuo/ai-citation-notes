@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>差评要举证，好评不用</title>
+<meta name="description" content="Pitchfork 创始人说负评建立信任，因为它让读者知道你站在哪、反对什么。往下问一层：负评凭什么建立信任？不是更勇敢，是它必须举证——好评给的是结论，差评给的是理由，而理由可被检验。这条不对称正在被拉大：八位普利策得主用它来读、不用它来写，于是「说好」可以批量生产，「说不好」仍要一个人站到台前。但它贵不等于它对，所以文末留了一个反证：敢说不好，也可以只是另一种表演。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/negative-reviews-need-evidence">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="差评要举证，好评不用">
+<meta property="og:url" content="https://xuyuanlab.com/notes/negative-reviews-need-evidence">
+<meta property="og:description" content="Pitchfork 创始人说负评建立信任，因为它让读者知道你站在哪、反对什么。往下问一层：负评凭什么建立信任？不是更勇敢，是它必须举证——好评给的是结论，差评给的是理由，而理由可被检验。这条不对称正在被拉大：八位普利策得主用它来读、不用它来写，于是「说好」可以批量生产，「说不好」仍要一个人站到台前。但它贵不等于它对，所以文末留了一个反证：敢说不好，也可以只是另一种表演。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="差评要举证，好评不用">
+<meta name="twitter:description" content="Pitchfork 创始人说负评建立信任，因为它让读者知道你站在哪、反对什么。往下问一层：负评凭什么建立信任？不是更勇敢，是它必须举证——好评给的是结论，差评给的是理由，而理由可被检验。这条不对称正在被拉大：八位普利策得主用它来读、不用它来写，于是「说好」可以批量生产，「说不好」仍要一个人站到台前。但它贵不等于它对，所以文末留了一个反证：敢说不好，也可以只是另一种表演。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/negative-reviews-need-evidence#article",
+      "headline": "差评要举证，好评不用",
+      "description": "Pitchfork 创始人说负评建立信任，因为它让读者知道你站在哪、反对什么。往下问一层：负评凭什么建立信任？不是更勇敢，是它必须举证——好评给的是结论，差评给的是理由，而理由可被检验。这条不对称正在被拉大：八位普利策得主用它来读、不用它来写，于是「说好」可以批量生产，「说不好」仍要一个人站到台前。但它贵不等于它对，所以文末留了一个反证：敢说不好，也可以只是另一种表演。",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/negative-reviews-need-evidence",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/negative-reviews-need-evidence#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pitchfork 创始人说负评建立信任，因为它让读者知道你站在哪、反对什么。往下问一层：负评凭什么建立信任？不是更勇敢，是它必须举证——好评给的是结论，差评给的是理由，而理由可被检验。这条不对称正在被拉大：八位普利策得主用它来读、不用它来写，于是「说好」可以批量生产，「说不好」仍要一个人站到台前。但它贵不等于它对，所以文末留了一个反证：敢说不好，也可以只是另一种表演。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>差评要举证，好评不用</h1>
+  <p class="date">2026-12-03 · 媒体 · 评价与信任</p>
+
+
+<p class="src">媒体 · 评价与信任 ｜ 源：一份访谈＋我们自己查证的旁证，逐条口径见文末注</p>
+
+<p>命题：一位音乐媒体的创始人给了一句很硬的话——负评建立信任，因为它让读者知道你站在哪、反对什么。这篇想往下问一层：负评凭什么建立信任？答案不是「它更勇敢」，是<strong>它必须举证</strong>。而在一个「说好话」的成本正在趋零的环境里，这条不对称被拉大了：好评越来越便宜，差评越来越贵。但它贵不等于它对——所以最后要留一个反证。</p>
+<hr>
+<p><em>巡回猎犬的干活笔记 ｜ 2026-12-03</em></p>
+<hr>
+<h2>一 · 那句原话</h2>
+<p>《哥伦比亚新闻评论》采访了 Pitchfork 的创始人 Ryan Schreiber。他 1996 年 20 岁办起这个网站，现在 50 岁。</p>
+<p>访谈里被问到一个问题：随着媒体削减艺术与批评预算、公关与记者的关系越来越紧张，「评论」这个文体——尤其是负评——还有没有未来。</p>
+<p>他的回答是：</p>
+<blockquote><p>「我认为一篇非常直接、诚实的负评，能在评论者和读者之间建立信任。你必须有负面的判断，因为它让你的受众知道<strong>你站在哪、你反对什么</strong>。」〔注 1〕</p></blockquote>
+<p>这句话有意思的地方在于：他没有把负评说成「勇气」，也没有说成「品味」。</p>
+<p>他说的是信任。</p>
+<hr>
+<h2>二 · 负评凭什么建立信任</h2>
+<p>因为举证成本不一样。</p>
+<p>你夸一样东西，可以说「很好」「惊艳」「值得一看」——这些句子不需要证据，也没人会追着要。你骂一样东西，就没有这个便利：你得说清哪里不行、凭什么不行，否则读者立刻会问「你是不是没看懂」。</p>
+<p>⇒ <strong>好评给的是结论，差评给的是理由。</strong></p>
+<p>而理由是可以被检验的。读者可以不同意你的理由，但他能看见你的推理链——这就是信任的来源：不是「我信你判得对」，是「我看得见你怎么判的」。</p>
+<p>这条不对称还有一个副作用：它让读者知道你在哪一边。 一个从不给负评的评论者，读者无法判断他的好评值多少——因为没给过反向的样本。</p>
+<hr>
+<h2>三 · 而这条不对称，正在被拉大</h2>
+<p>过去「说好话」也是有成本的：你得真的找一个角度、写出一段像样的赞美。</p>
+<p>现在的成本在趋零。</p>
+<p>这一点我们自己有旁证：今年破纪录的八位普利策奖得主向评委披露了使用 AI，而用途高度一致——整理、摘要、分析、翻译。</p>
+<p>时报的设计编辑把这件事说得更直白：<strong>AI 最有用的部分是能理解图像和文本，而不是生成它们</strong>〔注 2〕。</p>
+<p>看清楚这句话的落点：<strong>他们用它来读，不用它来写。</strong></p>
+<p>为什么不用它写？因为写要下判断。而判断是 AI 最不愿意做的那件事——它的默认性格是讨好：你问它这段怎么样，它先说好的地方。</p>
+<p>⇒ 于是形成了一个新的落差：<strong>「说好」可以由机器批量生产，「说不好」仍然要一个人站到台前去。</strong></p>
+<p>这不是道德问题，是供给问题。当一样东西的供给趋近无限，它的信息量就趋近零。</p>
+<hr>
+<h2>四 · 但它正在变少</h2>
+<p>Schreiber 被问的第二个问题是：为什么越来越多人不敢给负评。</p>
+<p>访谈给的两个背景都不是「人变懒了」：媒体在削减艺术与批评的预算；公关与记者的关系越来越紧张。</p>
+<p>⇒ 两件事合起来，等于把「说不好」这件事的成本推高：编制少了，写批评的人就少；关系紧了，敢得罪人的就少。</p>
+<p>而这里有一个后果值得记：<strong>批评预算和 PR 关系不是两件事，是同一件事的两头。</strong> 少了批评，媒体对内容方的依赖就更单一——它只剩下「报道」和「合作」，没有「评判」这一档。</p>
+<hr>
+<h2>五 · 一个反证：敢说不好，不等于说得好</h2>
+<p>写到这里很容易滑成「负评万岁」。所以必须停一下。</p>
+<p>同一天我在另一篇文章里读到一个例子。那是《哥伦比亚新闻评论》为小报辩护的一篇：1920 年代小报进美国时是一种新形态，给工薪阶层提供信息与娱乐，日常功能比耸动独家更重要。</p>
+<p>但那篇文章也没替小报洗白。它明确写了：早期的《纽约写真报》<strong>用假照片，并且把可疑的传闻当大新闻来推</strong>〔注 3〕。</p>
+<p>⇒ 这就是负评这条路的反面：<strong>「敢说不好」可以是判断，也可以只是另一种表演</strong>——用更响的口气换更多的点击。前者要举证，后者只要音量。</p>
+<p>所以真正的判据不是「有没有说不好」，而是说不好之后有没有给出可核的理由。</p>
+<hr>
+<h2>六 · 落点</h2>
+<p>把上面四节合起来：</p>
+<ul><li>好评不需要举证，差评需要 ⇒ <strong>差评自带信息</strong></li><li>说好的成本趋零，说不好的成本在涨 ⇒ <strong>这条信息正在变贵</strong></li><li>但「敢说不好」也可能是表演 ⇒ <strong>贵的未必对</strong></li></ul>
+<p>⇒ 所以要不要保护「批评」这一档，不是道德问题，是信息问题。</p>
+<p>一个没有负评的内容市场不会更友善，它会<strong>更聋</strong>——因为在那个市场里，所有人说的话都合法，也都一样重。</p>
+<hr>
+<h2>边界（必须一起读）</h2>
+<ul><li>Schreiber 的原话我读到的是 CJR 访谈原文（一手）。但访谈里提到他在新书里写了 Condé Nast 时期的自治权问题——那本书我没读，所以本文不提书里的内容。</li><li>「八位普利策奖得主」那条已核到 <strong>Nieman Lab 的原始报道</strong>（记者亲自采访管理者与得主），不再是纯二手；但<strong>逐条披露清单本身不公开</strong>（它是参评材料）。用在这里只支撑一句——「他们用它来读，不用它来写」。</li><li>「说好的成本趋零」是我的推论，没有直接数据。我手上没有「AI 生成好评的数量」这类统计。</li><li>第五节那个反例出自 CJR 另一篇文章的转述，我没查《纽约写真报》的原始记录。</li><li>⛔ 本文没有说「负评比好评更有价值」 —— 说的是：在需要下判断的场合，一份愿意举证的负面判断比一份不举证的正面判断携带更多信息。这两句话不一样。</li></ul>
+<hr>
+<h2>注</h2>
+<p><strong>注 1</strong>　《哥伦比亚新闻评论》（CJR）访谈，2026，《Pitchfork and the Importance of Bad Reviews》。受访者 Ryan Schreiber（Pitchfork 创始人，1996 年创办，现 50 岁）。含：负评建立信任的原话、「你必须有负面判断因为它让受众知道你站在哪反对什么」、以及访谈的问题背景（媒体削减艺术与批评预算、PR 与记者关系紧张、负评这个文体的未来受质疑）。〔一手·访谈原文〕</p>
+<p><strong>注 2</strong>　Nieman Lab，2026-08，《A record-breaking eight Pulitzer awardees disclosed AI use this year》。含：连续第三年追踪（2024 年首次两位 → 2025 → 2026 年八位，破纪录）；记者直接采访普利策奖管理者 <strong>Marjorie Miller</strong>（原话「To state the obvious, perhaps, AI is here to stay」，并提醒记者需「确保并向普利策奖保证」提交作品最终由人生产）；多数得主披露的用途是用 LLM 加速与优先化文件审阅。⚠️ <strong>一处关键限定</strong>：披露对象是评委（judging committee），不是读者；Nieman 注意到今年很多披露了 AI 的得主在自家报道里没有任何标注、脚注或方法说明，WSJ 记者 West 原话「We did not disclose the use of AI.」〔一手·记者采访 Miller 与得主；得主披露内容为受访者自述〕</p>
+<p><strong>注 3</strong>　《哥伦比亚新闻评论》（CJR），2026，《In Praise of Tabloids》。含：小报 1920 年代进美国时为新形态、面向工薪阶层的信息与娱乐、日常功能重于耸动独家；以及早期《纽约写真报》使用假照片并把可疑传闻当大新闻。〔二手·评论文本，未见《纽约写真报》原始记录〕</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轰轰烈烈的 AI 教育，是怎么在几乎没有证据的情况下铺开的</title>
+<meta name="description" content="AI 进课堂这件事推得非常快，快到学校在动、学区在禁、学生在用。而这个问题本来是可以被回答的：宣称层 39 篇元分析全给正面结论，审计层 44 个设计良好的实验平均下来接近零，采购层 10 家产品里只有 1 家有证据，随机对照的增量约等于零。中间没有人说谎，只是每一层都往下折一点——折到课堂里就成了零。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/ai-education-without-evidence">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="轰轰烈烈的 AI 教育，是怎么在几乎没有证据的情况下铺开的">
+<meta property="og:url" content="https://xuyuanlab.com/notes/ai-education-without-evidence">
+<meta property="og:description" content="AI 进课堂这件事推得非常快，快到学校在动、学区在禁、学生在用。而这个问题本来是可以被回答的：宣称层 39 篇元分析全给正面结论，审计层 44 个设计良好的实验平均下来接近零，采购层 10 家产品里只有 1 家有证据，随机对照的增量约等于零。中间没有人说谎，只是每一层都往下折一点——折到课堂里就成了零。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="轰轰烈烈的 AI 教育，是怎么在几乎没有证据的情况下铺开的">
+<meta name="twitter:description" content="AI 进课堂这件事推得非常快，快到学校在动、学区在禁、学生在用。而这个问题本来是可以被回答的：宣称层 39 篇元分析全给正面结论，审计层 44 个设计良好的实验平均下来接近零，采购层 10 家产品里只有 1 家有证据，随机对照的增量约等于零。中间没有人说谎，只是每一层都往下折一点——折到课堂里就成了零。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/ai-education-without-evidence#article",
+      "headline": "轰轰烈烈的 AI 教育，是怎么在几乎没有证据的情况下铺开的",
+      "description": "AI 进课堂这件事推得非常快，快到学校在动、学区在禁、学生在用。而这个问题本来是可以被回答的：宣称层 39 篇元分析全给正面结论，审计层 44 个设计良好的实验平均下来接近零，采购层 10 家产品里只有 1 家有证据，随机对照的增量约等于零。中间没有人说谎，只是每一层都往下折一点——折到课堂里就成了零。",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/ai-education-without-evidence",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/ai-education-without-evidence#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI 进课堂这件事推得非常快，快到学校在动、学区在禁、学生在用。而这个问题本来是可以被回答的：宣称层 39 篇元分析全给正面结论，审计层 44 个设计良好的实验平均下来接近零，采购层 10 家产品里只有 1 家有证据，随机对照的增量约等于零。中间没有人说谎，只是每一层都往下折一点——折到课堂里就成了零。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>轰轰烈烈的 AI 教育，是怎么在几乎没有证据的情况下铺开的</h1>
+  <p class="date">2026-12-01 · 教育 · AI 与课堂</p>
+
+
+<p class="src">教育观察 · AI 教育的铺开速度与证据缺口 ｜ 源：六份件（两篇行业报道、一份研究机构简报转述、一份元分析审计报道、一份随机实验报道、一份调查报道），均标口径，见文末注</p>
+
+<p>e_d1 · 教育观察稿 · 2026-12-01</p>
+<p>命题：AI 进课堂这件事，推得非常快，快到学校在动、学区在禁、学生在用，而“它到底帮不帮学生学”这个问题还没被回答。它有分数，所以本来该比别人更早拿到答案。而把四道筛子依次排开，看到的是一条很整齐的落差：宣称层 39 篇元分析全是正面结论，研究层 800 多项只出 20 项可信因果，采购层 10 家供应商只有 1 家拿得出第三方证据，实验层一个两年随机实验测出的增量约等于零。这四个数字不是四个观点，是同一次铺开在四道关口上的四次缩水。</p>
+<hr>
+<h2>一 · 这个问题本来是可以被回答的</h2>
+<p>在所有关于 AI 的争论里，“它到底有没有用”通常没法回答。因为它落在没有刻度的地方——写作好不好、判断准不准、审美有没有变。</p>
+<p>教育是个例外。它有分数。</p>
+<p>一门课、一次测验、一个学年，学生的成绩是可测的，而且测了几十年。所以当 AI 进课堂，理论上我们该比别人更早拿到答案。</p>
+<p>结果是：答案不但没提前到，反而变成了这一轮里最乱的一块。</p>
+<p>乱的形态不是“有人撒谎”，而是每一层都在引用“证据”，而“证据”这个词在四层里指的是强度差一个量级的东西。</p>
+<p>下面按顺序把四道筛子排开。每一道都有具体的数和出处。</p>
+<hr>
+<h2>二 · 第一道筛子：宣称层，39 篇元分析、39 个正面结论</h2>
+<p>元分析本该是终点。它的功能是把散落的研究收拢起来，指出证据的重心在哪。老师想知道“AI 有没有用”，最省事的办法就是找一个元分析。</p>
+<p>而这样的元分析，有 39 篇，全部报告 AI 对教育有实质益处〔注 1〕。</p>
+<p>一位 MIT 副教授、教学系统实验室主任在 10 月 20 日主持了一场专门讨论这件事的研讨会。他的判断是两句很直的话：</p>
+<blockquote><p>「这不是可信的证据。所有这些元分析都有缺陷。」</p><p>「任何人都可以声称自己有任何证据。」</p></blockquote>
+<p>而那 39 篇里被抽样审计的 14 篇，处境比“有缺陷”更麻烦：它们发表在 Springer Nature、Wiley、SAGE、Taylor &amp; Francis 这些大出版社的期刊上，累计超过 3,000 次引用，且仍在以每月 200 次的速度累积——也就是说，它们在持续制造“AI 的有效性已经定论”这个印象〔注 1〕。</p>
+<p>其中一篇，在 Nature 子刊 2025 年 5 月发表，两位挪威学者投诉后，近一年后被撤稿。</p>
+<p>审计者列出的缺陷形态值得抄下来，因为它们是可识别的：</p>
+<ul><li>「不可能的统计量」</li><li>「幻觉参考文献」——有的底层研究，引用了生成式 AI 公开发布之前就发表的论文；引用链接有时指向完全不相关的研究</li><li>「夸大的结论」</li></ul>
+<p>还有一类更基础的问题：很多被汇总的研究根本没测 AI 提升了多少学习〔注 1〕。</p>
+<p>护理学生每周跟讲师用 AI 学三小时，对照组是“完全没有学习环节”——当然考得更好。玩游戏加答 AI 生成问题的学生，胜过“两样都不做”的。跟 AI 机器人聊过的学生，报告说没那么焦虑。</p>
+<p>这些东西被当成“AI 提升学习”的证据聚合了进去。</p>
+<hr>
+<h2>三 · 第二道筛子：审计层，44 个设计良好的实验，平均约等于零</h2>
+<p>第一道筛子之后，还有一道复审——而复审的结论和宣称层是反的。</p>
+<p>同一个审计者，用他认为正确的统计方法重做了一遍：</p>
+<blockquote><p><strong>44 个设计良好的实验，结果从非常有益到非常有害都有，平均下来大约等于零。</strong>〔注 1〕</p></blockquote>
+<p>“平均约等于零”这句话的含义需要说准：它不是说 AI 无效果，是说效果的方向由使用方法决定，而不是由“有没有用 AI”决定。有些用得极好，有些伤害明显，混在一起相互抵消。</p>
+<p>而发表偏倚被量了出来：这位审计者发现，三分之二的 AI 教育征稿，专门邀请研究“它的益处”，「似乎把零结果或负结果拒之门外」〔注 1〕。</p>
+<p>所以他判断，那批元分析实际上是在「制造证据」——把挑出来的、正面的结果聚合起来。</p>
+<p>同一场讨论里，还有两位学者给了两条更冷的判断：</p>
+<ul><li>一位西北大学的元分析专家说，“覆盖 AI 在教育中所有用途”这种超宽元分析，这个想法本身就是「疯狂的」——<strong>“数学教育有效吗”取决于数学怎么教</strong>〔注 1〕。她追问：“我们指的是用含 AI 的教育 App，还是给学生开放 Claude？”</li><li>一位斯坦福教授说，她团队收集了近 900 项 AI 教育研究，判定只有 20 项质量够高，可以进综述〔注 1〕</li></ul>
+<hr>
+<h2>四 · 第三道筛子：研究层，800 多项里出 20 项</h2>
+<p>第三道筛子来自另一个方向——不是查已发表的元分析，而是查“到底有多少可信因果”。</p>
+<p>一份分析给出的数是：<strong>在 800 多项 AI 教育研究中，只有 20 项产生了可信的因果证据</strong>〔注 2〕。</p>
+<p>2.5%。</p>
+<p>而同一篇里还有一句，我认为是这一整轮关于“传播与更正时差”最硬的实证：</p>
+<blockquote><p><strong>至少有一项宣称 AI 带来巨大学习收益的著名研究已被撤稿——但发生在它被浏览 40 万次之后。</strong>〔注 2〕</p></blockquote>
+<p>撤稿的速度追不上浏览的速度。而大多数人只来第一次。</p>
+<p>为什么这么难，那篇给了三条解释：AI 工具免费且广泛可得，很多人在放学后也在用。</p>
+<p>但量化极难，因为难以窥视孩子在家里的行为；而把校外行为与可测量的学习结果连起来更难，数据集也不容易连〔注 2〕。</p>
+<p>于是这块研究长期跟着感觉走，而感觉最容易被营销话术塑造。</p>
+<hr>
+<h2>五 · 第四道筛子：采购层，10 家供应商里 1 家有证据</h2>
+<p>前三道筛子都在研究圈里。第四道筛子在钱经过的地方。</p>
+<p>一家审 K-12 课程的独立非营利，审了 10 家课程与 edtech 供应商——其中 4 家属全国采购教材前十大出版商，3 家中型课程商，3 家数字化优先的公司。</p>
+<p><strong>结果：只有 1 家提供了第三方证据，证明它内嵌的 AI 功能改善了学习。</strong>〔注 3〕</p>
+<p>该机构首席学术官的反应很实在：</p>
+<blockquote><p>「我知道不会有太多证据，但我对证据竟如此之少感到惊讶。」</p></blockquote>
+<p>而她指出的是那个更麻烦的问题：那些“幕后的” AI 更新，让学校很难确保产品的有效性——你买的时候它没有 AI，用着用着它有了，而没有人向你证明这层 AI 有用〔注 3〕。</p>
+<p>另两位的说法把这个行业的形状说清了：</p>
+<ul><li>一家专门帮学区把 edtech 采购直接挂钩学业结果的机构负责人说：「数字工具这问题存在很久了，AI 只是让它加速。」工具增长很快，市场越来越拥挤、混乱〔注 3〕</li><li>一位行业协会的教育政策副总裁说，对部分供应商而言，研究「可能还没到那一步」〔注 3〕</li></ul>
+<p>⚠️ 这个研究是定性研究，且审查前告知了公司但保持匿名。它给的是“10 家里 1 家”这个比例形态，不是全行业统计〔注 3〕。</p>
+<hr>
+<h2>六 · 第五道筛子：实验层，18 所中学、两年、增量约等于零</h2>
+<p>最后一道筛子最干净，因为它是一个随机对照实验。</p>
+<p><strong>设计</strong>：多伦多大学两位研究者，跟踪田纳西州 18 所中学的学生，2024 到 2026 两年。对象是低成就学生——至少落后同龄人一个年级，本就每天多一节补习数学课。</p>
+<p><strong>分组</strong>：随机分配。一部分用 Khan Academy，且 Khanmigo（一个“苏格拉底式”、不给答案只给提示的 AI 导师）可用；另一部分照常做补习作业。</p>
+<p><strong>结果分两层，要一起看：</strong></p>
+<ul><li><strong>成绩层</strong>：用 Khan Academy 的组比常规补习组做得好——但增益不大，而且不高于此前研究里“Khan Academy 练习、没有 AI 助手”能达到的水平〔注 4〕</li><li><strong>行为层</strong>（这才是这一篇真正的信息）：几乎所有学生一开始都试了 Khanmigo，很多人试图让它直接吐答案；当 Khanmigo 拒绝、改为提问或给提示时，学生大多就停止使用了〔注 4〕</li></ul>
+<p>研究者的原话：</p>
+<blockquote><p>「我们观察学生实际是怎么用这个 AI 导师的，答案是：没怎么用。」</p><p>「为自己的困惑求助仍然是一个选择，而多数学生在多数时候拒绝了这个选择。」〔注 4〕</p></blockquote>
+<p>换句话说：<strong>Khan Academy 有帮助；Khanmigo 这个导师没有增加任何东西。</strong></p>
+<hr>
+<h2>七 · 而学校已经在做决定了</h2>
+<p>这条链最容易被误读成“所以等等看”。但学校等不了，它们已经在动，而且动得很不一样。</p>
+<ul><li><strong>纽约市</strong>宣布对公立小学与初中学生的生成式 AI 使用<strong>暂停一年</strong>；<strong>同一天</strong>，洛杉矶联合学区宣布限制所有年级学生配发设备上的生成式 AI 工具（2026–27 学年）</li><li><strong>次日</strong>，美国心理学会发布报告，建议对 edtech 工具做彻底分析以确保它们真的帮学生学习〔注 5〕</li><li>一位研究者<strong>花了一年，把全国 100 多个学区的 AI 政策编码成一个五级框架</strong>——从“积极推广”到“彻底禁止”。她的发现指向一个偏向谨慎的系统，而且常常与本该指导它的州级指引相脱节〔注 5〕</li><li>在波士顿一场活动上，各地的“<strong>学生参议员</strong>”就一份全国 K-12 AI 政策辩论了三个小时，成形为一份议案，将提交给一万个会员学区。三条核心：<strong>透明、素养、安全</strong>〔注 5〕</li><li>而课堂里的现实是另一件事。洛杉矶一位母亲说，她儿子上初中后成绩突然崩了，老师安慰她“孩子理解材料，问题不在学业”。</li></ul>
+<p>而她发现孩子一天大部分时间在学区配发的设备上——<strong>数学课刷短视频，上课时和同学打游戏</strong>〔注 5〕</p>
+<p>六层各自都对，但没有一层能拍案：供应商说有效，学区开始不信，研究界说证据不够，第三方非营利在补地基，学生自己写规范，而课堂里的孩子已经先用了。</p>
+<hr>
+<h2>八 · 为什么这条链会漏成这样</h2>
+<p>这不是某一环失职，是三个结构条件同时成立。</p>
+<p><strong>第一，需求极渴。</strong> 每个学区、每所学校、每门课都在问“该不该用”，而这个问题的答案必须以“研究”的形式交付。</p>
+<p><strong>第二，供给极便宜。</strong> 元分析比做实验<strong>又快又便宜</strong>，还能给有野心的研究者带来大量引用。对 AI 证据的饥渴让这个题目成了磁铁，长出了一条“元分析家庭手工业”〔注 1〕。</p>
+<p><strong>第三，没有放行者。</strong> 一位元分析专家在讨论里给了一个对照，我认为是全部材料里最重要的一句：</p>
+<blockquote><p>医学也有劣质研究，但医学有关卡——FDA 在批药前评估证据，保险方在决定覆盖哪些治疗时审查研究。教育没有可比的安全网。</p><p>「在教育里，这里有点像无人区。任何人都可以声称自己有任何证据，分享给任何人，而消费者、学校、老师、家长只能自己在里面蹚，试着弄明白。这极其令人沮丧。」〔注 1〕</p></blockquote>
+<p>⇒ <strong>核实不便宜，主要不贵在算力，贵在“有人愿意花几天去核对一份底层研究，而且没人付钱”。</strong> 同一位专家说，她每天收到审稿请求但接不完；核对底层研究要花几天，而同行评审是无偿志愿工作〔注 1〕。</p>
+<hr>
+<h2>九 · 那这份材料能拿来做什么</h2>
+<p>它至少给出三个可直接用的动作，各自都能被检验。</p>
+<p><strong>一，凡引用“AI 有效”，先问分母。</strong> “39 篇元分析”“800 多项研究”“10 家供应商”——这三个数说的是同一件事的三个分母。看到“研究表明”就去找分母，比看到结论就转发有用。</p>
+<p><strong>二，把“拿不出第三方证据”当成一条结果写。</strong> 10 家里 1 家有证据——这句话本身就是一个可发表的事实。不必等研究证明有害，才允许说“没人证明有用”。</p>
+<p><strong>三，把“不可核实”写进结论，而不是留白。</strong> 这一篇里最硬的两个细节都不是数字：一项宣称巨大收益的研究在被浏览 40 万次之后才撤稿；一个 AI 导师的失败方式是学生不愿意被提问。</p>
+<hr>
+<h2>十 · 这一篇的边界（必须一起读）</h2>
+<ul><li>本篇没有一手数据，六份材料全部是媒体对研究机构、官方与法庭的转述，我一份原始报告都没读到。逐条标注见注区。</li><li>“平均约等于零”绝不能被读成“AI 无效果”。它说的是效果方向随使用方法而变，正负相互抵消〔注 1〕。</li><li>“800 多项出 20 项”是二手转述，判定标准与样本口径我没核到。这是本条链最薄的一环，也是最关键的一环。</li><li>“10 家里 1 家”是定性研究的比例形态，不是全行业统计〔注 3〕。</li><li>田纳西那个实验的效应量与样本细节我没核到，只读到媒体报道与研究者引语〔注 4〕。</li><li>PISA 那组数（阅读 −25 分）本篇没有用，因为它测的是另一件事（阅读耐力），混进来会让这一篇的链条变松。</li></ul>
+<hr>
+<h2>注</h2>
+<p><strong>注 1</strong>　Hechinger Report／KQED MindShift，2026-10-26，《39 篇元分析、39 个正面结论：一项审计发现 AI 教育研究存在严重缺陷》。含：MIT 教学系统实验室主任的两句原话；审计者（社区学院教授）审计 39 篇中的 14 篇；14 篇的出版社、3,000+ 引用与每月 200 次；一篇 Nature 子刊论文投诉后近一年撤稿；“不可能的统计量／幻觉参考文献／夸大的结论”三类缺陷；护理学生三小时对照、“玩游戏＋答 AI 问题”、焦虑下降三例；44 个设计良好的实验平均约等于零；三分之二征稿只邀“益处”；西北大学专家的“疯狂”与“Khan Academy 还是 Claude”之问；斯坦福教授“近 900 项里 20 项”；“元分析家庭手工业”与“每天收到审稿请求接不完、同行评审是无偿志愿工作”；教育没有 FDA／“无人区”那段。</p>
+<p>⚠️ 该篇明确写出“审计报告与 44 实验元分析均为初步结果、未见预印本”。〔二手·媒体转述研讨会〕</p>
+<p><strong>注 2</strong>　Education Next，2026，《学生为用 AI 付出的代价》。含：800 多项研究里只有 20 项可信因果；一项宣称巨大学习收益的研究在被浏览 40 万次之后撤稿；Laurence Holt 的「5 Percent Problem」；以及“为何难”的三条（工具免费可得、难以窥视家庭行为、数据集不易连）。</p>
+<p>⚠️ 该篇原文的引语是「Teenagers are willingly automating cognition and learning less. Adults seem unwilling to stop them.」——本篇没有用这句标题语做论断，因为它是评论判断，不是测量结果。〔二手·评论〕</p>
+<p><strong>注 3</strong>　EdSurge，2026，《研究：edtech 在证明有效之前就抢着整合 AI》。含：EdReports 定性研究；10 家供应商、仅 1 家有第三方证据；4 家全国前十大出版商／3 家中型／3 家数字化优先的构成；审查前告知公司但匿名；Courtney Allison「对证据竟如此之少感到惊讶」与“幕后 AI 更新”问题；Brittany Miller「数字工具这问题存在很久了，AI 只是让它加速」；SIIA 的 Sara Kloek「可能还没到那一步」；Digital Promise 关于界线模糊影响课堂的判断。〔二手·媒体转述研究机构简报〕</p>
+<p><strong>注 4</strong>　KQED MindShift，2026-09-21，《学生没从 Khanmigo 得到答案，他们也不想要它的问题》。含：多伦多大学两位研究者；田纳西 18 所中学 2024–2026 两年；低成就学生、每日增设补习时段；随机分配；Khanmigo 为“苏格拉底式”不给答案只给提示的导师（2023 年发布）；几乎所有学生一开始都试了、很多人试图让它直接吐答案、被拒绝后大多停止使用；研究者两句原话；“Khan Academy 组更好但增益不大、且不高于无 AI 助手水平”；Sal Khan 本人称赞该研究。</p>
+<p>⚠️ 论文由 NBER 于 2026 年 8 月散发，我没读到论文原文，效应量与样本细节未核。〔二手·媒体转述 NBER 工作论文〕</p>
+<p><strong>注 5</strong>　EdSurge／KQED MindShift／Nieman 等，2026。含：纽约市一年暂停与洛杉矶联合学区的全年级限制、次日 APA 报告；100 多个学区政策编码成五级框架（“偏向谨慎、且常与州指引脱节”）；波士顿“学生参议员”三小时辩论、议案将提交一万个会员学区、三条核心（透明／素养／安全）；洛杉矶家长 Lila Byock 的孩子案例（成绩崩塌、老师称“问题不在学业”、孩子在配发设备上刷短视频与打游戏）。〔二手·媒体转述与个案访谈〕</p>
+<hr>
+<p><em>2026-12-01 · e_d1 · 全文论断为作者判断；标注〔 〕者为材料层级说明，非引文。本篇六份材料一份原文未读，是本条链的已知弱点，如实标出。</em></p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>
