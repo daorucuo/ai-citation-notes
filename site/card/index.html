@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>署名贺卡 · 原型</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:#F2EEE6;color:#1A1A1A;
+    min-height:100vh;padding:0 0 40px;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:0 22px}
+  /* 顶栏 */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:22px 0 4px}
+  .top .step{font-size:19px;color:#7A7065;letter-spacing:.06em}
+  .top .edit{font-size:19px;color:#B5342A;background:none;border:0;padding:10px 0 10px 14px;font-family:inherit}
+  h1{font-size:34px;line-height:1.35;margin:16px 0 6px;font-weight:600;letter-spacing:.02em}
+  .sub{font-size:19px;line-height:1.6;color:#7A7065;margin:0 0 26px}
+
+  /* 大按钮 */
+  .btn{
+    display:block;width:100%;border:0;border-radius:16px;font-family:inherit;
+    font-size:26px;font-weight:600;padding:26px 20px;letter-spacing:.04em;
+    background:#B5342A;color:#fff;text-align:center;
+  }
+  .btn:active{background:#96281F}
+  .btn.ghost{background:#fff;color:#1A1A1A;border:2px solid #D8D1C5;font-weight:500;font-size:23px;padding:20px}
+  .btn.ghost:active{background:#EDE8DE}
+  .btn[disabled]{opacity:.35}
+  .btnrow{display:flex;gap:14px;margin-top:22px}
+  .btnrow .btn{margin:0}
+
+  /* 第一屏：发给谁 */
+  .cats{display:flex;flex-direction:column;gap:14px}
+  .cat{
+    background:#fff;border:2px solid #E4DED2;border-radius:16px;
+    padding:24px 22px;font-family:inherit;font-size:27px;font-weight:600;
+    color:#1A1A1A;text-align:left;width:100%;display:flex;align-items:center;justify-content:space-between;
+  }
+  .cat .hint{font-size:17px;color:#9C9186;font-weight:400}
+  .cat.on{border-color:#B5342A;background:#FDF6F3}
+  .chips{display:flex;flex-wrap:wrap;gap:12px;padding:16px 4px 4px}
+  .chip{
+    font-family:inherit;font-size:23px;padding:16px 26px;border-radius:999px;
+    border:2px solid #D8D1C5;background:#fff;color:#1A1A1A;
+  }
+  .chip.on{background:#B5342A;border-color:#B5342A;color:#fff;font-weight:600}
+  .chip.add{border-style:dashed;color:#7A7065}
+
+  /* 第二屏：挑图 */
+  .tpls{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .tpl{
+    border-radius:16px;overflow:hidden;border:2px solid #E4DED2;background:#fff;
+    padding:0;font-family:inherit;text-align:center;
+  }
+  .tpl.on{border-color:#B5342A;border-width:3px}
+  .tpl .sw{height:96px;display:block}
+  .tpl canvas{width:100%;display:block}
+  .tpl .nm{display:block;font-size:21px;padding:14px 6px 16px;color:#1A1A1A;font-weight:600;letter-spacing:.02em}
+  .tpl .nm em{display:block;font-style:normal;font-size:16px;color:#9C9186;font-weight:400;margin-top:4px}
+
+  /* 第三屏：成品 */
+  .paper{
+    background:#fff;border-radius:16px;padding:12px;box-shadow:0 6px 24px rgba(0,0,0,.10);
+  }
+  .paper canvas{width:100%;display:block;border-radius:8px}
+  .savehint{
+    font-size:21px;line-height:1.6;color:#B5342A;font-weight:600;text-align:center;
+    margin:18px 0 0;
+  }
+  .savehint span{color:#7A7065;font-weight:400;font-size:18px;display:block;margin-top:6px}
+
+  /* 首次设置 */
+  .field{margin:8px 0 0}
+  .field label{display:block;font-size:20px;color:#7A7065;margin:26px 0 10px}
+  .field input{
+    width:100%;font-family:inherit;font-size:28px;padding:20px 22px;border-radius:14px;
+    border:2px solid #D8D1C5;background:#fff;color:#1A1A1A;
+  }
+  .field input:focus{outline:none;border-color:#B5342A}
+  .note{font-size:17px;line-height:1.7;color:#9C9186;margin:18px 0 0}
+  .hide{display:none!important}
+  footer{margin-top:44px;font-size:16px;line-height:1.8;color:#A69C90;text-align:center}
+  footer b{font-weight:600;color:#8A8074}
+
+  /* 单图预览模式（?only=card）——只给看卡长什么样 */
+  body.only-card{padding:0;background:#fff}
+  body.only-card .top,
+  body.only-card #scDone h1,
+  body.only-card #scDone .sub,
+  body.only-card #scDone .savehint,
+  body.only-card #scDone .btn,
+  body.only-card #scDone .btnrow,
+  body.only-card footer{display:none!important}
+  body.only-card .wrap{max-width:1080px;padding:0}
+  body.only-card .paper{padding:0;border-radius:0;box-shadow:none}
+  body.only-card .paper canvas{width:1080px!important;border-radius:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="step" id="stepLabel">　</div>
+    <button class="edit" id="btnEdit">改署名</button>
+  </div>
+
+  <!-- 0 · 首次设置 -->
+  <section id="scSetup">
+    <h1>先写下你的名字</h1>
+    <p class="sub">只要写一次，以后自动带上。别人一看就知道是你发的，不是随手转的图。</p>
+    <div class="field">
+      <label>署名</label>
+      <input id="inpName" type="text" maxlength="12" placeholder="王建国" autocomplete="off">
+    </div>
+    <p class="note">可以写全名，也可以写「老王」「二舅」这种别人叫你的叫法。</p>
+    <button class="btn" id="btnSaveName" style="margin-top:30px">好，用这个名字</button>
+  </section>
+
+  <!-- 1 · 发给谁 -->
+  <section id="scWho" class="hide">
+    <h1>发给谁</h1>
+    <p class="sub">选一类人，再点一下称呼。</p>
+    <div class="cats" id="cats"></div>
+    <div id="chipBox"></div>
+  </section>
+
+  <!-- 2 · 挑一张图 -->
+  <section id="scPick" class="hide">
+    <h1>挑一张图</h1>
+    <p class="sub" id="pickSub">　</p>
+    <div class="tpls" id="tpls"></div>
+  </section>
+
+  <!-- 3 · 发送 -->
+  <section id="scDone" class="hide">
+    <h1>做好了</h1>
+    <p class="sub">长按下面的图，选「保存图片」。存在相册里，发群、发朋友圈都行。</p>
+    <div class="paper"><canvas id="cv" width="1080" height="1440"></canvas></div>
+    <p class="savehint">👆 长按图片 → 保存图片<span>微信里长按最稳；电脑上是右键另存</span></p>
+    <button class="btn" id="btnDownload" style="margin-top:20px">存到相册</button>
+    <div class="btnrow">
+      <button class="btn ghost" id="btnAgain">换一张图</button>
+      <button class="btn ghost" id="btnRestart">换个人</button>
+    </div>
+  </section>
+
+  <footer>
+    <b>署名贺卡</b> · 原型，还没上小程序<br>
+    做完一张大约三十秒 · 不收钱、不注册、不登广告
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   署名贺卡 · 可交互原型
+   三步：① 发给谁 → ② 挑一张图 → ③ 长按保存
+   一切都在本机算，不上传、不联网、不留记录。
+   ============================================================ */
+
+/* ---------- 内容库 ---------- */
+
+// 一类人 × 几个常用称呼
+var SALUTATIONS = {
+  '亲戚':   ['大哥', '二姐', '三妹', '表叔', '姨妈'],
+  '老同事': ['老李', '老王', '张科长', '老书记', '师傅'],
+  '晚辈':   ['小军', '孙女', '外甥', '孩子', '小两口'],
+  '邻居':   ['老张', '对门大姐', '楼下小刘', '房东'],
+  '泛泛问候': ['老友', '您', '各位']
+};
+
+// 一类人 × 几句具体的问候。⛔ 不写「身体健康万事如意」这种，写具体的事。
+var GREETINGS = {
+  '亲戚': [
+    '今年冬天冷，屋里多存点炭，别省着。',
+    '上回说的那点小毛病，记着去医院看看，别拖。',
+    '有空了来家里坐坐，饭我做。'
+  ],
+  '老同事': [
+    '退休这些年，还常想起咱们办公室那壶茶。',
+    '前阵子翻出老照片，你站最边上那个样子，看着就笑。',
+    '身体还好吧。别逞强，该歇就歇。'
+  ],
+  '晚辈': [
+    '工作别太拼，饭要按点吃。',
+    '过年回来一趟吧，家里给你留着菜。',
+    '钱不够就跟家里说，别自己扛。'
+  ],
+  '邻居': [
+    '楼道里碰见点个头，今天正式问一句好。',
+    '家里有事敲我门，我腿脚还成。',
+    '你阳台上那几盆花养得好，我天天看。'
+  ],
+  '泛泛问候': [
+    '一年又要过去了，问个好。',
+    '不常联系，心里记着。',
+    '愿你都顺顺当当。'
+  ]
+};
+
+// 五张图 = 五种场合。祝语跟着场合走。
+var TEMPLATES = [
+  {
+    id: 'dz', name: '冬至 · 红纸', when: '冬至 · 十二月下旬', wish: '顺颂　冬安',
+    bg: ['#9A3128', '#7C231B'], ink: '#F6E9D6', accent: '#D9B463', frame: 'gold'
+  },
+  {
+    id: 'yd', name: '元旦 · 素笺', when: '元旦 · 一月一日', wish: '顺贺　新年',
+    bg: ['#FAF6EC', '#F0E9DA'], ink: '#2A2A2A', accent: '#B5342A', frame: 'double'
+  },
+  {
+    id: 'sr', name: '生日 · 金边', when: '生日 · 哪天都行', wish: '敬祝　生日快乐',
+    bg: ['#FDF3DC', '#F2E3BF'], ink: '#3A2A1A', accent: '#A9761D', frame: 'goldthick', corner: 'thin'
+  },
+  {
+    id: 'pc', name: '平常问候 · 米白', when: '平常日子 · 不问由头', wish: '顺颂　时绥',
+    bg: ['#FBF8F1', '#F2EEE4'], ink: '#262626', accent: '#8A6A4F', frame: 'hairline'
+  },
+  {
+    id: 'cj', name: '春节 · 朱砂', when: '春节 · 二月六日', wish: '敬颂　春祺',
+    bg: ['#C23A2B', '#8B2015'], ink: '#FBEFDC', accent: '#E0BC6A', frame: 'gold', corner: 'bold'
+  }
+];
+
+/* ---------- 状态 ---------- */
+
+var state = {
+  name: '',
+  cat: '',
+  who: '',
+  g: null,
+  tpl: TEMPLATES[0]
+};
+
+var $ = function (id) { return document.getElementById(id); };
+
+/* ---------- 存储 ---------- */
+
+function load () {
+  try {
+    state.name = localStorage.getItem('hk_name') || '';
+  } catch (e) { state.name = ''; }
+}
+function saveName (n) {
+  state.name = n;
+  try { localStorage.setItem('hk_name', n); } catch (e) {}
+}
+
+/* ---------- 屏切换 ---------- */
+
+function show (id, label) {
+  ['scSetup', 'scWho', 'scPick', 'scDone'].forEach(function (k) {
+    $(k).classList.toggle('hide', k !== id);
+  });
+  $('stepLabel').textContent = label || '　';
+  $('btnEdit').style.visibility = (id === 'scSetup') ? 'hidden' : 'visible';
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 第一屏：署名 ---------- */
+
+$('btnSaveName').onclick = function () {
+  var v = $('inpName').value.trim();
+  if (!v) { $('inpName').focus(); return; }
+  saveName(v);
+  goWho();
+};
+
+$('btnEdit').onclick = function () {
+  $('inpName').value = state.name;
+  show('scSetup', '　');
+};
+
+/* ---------- 第二屏：发给谁 ---------- */
+
+function goWho () {
+  state.cat = ''; state.who = ''; state.g = null;
+  renderCats();
+  $('chipBox').innerHTML = '';
+  show('scWho', '第 1 步 · 共 3 步');
+}
+
+function renderCats () {
+  var box = $('cats');
+  box.innerHTML = '';
+  Object.keys(SALUTATIONS).forEach(function (k) {
+    var b = document.createElement('button');
+    b.className = 'cat' + (state.cat === k ? ' on' : '');
+    b.innerHTML = '<span>' + k + '</span><span class="hint">' + SALUTATIONS[k].length + ' 个称呼</span>';
+    b.onclick = function () {
+      state.cat = k; state.who = '';
+      renderCats(); renderChips();
+    };
+    box.appendChild(b);
+  });
+}
+
+function renderChips () {
+  var box = $('chipBox');
+  box.innerHTML = '';
+  if (!state.cat) return;
+  var wrap = document.createElement('div');
+  wrap.className = 'chips';
+  SALUTATIONS[state.cat].forEach(function (s) {
+    var c = document.createElement('button');
+    c.className = 'chip' + (state.who === s ? ' on' : '');
+    c.textContent = s;
+    c.onclick = function () { state.who = s; renderChips(); goPick(); };
+    wrap.appendChild(c);
+  });
+  var add = document.createElement('button');
+  add.className = 'chip add';
+  add.textContent = '＋ 加一个';
+  add.onclick = function () {
+    var v = prompt('写一个你常叫他的名字：');
+    if (!v) return;
+    v = v.trim().slice(0, 8);
+    if (!v) return;
+    if (SALUTATIONS[state.cat].indexOf(v) < 0) SALUTATIONS[state.cat].unshift(v);
+    state.who = v; renderChips(); goPick();
+  };
+  wrap.appendChild(add);
+  box.appendChild(wrap);
+}
+
+/* ---------- 第三屏：挑图 ---------- */
+
+function goPick () {
+  var box = $('tpls');
+  box.innerHTML = '';
+  $('pickSub').textContent = '给「' + state.who + '」的，挑一张顺眼的。';
+  // 同一批缩略图用同一句问候，点进去的成品跟缩略图一模一样
+  if (state.g == null) {
+    var n = (GREETINGS[state.cat] || GREETINGS['泛泛问候']).length;
+    state.g = Math.floor(Math.random() * n);
+  }
+  TEMPLATES.forEach(function (t) {
+    var b = document.createElement('button');
+    b.className = 'tpl' + (state.tpl.id === t.id ? ' on' : '');
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    drawCardInto(c, t, { name: state.name, cat: state.cat, who: state.who, g: state.g, watermark: false });
+    b.appendChild(c);
+    var nm = document.createElement('span');
+    nm.className = 'nm';
+    nm.innerHTML = t.name + '<em>' + t.when + '</em>';
+    b.appendChild(nm);
+    b.onclick = function () { state.tpl = t; render(); show('scDone', '第 3 步 · 共 3 步'); };
+    box.appendChild(b);
+  });
+  show('scPick', '第 2 步 · 共 3 步');
+}
+
+/* ---------- 第四屏按钮 ---------- */
+
+$('btnAgain').onclick = goPick;
+$('btnRestart').onclick = goWho;
+
+$('btnDownload').onclick = function () {
+  try {
+    var url = $('cv').toDataURL('image/jpeg', 0.94);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '贺卡_' + state.who + '.jpg';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  } catch (e) {
+    alert('这台手机不让直接存，长按图片选「保存图片」就行。');
+  }
+};
+
+/* ============================================================
+   画卡
+   ============================================================ */
+
+var W = 1080, H = 1440;
+
+function cnNum (n) {
+  var d = ['〇','一','二','三','四','五','六','七','八','九'];
+  if (n < 10) return d[n];
+  if (n < 20) return '十' + (n % 10 ? d[n % 10] : '');
+  if (n < 100) {
+    var t = Math.floor(n / 10), o = n % 10;
+    return d[t] + '十' + (o ? d[o] : '');
+  }
+  // 大于一百的（年份用）：按位念，二〇二六
+  return String(n).split('').map(function (c) { return d[+c]; }).join('');
+}
+
+function cnDate (dt) {
+  return cnNum(dt.getFullYear()) + '年' + cnNum(dt.getMonth() + 1) + '月' +
+         cnNum(dt.getDate()) + '日';
+}
+
+function rr (ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+// 中文断行：按字宽铺，遇标点不落在行首
+function wrapCJK (ctx, text, maxW) {
+  var lines = [], cur = '', noLead = '，。、；：！？）」』…·';
+  for (var i = 0; i < text.length; i++) {
+    var ch = text[i];
+    if (ctx.measureText(cur + ch).width > maxW && cur.length) {
+      if (noLead.indexOf(ch) >= 0) { cur += ch; lines.push(cur); cur = ''; continue; }
+      lines.push(cur); cur = ch;
+    } else {
+      cur += ch;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+// 把一张卡画进任意 canvas。o = { name, cat, who, g, watermark }
+function drawCardInto (cv, t, o) {
+  var ctx = cv.getContext('2d');
+
+  // 底
+  var g = ctx.createLinearGradient(0, 0, W * 0.35, H);
+  g.addColorStop(0, t.bg[0]);
+  g.addColorStop(1, t.bg[1]);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  // 纸面颗粒（很轻，只为不显假）
+  ctx.save();
+  for (var i = 0; i < 2600; i++) {
+    ctx.fillStyle = 'rgba(255,255,255,' + (Math.random() * 0.030).toFixed(3) + ')';
+    ctx.fillRect(Math.random() * W, Math.random() * H, 2, 2);
+  }
+  ctx.restore();
+
+  // 边角压暗
+  var vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.30, W / 2, H / 2, H * 0.80);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(0,0,0,0.13)');
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, W, H);
+
+  // 框
+  ctx.save();
+  if (t.frame === 'gold' || t.frame === 'goldthick') {
+    ctx.strokeStyle = t.accent;
+    ctx.globalAlpha = 0.85;
+    ctx.lineWidth = t.frame === 'goldthick' ? 9 : 2;
+    ctx.strokeRect(58, 58, W - 116, H - 116);
+    ctx.globalAlpha = 0.42;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(72, 72, W - 144, H - 144);
+  } else if (t.frame === 'double') {
+    ctx.strokeStyle = t.ink;
+    ctx.globalAlpha = 0.55;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(66, 66, W - 132, H - 132);
+    ctx.globalAlpha = 0.28;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(80, 80, W - 160, H - 160);
+  } else {
+    ctx.strokeStyle = t.ink;
+    ctx.globalAlpha = 0.16;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(66, 66, W - 132, H - 132);
+  }
+  ctx.restore();
+
+  // 角饰（生日、春节各一款，省得两张暖色分不清）
+  if (t.corner) {
+    ctx.save();
+    ctx.strokeStyle = t.accent;
+    ctx.globalAlpha = t.corner === 'bold' ? 0.9 : 0.65;
+    ctx.lineWidth = t.corner === 'bold' ? 6 : 3;
+    ctx.lineCap = 'square';
+    var m = t.corner === 'bold' ? 96 : 108, arm = t.corner === 'bold' ? 96 : 74;
+    var pts = [
+      [m, m, 1, 1], [W - m, m, -1, 1],
+      [m, H - m, 1, -1], [W - m, H - m, -1, -1]
+    ];
+    pts.forEach(function (q) {
+      ctx.beginPath();
+      ctx.moveTo(q[0], q[1] + q[3] * arm);
+      ctx.lineTo(q[0], q[1]);
+      ctx.lineTo(q[0] + q[2] * arm, q[1]);
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  // 场合（顶上，两边细线）
+  var label = t.name.split(' · ')[0];
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = t.accent;
+  ctx.globalAlpha = 0.95;
+  ctx.font = '500 40px "Songti SC","STSong","SimSun",serif';
+  var spaced = label.split('').join('\u2009');
+  ctx.fillText(spaced, W / 2, 224);
+  var lw = ctx.measureText(spaced).width;
+  ctx.globalAlpha = 0.45;
+  ctx.strokeStyle = t.accent;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(W / 2 - lw / 2 - 92, 212); ctx.lineTo(W / 2 - lw / 2 - 34, 212);
+  ctx.moveTo(W / 2 + lw / 2 + 34, 212); ctx.lineTo(W / 2 + lw / 2 + 92, 212);
+  ctx.stroke();
+  ctx.restore();
+
+  // 称呼
+  ctx.save();
+  ctx.textAlign = 'left';
+  ctx.fillStyle = t.ink;
+  ctx.font = '600 82px "Songti SC","STSong","SimSun",serif';
+  ctx.fillText(o.who + '，', 148, 372);
+  ctx.restore();
+
+  // 问候语
+  var pool = GREETINGS[o.cat] || GREETINGS['泛泛问候'];
+  var line = pool[(o.g != null ? o.g : 0) % pool.length];
+  ctx.save();
+  ctx.fillStyle = t.ink;
+  ctx.globalAlpha = 0.94;
+  ctx.font = '400 66px "Songti SC","STSong","SimSun",serif';
+  ctx.textAlign = 'left';
+  var lines = wrapCJK(ctx, line, W - 296);
+  var y = 500;
+  lines.forEach(function (l) { ctx.fillText(l, 148, y); y += 112; });
+  ctx.restore();
+
+  // 祝语（落在固定的呼吸位上，问候短的时候不挤在中间）
+  ctx.save();
+  ctx.fillStyle = t.accent;
+  ctx.font = '400 58px "Songti SC","STSong","SimSun",serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(t.wish, 148, Math.max(y + 58, 772));
+  ctx.restore();
+
+  // 署名
+  ctx.save();
+  ctx.textAlign = 'right';
+  ctx.fillStyle = t.ink;
+  ctx.font = '400 80px "Kaiti SC","STKaiti","KaiTi","Songti SC",serif';
+  ctx.fillText(o.name, W - 140, 1122);
+  ctx.restore();
+
+  // 印章
+  var sx = W - 140 - 86, sy = 1152, ss = 86;
+  ctx.save();
+  ctx.fillStyle = '#B5342A';
+  ctx.globalAlpha = 0.93;
+  rr(ctx, sx, sy, ss, ss, 10);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = '#FBEFDC';
+  ctx.font = '600 34px "Songti SC","STSong","SimSun",serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('敬', sx + ss / 2, sy + ss * 0.30);
+  ctx.fillText('賀', sx + ss / 2, sy + ss * 0.70);
+  ctx.restore();
+
+  // 日期
+  ctx.save();
+  ctx.textAlign = 'right';
+  ctx.fillStyle = t.ink;
+  ctx.globalAlpha = 0.62;
+  ctx.font = '400 38px "Songti SC","STSong","SimSun",serif';
+  ctx.fillText(cnDate(new Date()), W - 140, 1308);
+  ctx.restore();
+
+  // 角标（可关；原型期先留着，将来换成小程序码）
+  if (o.watermark !== false) {
+    ctx.save();
+    ctx.textAlign = 'left';
+    ctx.fillStyle = t.ink;
+    ctx.globalAlpha = 0.30;
+    ctx.font = '400 24px -apple-system,"PingFang SC",sans-serif';
+    ctx.fillText('xuyuanlab.com/card', 78, H - 78);
+    ctx.restore();
+  }
+}
+
+function render () {
+  drawCardInto($('cv'), state.tpl, state);
+}
+
+/* ---------- 启动 ---------- */
+
+// 预览钩子（只用于看长什么样，正常用户碰不到）：
+//   ?ui=who｜pick            直接跳到某一步
+//   ?n=署名&c=类别&w=称呼&t=图id&g=问候句序号[&only=card]   直接看某一张卡
+(function () {
+  var q = {};
+  location.search.replace(/^\?/, '').split('&').forEach(function (kv) {
+    if (!kv) return;
+    var a = kv.split('=');
+    q[decodeURIComponent(a[0])] = decodeURIComponent(a[1] || '');
+  });
+
+  if (q.n && q.c && q.w) {
+    state.name = q.n;
+    state.cat = q.c;
+    state.who = q.w;
+    state.g = (q.g != null && q.g !== '') ? parseInt(q.g, 10) : 0;
+    if (q.t) {
+      TEMPLATES.forEach(function (t) { if (t.id === q.t) state.tpl = t; });
+    }
+    render();
+    if (q.only === 'card') {
+      document.body.className = 'only-card';
+      show('scDone', '　');
+      return true;
+    }
+    show('scDone', '预览');
+    return true;
+  }
+
+  if (q.ui === 'who' || q.ui === 'pick') {
+    state.name = q.n || '王建国';
+    goWho();
+    if (q.ui === 'pick') { state.cat = '亲戚'; state.who = '三妹'; goPick(); }
+    return true;
+  }
+  return false;
+})() || (function () {
+  load();
+  if (state.name) { goWho(); }
+  else { show('scSetup', '　'); $('inpName').focus(); }
+})();
+</script>
+</body>
+</html>
