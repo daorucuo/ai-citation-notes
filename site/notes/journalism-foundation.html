@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地基打了，坟也立了</title>
+<meta name="description" content="搜索给媒体带去的引荐流量一年跌了四成，Discover 跌了三成半，AI 引荐不到千分之一。于是媒体做三件事：把云收回自己手里、把授权改成集体议价、给机器开一层接口。前两件是把二十年前租出去的拿回来，只救成本；第三件是把内容的调用权交出去，换一个别人定价的钱。是短视，还是时势，都不重要——能做的动作只有这一组。这不是转型，是一边换地方，一边立新坟。两条判据：那二十到三十个百分点削不削得下来，那千分之一动不动。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/journalism-foundation">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="地基打了，坟也立了">
+<meta property="og:url" content="https://xuyuanlab.com/notes/journalism-foundation">
+<meta property="og:description" content="搜索给媒体带去的引荐流量一年跌了四成，Discover 跌了三成半，AI 引荐不到千分之一。于是媒体做三件事：把云收回自己手里、把授权改成集体议价、给机器开一层接口。前两件是把二十年前租出去的拿回来，只救成本；第三件是把内容的调用权交出去，换一个别人定价的钱。是短视，还是时势，都不重要——能做的动作只有这一组。这不是转型，是一边换地方，一边立新坟。两条判据：那二十到三十个百分点削不削得下来，那千分之一动不动。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="地基打了，坟也立了">
+<meta name="twitter:description" content="搜索给媒体带去的引荐流量一年跌了四成，Discover 跌了三成半，AI 引荐不到千分之一。于是媒体做三件事：把云收回自己手里、把授权改成集体议价、给机器开一层接口。前两件是把二十年前租出去的拿回来，只救成本；第三件是把内容的调用权交出去，换一个别人定价的钱。是短视，还是时势，都不重要——能做的动作只有这一组。这不是转型，是一边换地方，一边立新坟。两条判据：那二十到三十个百分点削不削得下来，那千分之一动不动。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/journalism-foundation#article",
+      "headline": "地基打了，坟也立了",
+      "description": "搜索给媒体带去的引荐流量一年跌了四成，Discover 跌了三成半，AI 引荐不到千分之一。于是媒体做三件事：把云收回自己手里、把授权改成集体议价、给机器开一层接口。前两件是把二十年前租出去的拿回来，只救成本；第三件是把内容的调用权交出去，换一个别人定价的钱。是短视，还是时势，都不重要——能做的动作只有这一组。这不是转型，是一边换地方，一边立新坟。两条判据：那二十到三十个百分点削不削得下来，那千分之一动不动。",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/journalism-foundation",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/journalism-foundation#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "搜索给媒体带去的引荐流量一年跌了四成，Discover 跌了三成半，AI 引荐不到千分之一。于是媒体做三件事：把云收回自己手里、把授权改成集体议价、给机器开一层接口。前两件是把二十年前租出去的拿回来，只救成本；第三件是把内容的调用权交出去，换一个别人定价的钱。是短视，还是时势，都不重要——能做的动作只有这一组。这不是转型，是一边换地方，一边立新坟。两条判据：那二十到三十个百分点削不削得下来，那千分之一动不动。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>地基打了，坟也立了</h1>
+  <p class="date">2026-12-15 · 技术观察</p>
+
+<div class="lead"><p>搜索给媒体带去的引荐流量一年跌了四成，Discover 跌了三成半，AI 引荐不到千分之一。于是媒体做三件事：把云收回自己手里、把授权改成集体议价、给机器开一层接口。前两件是把二十年前租出去的拿回来，只救成本；第三件是把内容的调用权交出去，换一个别人定价的钱。是短视，还是时势，都不重要——能做的动作只有这一组。这不是转型，是一边换地方，一边立新坟。两条判据：那二十到三十个百分点削不削得下来，那千分之一动不动。</p></div>
+<p class="src">技术观察 ｜ 2026-12-15</p>
+
+<hr>
+<h2>一 · 先说这是怎么回事</h2>
+<p>媒体挣钱靠两样：广告，和订阅。</p>
+<p>这两样，都要有人把它送到门口才卖得动。读者多半是在谷歌里搜到一篇文章才点进来的；广告多半是在别人的平台上买了版位才卖得掉的。</p>
+<p>所以过去二十年，媒体把三样东西放在了别人手里。</p>
+<p>一是<strong>服务器</strong>——现在都叫云，按小时租别人的机器。二是<strong>定价权</strong>——跟广告主直接谈价的能力，改由平台拍卖决定。三是<strong>读者的关系</strong>——谁订了、谁读过什么。</p>
+<p>还有第四样不是交出去的，是<strong>交不出去</strong>的：<strong>人从哪儿进来</strong>。那扇门在平台手里，到今天 81% 的引荐还是谷歌给的。</p>
+<p>那几家是谁？亚马逊、微软、谷歌。全世界大部分网站就跑在它们的地里。</p>
+<p>这套安排当年是划算的：自己盖机房太贵，平台确实能带来人。</p>
+<p>今年不划算了。门口的人少了，用地盘的价钱反而贵了。</p>
+<p>所以这一年，媒体开始把放出去的东西往回收。<strong>已经动起来的只有两样：服务器、定价权。第三样有人在喊，还没动。还有一样收不回来。</strong></p>
+<p>下面先看三个数，说这件事走到哪一步；再看三个动作——两个是往回拿，一个是给出去。</p>
+<h2>二 · 三个数，口径要分开</h2>
+<p>Chartbeat 是一家做流量与图表分析的机构。它的首席执行官约翰·萨罗夫在年度预测里摆了三个数。</p>
+<p>先讲清一个词：<strong>引荐流量</strong>，就是从别处点进来的访问——不是读者自己打开你网站的那部分。</p>
+<p>第一个数：过去一年，谷歌搜索结果页给媒体带去的引荐流量跌了 40.2%，Discover 信息流跌了 34.3%。两个都归谷歌，一个是搜出来的，一个是它替你推的。</p>
+<p>第二个数：AI 带来的引荐，不到媒体站内总流量的 0.1%。这里的分母是全部访问。</p>
+<p>第三个数换了个分母。一家抓取索引服务商只统计「从外面点进来的」那一部分：AI 应用占 0.12%，谷歌占 81%。</p>
+<p>第三个数还有第二层意思：<strong>人从哪儿进来的那些门，一直是别人家的门。</strong> 门窄了，你没有办法把别人家的门加宽。</p>
+<p>三个数按各自的分母放回去，是一句话：水在退，替代的水道还没通。</p>
+<h2>三 · 动作一：把云收回来</h2>
+<p>今年秋天，一个叫 Journalism Cloud Alliance 的联盟注册了。它把第一批编辑部搬上一处叫 infratype 的地方——一群媒体合租服务器的地方，社区治理，不归某家公司。</p>
+<p>目标写得很直白：把基础设施成本砍掉 20% 到 30%。</p>
+<p>这件事在台上被当成成本问题讲。其实不止：云集中是新闻自由问题——亚马逊、微软、谷歌手里握着报道它们的那些机构的泄露件、档案和线源材料。</p>
+<p>搬走也贵。小对手的出口带宽费用可以比它们低十倍；而联盟自己调查过的调查报道机构里，超过四分之三从来没换过供应商。</p>
+<p><strong>这一步是往回拿。</strong> 二十年前租出去的地，搬回自己的地方。</p>
+<h2>四 · 动作二：把议价权收回来</h2>
+<p>AI 公司要用稿子就得付钱——这是这两年新长出来的一个市场。</p>
+<p>但它绕回了搜索时代那同一批守门人：一边是 Cloudflare 按次收费的抓取市场（AI 每抓一次页面付一次钱），一边是微软的出版内容市场。换了个收费站，人还是那几个人。</p>
+<p>内容方开始绕。丹麦的出版人集体协会替该国几乎整个新闻业谈授权；一个叫 SPUR 的联盟在建共享的技术与商业设施；一个叫 Internet Licensing Collective 的机构，十一月签下第一个付费客户，雅虎。</p>
+<p>分歧在形态：一家去谈，价钱由平台定；一批一起去谈，至少还有得议。</p>
+<p><strong>这一步也是往回拿。</strong> 以前一回只能谈一家，现在谈的是一整批。</p>
+<h2>五 · 动作三：给机器开一层</h2>
+<p>机器人的量已经不小。一家安全公司的年度报告说，机器人产生的流量超过了全网流量的一半；《时代》说，读它的机器比人多。</p>
+<p>机器人不是人，是程序。它不订阅、不看广告，但照样占你的服务器。维基百科发现，那些没人再看的旧页面约占三分之一浏览量，却占掉 65% 最贵的流量；有近三十年稿子的 Slate，干脆把它们挡在门外。</p>
+<p>已经在做的有两件。《时代》给机器人发精简页，页面上的广告是给机器看的。路透社与澳大利亚九号台做了一个接口，付费客户的 AI 可以直接来问它们的稿子。</p>
+<p><strong>这一步和前两步不同：它不是往回拿，是往外给。</strong> 交出去的不是读者，是内容的调用权。</p>
+<h2>六 · 为什么还要给出去</h2>
+<p>有三条，都写在材料里。</p>
+<p><strong>一是量在那里。</strong> 机器人的流量已经过半。不服务它，等于自愿放弃一半访问——哪怕那一半不带钱。</p>
+<p><strong>二是钱在那里。</strong> 搜索那一头在缩水。授权费是眼下唯一看得见的新收入科目，连《纽约时报》诉 OpenAI 那种案子，争的也是分一杯。</p>
+<p><strong>三是被看见的机制变了。</strong> AI 引荐只有 0.12%，但被引用的前提是机器读得到你。不开口子，连那 0.12% 都拿不到。</p>
+<p>三条都不是糊涂账。只是有一件事没变：<strong>那笔进项的定价权还在平台手里</strong>——条件由那几家握着管道的公司定。</p>
+<h2>七 · 钱没走，只是越来越贵</h2>
+<p>广告那一头的账也是平的。据 Digiday 报道，Alphabet 说搜索量以五年来最快速度增长，但付费点击的增长第三季度掉到了 8%，前两季各是 13%；单价还在涨。</p>
+<p>该媒体引 Alphabet 自己的备案材料：点击价格的涨幅第二季度 3%，第三季度 4%。一家每年替客户管四十多亿美元投放的公司看到的是同一条曲线。微软那边更直白，第三季度点击跌 3%，单价涨 16%。</p>
+<p>有意思的是没人撤预算。一场线上讨论里，几位代理商都说客户没有砍搜索投放；钱反而更多流进了谷歌，因为自动投放产品接管了更多支出。</p>
+<p>只有一家独立代理商在考虑明年把某个客户约 15% 的搜索预算挪走。<strong>问的问题已经从「好不好」变成「买到什么」。</strong></p>
+<h2>八 · 唯一在涨的那一头</h2>
+<p>有一项数是往上走的：忠实读者月均 93 次浏览，两年涨了 11%。</p>
+<p>那位首席执行官说，最聪明的媒体会把投入从搜索与社媒优化转回首页、App，和那些能养成日常习惯的报道。</p>
+<p>他还有一句问得更狠：如果你的新闻是差异化的、你的读者也是差异化的，你凭什么把广告当大宗商品卖？</p>
+<p>收口是九个字：忠诚度的经济学打败规模的经济学。</p>
+<p><strong>但这个数是筛剩的结果。</strong> 过路流量蒸发之后，留下来的当然是更忠诚的那批人；平均页数上升，可能只因为分母变小。它是幸存者统计，不是增长。</p>
+<h2>九 · 判断：一边换地方，一边立新坟</h2>
+<p>把三步动作摆在两座坟旁边，就看清楚了。</p>
+<table>
+<thead><tr><th></th><th>旧坟</th><th>新坟</th></tr></thead>
+<tbody>
+<tr><td>什么时候</td><td>二十年前</td><td>现在</td></tr>
+<tr><td>交出去什么</td><td>服务器、送人的路、与读者的关系</td><td>内容的调用权、给机器看的页面</td></tr>
+<tr><td>换回什么</td><td>增长</td><td>一点授权费、一点被引用的机会</td></tr>
+</tbody></table>
+<p><strong>收回来的那半是对的</strong>：云、议价权、直接关系，本来就是自己的东西。⛔ 不能把「收回来」和「掘墓」当成同一件事。</p>
+<p><strong>但收回来不产生钱</strong>——省的是成本，没有新读者。要拿一点进项，就得把内容那一层交出去。</p>
+<p>所以判据不是「他们该不该」，而是这一组动作只能这么排：<strong>先收回能收回的，再交出必须交出的。</strong> 是短视还是时势，都改不了这个顺序。</p>
+<p><strong>收回来那半救的是成本；给出去那半定的是往后。</strong></p>
+<h2>十 · 要盯的五件事</h2>
+<p>一是 infratype 第一批搬家的结果：二十到三十个百分点削得下来吗，搬过去还搬得回来吗。</p>
+<p>二是那个授权集体的第二个客户是谁。第一个是雅虎。第二个是集体还是单家，决定这条路能不能活。</p>
+<p>三是给机器开的那层接口会不会变成标配。路透社与九号台之后，有多少家跟上。</p>
+<p>四是那 0.12% 会不会动。这是所有账里最关键的分母。</p>
+<p>五是 93 次浏览那一项。唯一在涨的数，能不能撑起收入。</p>
+<h2>十一 · 反证三条，以及什么会推翻它</h2>
+<p>第一条，这可能只是媒体的又一次会议论文。联盟今年秋天才注册，第一批编辑部刚搬家，成本砍多少还没有第二方复核。</p>
+<p>第二条，谷歌那 81% 的掉头可能是周期而不是趋势。付费点击增长从 13% 掉到 8%，也可能只是一个大年的回吐。</p>
+<p>第三条，如果《纽约时报》诉 OpenAI 那类案子判内容方赢，或立法强制付费，那么「自建基础设施」这件事的紧迫性会立刻下降。</p>
+<p>要推翻这条判断，看三样。如果明年此时 AI 引荐从 0.12% 走到 3% 以上，那说明换地方换出了新客户，不只是止住了抽成。</p>
+<p>如果 infratype 的成本降幅拿到第二方核验、成员数还翻倍，那「收回来的那半是对的」就从主张变成了事实。</p>
+<p>如果谷歌搜索结果第一名的点击率在 AI 摘要之外稳住了，那么「门口没水了」这个前提就不成立。</p>
+<h2>边界</h2>
+<p>本文没有联系联盟、infratype、两家公司或任何一位受访者。三条推翻条件里，第一条最容易被验，因为成本降幅迟早会有人复算；第三条要等一年的搜索报告。</p>
+<p>本文也没有核过任何一家的内部数：Chartbeat 与那家抓取索引服务商给的都是自家全网口径，不等于全行业。</p>
+<p>三层声音里缺一层：<strong>平台一侧</strong>。谷歌、微软、OpenAI 都没有人对「引荐流量下降」「云离场费」「授权市场」这三件事给过公开说法，本文也没有去问。这一层缺着写。</p>
+<p><strong>注 1</strong> 联盟与 infratype 的存在、注册时点在今年秋天、把首批编辑部迁入的安排、削基础设施成本 20% 到 30% 的目标、云集中涉及报道对象的泄露与档案、出口带宽费用最高十倍、联盟自查里超过四分之三调查报道机构从未换过供应商、以及「过去二十年编辑部从同一小批科技公司租下基础设施、分发与读者的关系」，均出自 Nieman Lab 2027 预测季 Courtney Radsch《The year journalism builds its own tech stack》〔一手·作者原文，作者为 Open Markets 媒体与数字治理中心主任〕。</p>
+<p><strong>注 2</strong> 按次抓取市场与微软出版内容市场、丹麦出版人集体协会、SPUR 联盟、Internet Licensing Collective 及其十一月首个付费客户雅虎，以及抓取索引服务商口径下 0.12% 与 81% 那一组，均出自注 1 同一篇〔一手·作者原文〕。</p>
+<p><strong>注 3</strong> 机器人流量过半（安全公司年度报告）、某周刊「读它的机器比人多」、维基百科孤立页约占三分之一浏览量与 65% 最贵流量、某杂志屏蔽机器人、某周刊给机器发精简页并挂机器广告、两家机构做了给机器用的接口，均出自注 1 同一篇的转引〔二手·作者转述〕。</p>
+<p><strong>注 4</strong> 引荐流量下降 40.2%、Discover 下降 34.3%、AI 引荐不到站内总流量 0.1%、忠实读者月均 93 次浏览两年涨 11%，以及「把投入转回首页与 App」「凭什么把广告当大宗商品卖」「忠诚度的经济学打败规模的经济学」，均出自 Nieman Lab 2027 预测季 John Saroff《The return of the direct relationship》；作者即流量分析机构 Chartbeat 的首席执行官，该三个数为该机构全网口径〔一手·作者原文，附立场〕。</p>
+<p><strong>注 5</strong> 付费点击增长第三季度 8%、前两季各 13%、Alphabet 备案材料里点击价格涨幅第二季度 3% 与第三季度 4%、Tinuiti 的客户曲线、微软第三季度点击跌 3% 与单价涨 16%、线上讨论里代理商称客户未砍搜索预算、某独立代理商考虑挪走约 15% 搜索预算，均出自 Digiday 2026-12-14《Search shrinkflation is setting in, and Google is still the one cashing in》，作者 Seb Joseph 与 Krystal Scanlon〔一手·报道引公司备案与受访者〕。</p>
+<p><strong>注 6</strong> 第一节的因果铺陈（「三样东西放在别人手里」「还有第四样是交不出去的」「当年划算、今年不划算」「已经动起来的只有两样」）、「两座坟」的对照、「收回来那半救的是成本、给出去那半定的是往后」、「能做的动作只有这一组」，四条均为本文整合与推演，材料中没有对应表述〔二手·本文判断〕。</p>
+<p><strong>注 7</strong> 「93 次浏览是筛剩的结果、是幸存者统计不是增长」，为本文对注 4 那个数的质疑，材料中没有这一层〔二手·本文质疑〕。</p>
+<p><strong>注 8</strong> 本文引的三篇都属 Nieman Lab 一年一度的预测季稿，讲的是接下来十二个月；除注 5 那篇报道的是已发生的季度数据，其余均为预测与倡议，不等于已发生〔二手·体例说明〕。</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>
