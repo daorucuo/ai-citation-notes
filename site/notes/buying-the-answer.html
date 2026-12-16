@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 的答案成了新柜台：一头买读者，一头卖被引用</title>
+<meta name="description" content="道琼斯的首席增长官上周四在纽约说，公司在 ChatGPT 上买广告换新读者，看的是每个订户的获取成本；花了多少他不说，只说「挺健康」。另一头，People Inc. 从春天起卖一门生意：用出版方写的、标了赞助的稿子，让 AI 答案在回答品牌相关的问题时引用它，客户十几家，一月还要在展会上大推。两头量的是同一件东西——被模型提到。一头付钱给 AI，一头收品牌的钱；两边都还在测试预算里，谁也没公开过价格。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/buying-the-answer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 的答案成了新柜台：一头买读者，一头卖被引用">
+<meta property="og:url" content="https://xuyuanlab.com/notes/buying-the-answer">
+<meta property="og:description" content="道琼斯的首席增长官上周四在纽约说，公司在 ChatGPT 上买广告换新读者，看的是每个订户的获取成本；花了多少他不说，只说「挺健康」。另一头，People Inc. 从春天起卖一门生意：用出版方写的、标了赞助的稿子，让 AI 答案在回答品牌相关的问题时引用它，客户十几家，一月还要在展会上大推。两头量的是同一件东西——被模型提到。一头付钱给 AI，一头收品牌的钱；两边都还在测试预算里，谁也没公开过价格。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 的答案成了新柜台：一头买读者，一头卖被引用">
+<meta name="twitter:description" content="道琼斯的首席增长官上周四在纽约说，公司在 ChatGPT 上买广告换新读者，看的是每个订户的获取成本；花了多少他不说，只说「挺健康」。另一头，People Inc. 从春天起卖一门生意：用出版方写的、标了赞助的稿子，让 AI 答案在回答品牌相关的问题时引用它，客户十几家，一月还要在展会上大推。两头量的是同一件东西——被模型提到。一头付钱给 AI，一头收品牌的钱；两边都还在测试预算里，谁也没公开过价格。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/buying-the-answer#article",
+      "headline": "AI 的答案成了新柜台：一头买读者，一头卖被引用",
+      "description": "道琼斯的首席增长官上周四在纽约说，公司在 ChatGPT 上买广告换新读者，看的是每个订户的获取成本；花了多少他不说，只说「挺健康」。另一头，People Inc. 从春天起卖一门生意：用出版方写的、标了赞助的稿子，让 AI 答案在回答品牌相关的问题时引用它，客户十几家，一月还要在展会上大推。两头量的是同一件东西——被模型提到。一头付钱给 AI，一头收品牌的钱；两边都还在测试预算里，谁也没公开过价格。",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/buying-the-answer",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/buying-the-answer#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "道琼斯的首席增长官上周四在纽约说，公司在 ChatGPT 上买广告换新读者，看的是每个订户的获取成本；花了多少他不说，只说「挺健康」。另一头，People Inc. 从春天起卖一门生意：用出版方写的、标了赞助的稿子，让 AI 答案在回答品牌相关的问题时引用它，客户十几家，一月还要在展会上大推。两头量的是同一件东西——被模型提到。一头付钱给 AI，一头收品牌的钱；两边都还在测试预算里，谁也没公开过价格。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>AI 的答案成了新柜台：一头买读者，一头卖被引用</h1>
+  <p class="date">2026-12-16 · 行业观察 · 媒体</p>
+
+<div class="lead"><p>道琼斯的首席增长官上周四在纽约说，公司在 ChatGPT 上买广告换新读者，看的是每个订户的获取成本；花了多少他不说，只说「挺健康」。另一头，People Inc. 从春天起卖一门生意：用出版方写的、标了赞助的稿子，让 AI 答案在回答品牌相关的问题时引用它，客户十几家，一月还要在展会上大推。两头量的是同一件东西——被模型提到。一头付钱给 AI，一头收品牌的钱；两边都还在测试预算里，谁也没公开过价格。</p></div>
+<p class="src">行业观察 · 媒体 ｜ 20261216</p>
+
+<hr>
+<h2>一 · 台上那句话</h2>
+<p>上周四，纽约一场峰会上，道琼斯首席增长官兼消费者业务负责人 M. Scott Havens 说了公司正在做的事：在 ChatGPT 上买广告。</p>
+<p>目的是触达新读者、带来互动、换来长期订阅；同时在看两个成本——每个订单的、每个订户的。</p>
+<h2>二 · 他给了什么数，没给什么数</h2>
+<p>给了的是判断：这些广告「挺有效」，而且「挺贴合上下文」（pretty contextual）。</p>
+<p>没给的是金额：他说投入是「挺健康的一笔钱」（pretty healthy spend），具体多少不谈。</p>
+<p>更关键的一句是他自己提的问题：这些花钱买来的读者，过一段时间会怎么样——留不留得住，值不值这个获客成本。</p>
+<p>什么时候开始买的、有没有拿到平台给的激励，他也不谈。</p>
+<h2>三 · 平台那边</h2>
+<p>OpenAI 向 Digiday 确认：在 ChatGPT 买广告的出版方不止一家，Forbes 也在。</p>
+<p>此前 Digiday 报道过，OpenAI 在假期前后给广告主发过激励。</p>
+<h2>四 · 为什么会走到掏钱买读者</h2>
+<p>Havens 在台上讲的理由是：搜索和社交带来的漏斗顶部流量在变少。</p>
+<p>过去媒体迷上那种规模——搜索与社交流量给的，靠的是大量「交易型」受众，不是跟读者真有什么关系。</p>
+<p>他的原话是：如果有得选，我们都想留住那个漏斗顶部；可现实是它没在发生。</p>
+<p>于是钱从「把搜索和社交上的人转化过来」，挪到了「直接买」。</p>
+<h2>五 · 有人把那个落差说出来了</h2>
+<p>INMA 广告项目负责人 Gabriel Dorosz 的说法更省事：ChatGPT 每周约十亿用户，华尔街日报五百万订阅——这就是对出版方有吸引力的落差。</p>
+<p>他还说了一句重的：平台把免费的引荐流量拿走了，现在把同一批受众的使用权卖回来。</p>
+<p>他也划了一条界：买订户跟买流量去卖广告是两回事；前者看每个订户的获取成本与这批人往后值多少，后者是便宜覆盖那套老账。</p>
+<h2>六 · 另一头在卖什么</h2>
+<p>同一周，Digiday 另一篇写的是 People Inc.——旗下有 People、Better Homes and Gardens 等刊。</p>
+<p>它从春天起在推一门生意叫 Imprint：卖品牌「在 AI 答案引擎里的可见度」，办法是用出版方写的、标明是赞助的稿子去影响那些系统引用什么。</p>
+<p>已经拿十几家客户试过；1 月的 CES 上要大推。为它组了一个十二人的专队，分研究、内容策略与销售。</p>
+<h2>七 · 它给出的样板</h2>
+<p>People Inc. 首席创新官 Jon Roberts 举的例子来自美妆站 Byrdie：三篇标了赞助的稿子，里面请一位临床专家讲某类护肤成分的科学与好处。</p>
+<p>接着测的是：当人问一个不带品牌名的问题时，AI 怎么答。</p>
+<p>公司的口径是：七天内，三篇都被同一个问题引用了，而且每一篇都点了品牌名；有一条回答还推荐了那家产品。</p>
+<p>在跟踪的那些问题里，Byrdie 的引用升了 41%，从该话题第三大被引美妆出版方变成第一。</p>
+<p>客户的考核指标本来是认知与好感；Roberts 说那几条链接是意料之外的结果。</p>
+<h2>八 · 它跟同行不一样的一处</h2>
+<p>Time、Raptive 这类做法，是专门给 AI 代理做一份东西：把页面转成 markdown 副本，在副本里放带赞助的问答式品牌信息。</p>
+<p>Roberts 说 People Inc. 不做单独给机器看的版本——赞助内容直接嵌在文章里，不用 iframe、不用脚本层，所以答案引擎能读到它。</p>
+<p>同一篇稿子，人也看得到。它卖的是「我们懂这些系统怎么读可信内容」。</p>
+<p>Omnicom Media Global 的 Ben Hovaness 是第一批测试客户之一，说法是：在健康美妆这种准确要紧的品类，让可信出版方的新写的、核过事实的内容给 AI 平台看到，是聪明的做法。</p>
+<h2>九 · 这门生意的前提有多硬</h2>
+<p>同一场峰会上，Mobian 总裁 Chris Morgan 分享的研究说：品牌被 AI 说到的时候，多数信息来自品牌官网以外的来源；约五百个品牌里，AI 答案大约五分之一是不准的。</p>
+<p>同行都在做：Future、Time、Daily Mail、BCN、Bustle。</p>
+<p>INMA 的 Dorosz 把这叫做「一种专门面向 AI 模型的品牌内容」。</p>
+<h2>十 · 两头合起来，账落在同一处</h2>
+<p>一头是道琼斯把钱付给 OpenAI，换读者；一头是 People Inc. 从品牌收钱，教它们怎么被引用。</p>
+<p>两边量的都是同一样东西：被模型提到。</p>
+<p>一处是买进来：用广告位换一次曝光。另一处是卖出去：用一篇标了赞助的稿子换一次引用。</p>
+<p>两笔都还在测试里——大多数广告主在 ChatGPT 上还是百分之一到五的测试预算（Dorosz 的说法），Imprint 的客户数停在十几家。</p>
+<h2>十一 · 三件还要看的</h2>
+<p>一是道琼斯那两个成本有没有一天被说出来；现在连「花了多少」都只说「挺健康」。</p>
+<p>二是 Imprint 的样板由公司自己报数：七天内被引用、引用涨四成一，都是 People Inc. 的口径，没有第三方核。</p>
+<p>三是那句最难听的话是 Dorosz 说的：平台收走了免费引荐，再把同一批受众卖回来。若这话成立，标着赞助的权威稿子被 AI 引用，量的就不只是权威。</p>
+<h2>边界</h2>
+<p>这篇写的是两家公司公开说的话，与它们给出的成本口径；没有采访任何一方，也没有拿到任何投放数据。</p>
+<p>道琼斯的投放总额、开始时间、有没有拿激励，均未披露；Imprint 的客户名单除 Omnicom 一家，其余未公开。</p>
+<p>「被 AI 引用」这件事本身没有统一口径——各家用自己跟踪的问题集报数，两家公司的数不能直接比。</p>
+<h2>注</h2>
+<p><strong>注 1</strong> 道琼斯在 ChatGPT 上买广告、目的（触达新读者、带来互动、长期订阅增长）、分析的两个成本（每个订单的、每个订户的）、Havens 说的 pretty effective 与 pretty contextual、pretty healthy spend、不肯说金额与起始时间、以及他提的那个问题（这批人留不留得住、值不值获客成本），均出自 Digiday 2026-12-15 Sara Guaglione《Dow Jones tests ChatGPT ads to reach new audiences》〔一手·报道现场发言与随访邮件〕。</p>
+<p><strong>注 2</strong> OpenAI 向 Digiday 确认还有别的出版方在 ChatGPT 买广告、含 Forbes；OpenAI 在假期前后给广告主激励（Digiday 此前报道）；道琼斯的付费媒体预算属于营销组合的一部分、含 TikTok 与 LinkedIn；道琼斯去年开始在 TikTok 买付费媒体、OpenAI 那笔不从别的平台挪，均出自注 1 同一篇〔一手·报道引公司回应〕。</p>
+<p><strong>注 3</strong> INMA 广告项目负责人 Gabriel Dorosz 的三处说法——多数广告主在 ChatGPT 上仍是百分之一到五的测试预算、效果证据是 mixed；ChatGPT 每周约十亿用户与华尔街日报五百万订阅之间的落差；「平台拿走了免费引荐流量，现在把同一批受众的使用权卖回来」——以及他把买订户与买流量卖广告分开的那句，均出自注 1 同一篇〔一手·受访者原话〕。</p>
+<p><strong>注 4</strong> People Inc. 的 Imprint 从春天起开发、十几家客户试过、一月 CES 上要推、十二人专队（研究／内容策略／销售）、首席创新官 Jon Roberts 的说法（「我们是中间漏斗的生意」「我们很懂这些系统怎么读可信内容」），均出自 Digiday 2026-12-15 Jessica Davies《People Inc. is turning its publisher authority into an AI visibility business》〔一手·报道与受访者原话〕。</p>
+<p><strong>注 5</strong> Byrdie 那三篇标注赞助的稿子、临床专家出镜、七天内三篇都被同一个不带品牌名的问题引用、每条都点了品牌名、其中一条推荐了产品并把临床测试列为考虑因素、Byrdie 引用升 41% 并从第三变第一、客户 KPI 原为认知与好感——均为 People Inc. 自己给出的口径，文中已写明「公司的口径是」，未经第三方复核〔一手·受访者自报数据〕。</p>
+<p><strong>注 6</strong> Time、Raptive 一类做法（把页面转成 markdown 副本、在副本里放赞助问答式品牌信息）、People Inc. 不做单独的机器版本、赞助内容直接嵌在文章里不用 iframe 或脚本层、同一篇内容人也看得到，均出自注 4 同一篇〔一手·报道，含对比他方做法〕。</p>
+<p><strong>注 7</strong> Omnicom Media Global 的 Ben Hovaness 那段评价出自注 4 同一篇〔一手·受访者原话，他是第一批测试客户〕。</p>
+<p><strong>注 8</strong> Mobian 总裁兼首席营收官 Chris Morgan 在同一场 INMA 纽约峰会上给出的研究（约五百个品牌、AI 提到的品牌信息多来自官网以外、约五分之一不准）；同行 Future、Time、Daily Mail、BCN、Bustle 在做这类服务；INMA 的 Dorosz 把这称作「一种专门面向 AI 模型的品牌内容」，均出自注 4 同一篇〔二手·报道转述〕。</p>
+<p><strong>注 9</strong> 第十节「一头买进来、一头卖出去，账落在同一处」的对照，以及第十一节那条质疑（若买来的露出算进「权威」，被引用量的就不只是权威），为本文的判断与质疑，两家公司的材料里都没有这一层〔二手·本文判断〕。</p>
+<p><strong>注 10</strong> 这两篇报道的都是十二月十五日见报的当下动作，道琼斯的投放仍在测试期，Imprint 的第二阶段（在既有权威导购稿里放标明赞助的条目）尚未规模化；两家公司都没有公开价格与投放总额〔二手·体例说明〕。</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>买家要直连，三成五的展示拍卖还在转售</title>
+<meta name="description" content="Jounce Media 十二月那份供应链报告里，近三分之一的竞价请求达不到受访者自己定的最低标准——一成三根本没达标，一成八是「只是被容忍」的单跳转售。同一份报告说，九成以上的人在有一个等价选项时更想走直连。可转售仍占展示拍卖三成五、视频两成二。买方为什么接受？报告自己把话说白了：买方是用真实出价行为表达需求的。代理商正在收名单，也正把更多执行交给 AI 代理。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/reselling-is-tolerated">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="买家要直连，三成五的展示拍卖还在转售">
+<meta property="og:url" content="https://xuyuanlab.com/notes/reselling-is-tolerated">
+<meta property="og:description" content="Jounce Media 十二月那份供应链报告里，近三分之一的竞价请求达不到受访者自己定的最低标准——一成三根本没达标，一成八是「只是被容忍」的单跳转售。同一份报告说，九成以上的人在有一个等价选项时更想走直连。可转售仍占展示拍卖三成五、视频两成二。买方为什么接受？报告自己把话说白了：买方是用真实出价行为表达需求的。代理商正在收名单，也正把更多执行交给 AI 代理。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="买家要直连，三成五的展示拍卖还在转售">
+<meta name="twitter:description" content="Jounce Media 十二月那份供应链报告里，近三分之一的竞价请求达不到受访者自己定的最低标准——一成三根本没达标，一成八是「只是被容忍」的单跳转售。同一份报告说，九成以上的人在有一个等价选项时更想走直连。可转售仍占展示拍卖三成五、视频两成二。买方为什么接受？报告自己把话说白了：买方是用真实出价行为表达需求的。代理商正在收名单，也正把更多执行交给 AI 代理。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/reselling-is-tolerated#article",
+      "headline": "买家要直连，三成五的展示拍卖还在转售",
+      "description": "Jounce Media 十二月那份供应链报告里，近三分之一的竞价请求达不到受访者自己定的最低标准——一成三根本没达标，一成八是「只是被容忍」的单跳转售。同一份报告说，九成以上的人在有一个等价选项时更想走直连。可转售仍占展示拍卖三成五、视频两成二。买方为什么接受？报告自己把话说白了：买方是用真实出价行为表达需求的。代理商正在收名单，也正把更多执行交给 AI 代理。",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/reselling-is-tolerated",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/reselling-is-tolerated#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jounce Media 十二月那份供应链报告里，近三分之一的竞价请求达不到受访者自己定的最低标准——一成三根本没达标，一成八是「只是被容忍」的单跳转售。同一份报告说，九成以上的人在有一个等价选项时更想走直连。可转售仍占展示拍卖三成五、视频两成二。买方为什么接受？报告自己把话说白了：买方是用真实出价行为表达需求的。代理商正在收名单，也正把更多执行交给 AI 代理。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>买家要直连，三成五的展示拍卖还在转售</h1>
+  <p class="date">2026-12-16 · 行业观察 · 营销</p>
+
+<div class="lead"><p>Jounce Media 十二月那份供应链报告里，近三分之一的竞价请求达不到受访者自己定的最低标准——一成三根本没达标，一成八是「只是被容忍」的单跳转售。同一份报告说，九成以上的人在有一个等价选项时更想走直连。可转售仍占展示拍卖三成五、视频两成二。买方为什么接受？报告自己把话说白了：买方是用真实出价行为表达需求的。代理商正在收名单，也正把更多执行交给 AI 代理。</p></div>
+<p class="src">行业观察 · 营销 ｜ 20261216</p>
+
+<hr>
+<h2>一 · 那份报告的头一句</h2>
+<p>Jounce Media 十二月这份供应链路径基准报告的头一句，讲的是老问题没解决：折腾了这么多年，交易平台发给需求方平台的竞价请求里，近三分之一仍达不到行业自己认定的偏好标准。</p>
+<h2>二 · 这三分之一怎么分</h2>
+<p>两笔：约百分之十三点五来自根本没达到受访者最低标准的供应链；另外百分之十七点八，是「单跳转售」——受访者对这类安排只是容忍，谈不上喜欢。</p>
+<p>结论不是拍脑袋：六千一百九十份回答、二百二十八位业内人士，配上一份竞价流数据建模——覆盖二百一十五万个网站、三百八十万个移动应用、两万一千多个联网电视流媒体服务。</p>
+<h2>三 · 买方自己说想要什么</h2>
+<p>有等价选项摆在面前时，九成以上的受访者偏向直达库存。</p>
+<p>条件越差，拒绝越高：再加一个中间商、或者付款链更不透明，受访者拒绝的比例还会往上走。</p>
+<p>报告的原话是：实际上，每一个买方在每一个需求方平台里，都存在着一条更直接的路径。</p>
+<h2>四 · 报告里最诚实的一句</h2>
+<p>「买方表达需求，不是靠说出来的偏好，而是靠真实的竞价行为。」</p>
+<p>这句话后面还跟着半句更凉的：只要需求方平台还在要这种货，交易平台就没有什么商业动机停止供应。</p>
+<h2>五 · 钱到底有多大一块</h2>
+<p>尽管优化了这么多年，转售仍是程序化市场的大块：占展示类拍卖的百分之三十五，视频拍卖的百分之二十二。</p>
+<p>再看供给一头：平均每一个参与实时竞价的出版方，直连着三十点三套卖方技术平台，其中二十一点二家被授权发起转售拍卖。</p>
+<h2>六 · 反证：转售不全是水分</h2>
+<p>报告自己划了一道线：要区分「没必要的转售」和「中介确实握着独家库存」——比如代表出版方的销售代理，或者手里有独家广告权的联网电视厂商。</p>
+<p>同理，代理商把卖方平台名单砍短，并不意味着它客户的钱就不再经过中间商。</p>
+<h2>七 · 代理商在往回拿控制权</h2>
+<p>本月在纳什维尔那场程序化峰会上，Stagwell Media 的全球程序化高级副总裁 Wayne Blodwell 讲了一次审计：有些活动跑过多达五十五个卖方平台。</p>
+<p>他的说法很直：作为买方，你得贴近、得把控制权拿回来；不然预算就去了不该去的地方。</p>
+<p>Havas Media Network 的做法是把卖方平台名单从四十多家砍到五家，并与大约二百家出版方直接签下交易。</p>
+<h2>八 · 新变量是 AI 代理</h2>
+<p>独立代理商 Butler/Till 预计，到明年年底，约五分之一的媒体购买会由代理来做；但活动上线与预算变动仍要人工批准。</p>
+<p>它渠道激活副总裁 Ryan Lammela 在十二月初那场会上说：我们大部分购买，还是会按「传统方式」发生。</p>
+<h2>九 · 所以还有三件要看的</h2>
+<p>一是那两笔数——一成三没达标、一成八只是容忍——明年同月会不会往下走。</p>
+<p>二是配置。Jounce 说多数需求方平台早就提供了「优先直达优质库存」的功能；代理商在给 AI 代理写规则时，会不会把这条写进去。</p>
+<p>三是砍名单之后的价格与条款：Havas 那五家是谁、直签的二百家怎么定价，目前都没公开。</p>
+<h2>十 · 这是谁替预算选路的问题</h2>
+<p>报告读下来，这不像一个技术题：需求方平台能力早就有了，问题在「谁替这笔预算选路」。</p>
+<p>过去这件事交给了技术伙伴，一份审计就能查出五十五个卖方平台。现在代理商想自己拿回来，同时又想把更多执行交出去。</p>
+<p>这两件事同时做，才会有人问：那套自动化的东西，到底按谁的偏好选路。</p>
+<h2>边界</h2>
+<p>这篇写的是 Jounce Media 十二月报告的结论、以及本月峰会上几位代理商人士的公开说法，没有采访任何一方，也没有拿到原始数据。</p>
+<p>报告里的偏好比例来自受访者回答，不是全网实测；竞价流数据覆盖的是被研究的那批库存，不是全部市场。</p>
+<p>「转售占三成五、两成二」是 Jounce 的口径；不同机构对「转售」的定义不一致，跨报告的数字不能直接比。</p>
+<h2>注</h2>
+<p><strong>注 1</strong> 近三分之一的竞价请求达不到偏好标准、约百分之十三点五未达最低标准、百分之十七点八为被容忍的单跳转售、研究基础（六千一百九十份回答、二百二十八位业内人士、二百一十五万网站、三百八十万移动应用、两万一千多个联网电视流媒体服务）、九成以上受访者在有等价选项时偏好直达、增加中间商与付款链不透明会提高拒绝率、报告原话「每一个买方在每一个需求方平台里都存在着一条更直接的路径」、买方以真实竞价行为表达需求、交易平台缺乏商业动机停止供应劣质库存，均出自 Digiday 2026-12-15 Ronan Shields 报道所引 Jounce Media 十二月供应链路径基准报告〔一手·报道引报告原文〕。</p>
+<p><strong>注 2</strong> 转售占展示拍卖百分之三十五、视频拍卖百分之二十二；平均参与实时竞价的出版方直连三十点三套卖方技术平台、其中二十一点二家被授权发起转售拍卖；报告对「没必要的转售」与「握有独家库存的中介」（销售代理、有独家广告权的联网电视厂商）所作的区分；以及「砍短卖方平台名单不等于消灭中间商」，均出自注 1 同一篇〔一手·报道引报告〕。</p>
+<p><strong>注 3</strong> Criteo 旗下 BidSwitch 关于行业走向「供应链路径优化 2.0」、需要流量整形技术（用历史出价模式决定向需求方平台转发哪些请求、以降低基础设施成本）的观察，出自注 1 同一篇〔一手·报道，引 BidSwitch 此前公开表述〕。</p>
+<p><strong>注 4</strong> Stagwell Media 全球程序化高级副总裁 Wayne Blodwell 在本月 Digiday 程序化营销峰会（纳什维尔）上讲的审计发现（有的活动跑过多达五十五个卖方平台）与「作为买方你得贴近、得把控制权拿回来」那段话，出自注 1 同一篇〔一手·现场发言〕。</p>
+<p><strong>注 5</strong> Havas Media Network 把卖方平台名单从四十多家减到五家、与约二百家出版方建立直接交易，出自注 1 同一篇〔一手·报道〕。</p>
+<p><strong>注 6</strong> 独立代理商 Butler/Till 预计到明年年底约五分之一媒体购买由代理处理、活动上线与预算变动仍需人工批准，以及其渠道激活副总裁 Ryan Lammela「大部分购买仍按传统方式发生」的表述，出自注 1 同一篇〔一手·现场发言〕。</p>
+<p><strong>注 7</strong> 「多数需求方平台已提供优先直达优质库存的功能，代理商是否一致地应用（包括在配置 AI 代理时）将决定哪些中介仍能拿到广告主预算」出自注 1 同一篇所引 Jounce 报告〔一手·报道引报告〕。</p>
+<p><strong>注 8</strong> 第十节的「谁替这笔预算选路」这一提法，以及第九节列的三件要看的，都是本文的判断与提问，材料中没有这一层〔二手·本文判断〕。</p>
+<p><strong>注 9</strong> 体例说明：报告为月度基准（十二月版）；偏好比例来自受访者陈述，与竞价流实测数据是两套口径；本文把它们并排写时已分别标注「受访者说的」与「行为数据」，⛔ 未把两者混算〔二手·体例说明〕。</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>
