@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>65 比 35 要翻面：筛广告的活儿往卖方挪</title>
+<meta name="description" content="电通旗下 iProspect 在一小份客户样本里，六成五的程序化预算走公开交易所、三成五走私有市场；它的精准营销负责人预计明年这个比例要翻过来，往上到七成走私有市场。办法叫容器化：把「筛曝光」这道活从买方平台挪到卖方平台，在出价请求发出去之前，就按品牌自己的材料给曝光打分。拦在门口的人换了，尺子也换了——用的到底是谁的数据，成了新的问题；而这一年的证据，他自己承认还没有。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/filter-at-the-reservoir">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="65 比 35 要翻面：筛广告的活儿往卖方挪">
+<meta property="og:url" content="https://xuyuanlab.com/notes/filter-at-the-reservoir">
+<meta property="og:description" content="电通旗下 iProspect 在一小份客户样本里，六成五的程序化预算走公开交易所、三成五走私有市场；它的精准营销负责人预计明年这个比例要翻过来，往上到七成走私有市场。办法叫容器化：把「筛曝光」这道活从买方平台挪到卖方平台，在出价请求发出去之前，就按品牌自己的材料给曝光打分。拦在门口的人换了，尺子也换了——用的到底是谁的数据，成了新的问题；而这一年的证据，他自己承认还没有。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="65 比 35 要翻面：筛广告的活儿往卖方挪">
+<meta name="twitter:description" content="电通旗下 iProspect 在一小份客户样本里，六成五的程序化预算走公开交易所、三成五走私有市场；它的精准营销负责人预计明年这个比例要翻过来，往上到七成走私有市场。办法叫容器化：把「筛曝光」这道活从买方平台挪到卖方平台，在出价请求发出去之前，就按品牌自己的材料给曝光打分。拦在门口的人换了，尺子也换了——用的到底是谁的数据，成了新的问题；而这一年的证据，他自己承认还没有。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/filter-at-the-reservoir#article",
+      "headline": "65 比 35 要翻面：筛广告的活儿往卖方挪",
+      "description": "电通旗下 iProspect 在一小份客户样本里，六成五的程序化预算走公开交易所、三成五走私有市场；它的精准营销负责人预计明年这个比例要翻过来，往上到七成走私有市场。办法叫容器化：把「筛曝光」这道活从买方平台挪到卖方平台，在出价请求发出去之前，就按品牌自己的材料给曝光打分。拦在门口的人换了，尺子也换了——用的到底是谁的数据，成了新的问题；而这一年的证据，他自己承认还没有。",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/filter-at-the-reservoir",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/filter-at-the-reservoir#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "电通旗下 iProspect 在一小份客户样本里，六成五的程序化预算走公开交易所、三成五走私有市场；它的精准营销负责人预计明年这个比例要翻过来，往上到七成走私有市场。办法叫容器化：把「筛曝光」这道活从买方平台挪到卖方平台，在出价请求发出去之前，就按品牌自己的材料给曝光打分。拦在门口的人换了，尺子也换了——用的到底是谁的数据，成了新的问题；而这一年的证据，他自己承认还没有。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>65 比 35 要翻面：筛广告的活儿往卖方挪</h1>
+  <p class="date">2026-12-17 · 行业观察 · 营销</p>
+
+<div class="lead"><p>电通旗下 iProspect 在一小份客户样本里，六成五的程序化预算走公开交易所、三成五走私有市场；它的精准营销负责人预计明年这个比例要翻过来，往上到七成走私有市场。办法叫容器化：把「筛曝光」这道活从买方平台挪到卖方平台，在出价请求发出去之前，就按品牌自己的材料给曝光打分。拦在门口的人换了，尺子也换了——用的到底是谁的数据，成了新的问题；而这一年的证据，他自己承认还没有。</p></div>
+<p class="src">行业观察 · 营销 ｜ 20261217</p>
+
+<hr>
+<h2>一 · 台上那个 65 比 35</h2>
+<p>本月在纳什维尔那场程序化营销峰会上，电通旗下 iProspect 的精准营销副总裁 Jacob Beck 给了一组数。</p>
+<p>一小份客户样本里：程序化预算六成五走公开交易所，三成五走私有市场（PMP）——多数是联网电视。</p>
+<p>他说，明年这个比例会翻过来：「大概会到七成以上走私有市场。」</p>
+<h2>二 · 他没说的那句</h2>
+<p>样本覆盖多少个客户，没说；金额，也没给。</p>
+<p>所以这组数是指方向，不是指规模——Digiday 那篇里也是这么写的。</p>
+<h2>三 · 活要往上游挪</h2>
+<p>方向是把「筛」这件事从买方挪到卖方。</p>
+<p>以前：卖方把曝光一股脑发出去，买方平台自己从里面挑。以后：iProspect 先在卖方那一侧把筛选口径给出去，让曝光在变成竞价请求之前就过一遍。</p>
+<p>买方平台仍然负责目标与优化，只是它接手的池子干净了。Beck 的说法是「一个更好的起点」。</p>
+<h2>四 · 容器里装的是什么</h2>
+<p>这套东西叫容器化。装进去的信息长得像一份投放简报：受众、目标、客户关系管理数据或其他一方数据，再加上季节——客户一年里最可能买的那些时段。</p>
+<p>打分由卖方平台自己的 AI，或者第三方来做，实时给每条曝光打一个质量分。</p>
+<p>Beck 的形容是：有点像在卖方平台上先跑一个定制算法。</p>
+<h2>五 · 门卫与调酒师</h2>
+<p>他给客户讲的时候用酒吧打比方：容器是门口查身份证的保安，调酒师（买方平台）要招呼的人就少了。</p>
+<p>买方平台会说这活他们早就在干——每秒收多少广告机会是有上限的。Beck 的问题是：一限流，它们对一部分流量就是瞎的。</p>
+<p>按他的说法，iProspect 合作的买方平台里，「也许一两家」看得到每一个机会，The Trade Desk 是其中之一。</p>
+<h2>六 · 在水库过滤，别在水龙头过滤</h2>
+<p>做这类「源头筛选」的公司 SWYM.ai 的总裁兼联合创始人 Andrew Altersohn 说得更直接：</p>
+<p>多年来我们在水龙头过滤竞价请求，本来就该在水库过滤——为什么等供给流到买方才拿掉我们一开始就不想要的东西。</p>
+<p>他还点了四件可以在上游做的判断：受众匹配、欺诈与广告充斥（MFA）治理、品牌安全与可见性。</p>
+<h2>七 · 上一次也叫改造</h2>
+<p>类似的承诺两三年前有过一次，叫 curation：卖方和第三方把库存打包、挂上数据、给一个交易号，买方拿来就能买。</p>
+<p>那一次的卖点是更高的匹配率；Beck 不吃这一套——iProspect 本来就靠一批整理过的卖方平台名单拿到了匹配率。他要的是别人没有的那份数据。</p>
+<p>容器化开始给他一些。</p>
+<h2>八 · 一个早期测试，和还没有的证据</h2>
+<p>英国团队做过一次：为希尔顿、与 Index Exchange 和 Chalice 一起试容器化，对着标准的公开交易所购买比——贝克说，欧洲房晚的每个预订成本下降，总预订量上升。具体数字没给。</p>
+<p>更大范围的测试，他承认还「没有确凿证据」。但他不打算等：每个团队都已备好假设与测试计划，「最晚第一季度或第二季度」。</p>
+<h2>九 · 那之后会是什么样</h2>
+<p>问到「私有市场靠容器化成效果、公开交易所留给品牌」这个走向，Beck 是同意的——因为交易现在是走卖方平台，不再是单个出版方一个个谈。</p>
+<p>他的说法是，这等于「重新定义公开交易所怎么买」；它不会空掉，只是没那么重要了，因为总还会有「一两个客户想照旧」。</p>
+<h2>十 · 三件要看的</h2>
+<p>一是「六成五比三成五翻成七成」这个数会不会真在 2027 年出现：样本量与金额都没公开，只能等明年同一场合再听。</p>
+<p>二是那把尺子握在谁手里：容器的打分阈值由卖方自己的 AI 定，还是第三方定；用的是代理商的简报，还是平台自己的数据。</p>
+<p>三是如果效果真归私有市场，公开交易所剩什么、报价与库存结构怎么改。</p>
+<h2>边界</h2>
+<p>这篇写的是电通 iProspect 一位高管在公开峰会上的说法与一对早期测试，没有采访任何一方，也没有拿到测试数据。</p>
+<p>关键数字都来自同一场发言：六成五／三成五、明年目标七成、希尔顿那次测试的「成本降、预订升」；样本规模、金额、测试的具体数值都没有披露。</p>
+<p>「买方平台已经做这件事、只是限流会瞎」是 Beck 的判断，买方平台一方的说法这篇里没有——目前只有一方口径。</p>
+<h2>注</h2>
+<p><strong>注 1</strong> 六成五走公开交易所、三成五走私有市场（多数为联网电视）、明年「往上到七成」、样本为「一小份客户数据」且未披露客户数与金额、买方平台继续负责目标与优化但接手的池子更干净、Beck 的「更好的起点」与「像在卖方平台上先跑一个定制算法」两句，均出自 Digiday 2026-12-16 Seb Joseph 报道 iProspect 精准营销副总裁 Jacob Beck 在纳什维尔 Digiday 程序化营销峰会上的发言〔一手·现场发言的报道〕。</p>
+<p><strong>注 2</strong> 载入容器的信息类型（受众、目标、客户关系管理或一方数据、季节性与购买时段）、卖方平台自身 AI 或第三方实时为每条曝光打质量分，出自注 1 同一篇〔一手·报道〕。</p>
+<p><strong>注 3</strong> 「容器是门口查身份证的保安、调酒师是买方平台」的比喻；买方平台以每秒摄入上限自辩；Beck 的说法「合作的买方平台里也许一两家看得到每一个机会，The Trade Desk 是其中之一」，均出自注 1 同一篇〔一手·受访者说法〕。</p>
+<p><strong>注 4</strong> SWYM.ai 总裁兼联合创始人 Andrew Altersohn「在水龙头过滤、本该在水库过滤」那段与四项上游判断（受众匹配、欺诈与 MFA 治理、品牌安全、可见性），出自注 1 同一篇〔一手·受访者原话〕。</p>
+<p><strong>注 5</strong> 两三年前 curation 的承诺与做法、Beck 认为匹配率不是他要的、他要的是「别人没有的数据」，以及「容器化开始给他一些」，均出自注 1 同一篇〔一手·报道与受访者原话〕。</p>
+<p><strong>注 6</strong> 英国团队为希尔顿与 Index Exchange、Chalice 做的容器化测试（欧洲房晚每预订成本下降、总预订量上升、未给具体数值）、「更大范围测试还没有确凿证据（no smoking gun）」、「每个团队最晚 Q1 或 Q2 都有假设与测试计划」、以及计划在合作的五六个卖方平台各放一个容器，出自注 1 同一篇〔一手·受访者说法〕。</p>
+<p><strong>注 7</strong> 「私有市场靠容器化做效果、公开交易所留给品牌」这个走向 Beck 同意，以及他说的「重新定义公开交易所怎么买」「不会空掉只是没那么重要、总有一两个客户想照旧」，出自注 1 同一篇〔一手·受访者原话〕。</p>
+<p><strong>注 8</strong> 第三节「把筛从买方挪到卖方」的复述、第十节三件要看的、边界里「只有一方口径」的判断，均为本文的整理与提问〔二手·本文判断〕。</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>
