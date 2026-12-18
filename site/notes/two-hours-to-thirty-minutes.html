@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电通把 YouTube 投放搭建从两小时压到半小时</title>
+<meta name="description" content="投一次 YouTube 广告，过去要先填一张结构性数据表——一个巨大的 Excel，干了十几年的买方都恨它。电通的英国团队与谷歌合作，用预置好的客户筛选加一条通往投放平台的接口，把搭建时间从两小时压到三十分钟。省下来的时间不是拿去休息，是拿去做判断：跨渠道怎么排、库存值多少钱。所谓「代理式购买」，第一步不是让机器替人决定，是先把它的人从表格里捞出来，再谈把管道接上。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/two-hours-to-thirty-minutes">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="电通把 YouTube 投放搭建从两小时压到半小时">
+<meta property="og:url" content="https://xuyuanlab.com/notes/two-hours-to-thirty-minutes">
+<meta property="og:description" content="投一次 YouTube 广告，过去要先填一张结构性数据表——一个巨大的 Excel，干了十几年的买方都恨它。电通的英国团队与谷歌合作，用预置好的客户筛选加一条通往投放平台的接口，把搭建时间从两小时压到三十分钟。省下来的时间不是拿去休息，是拿去做判断：跨渠道怎么排、库存值多少钱。所谓「代理式购买」，第一步不是让机器替人决定，是先把它的人从表格里捞出来，再谈把管道接上。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="电通把 YouTube 投放搭建从两小时压到半小时">
+<meta name="twitter:description" content="投一次 YouTube 广告，过去要先填一张结构性数据表——一个巨大的 Excel，干了十几年的买方都恨它。电通的英国团队与谷歌合作，用预置好的客户筛选加一条通往投放平台的接口，把搭建时间从两小时压到三十分钟。省下来的时间不是拿去休息，是拿去做判断：跨渠道怎么排、库存值多少钱。所谓「代理式购买」，第一步不是让机器替人决定，是先把它的人从表格里捞出来，再谈把管道接上。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/two-hours-to-thirty-minutes#article",
+      "headline": "电通把 YouTube 投放搭建从两小时压到半小时",
+      "description": "投一次 YouTube 广告，过去要先填一张结构性数据表——一个巨大的 Excel，干了十几年的买方都恨它。电通的英国团队与谷歌合作，用预置好的客户筛选加一条通往投放平台的接口，把搭建时间从两小时压到三十分钟。省下来的时间不是拿去休息，是拿去做判断：跨渠道怎么排、库存值多少钱。所谓「代理式购买」，第一步不是让机器替人决定，是先把它的人从表格里捞出来，再谈把管道接上。",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/two-hours-to-thirty-minutes",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/two-hours-to-thirty-minutes#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "投一次 YouTube 广告，过去要先填一张结构性数据表——一个巨大的 Excel，干了十几年的买方都恨它。电通的英国团队与谷歌合作，用预置好的客户筛选加一条通往投放平台的接口，把搭建时间从两小时压到三十分钟。省下来的时间不是拿去休息，是拿去做判断：跨渠道怎么排、库存值多少钱。所谓「代理式购买」，第一步不是让机器替人决定，是先把它的人从表格里捞出来，再谈把管道接上。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>电通把 YouTube 投放搭建从两小时压到半小时</h1>
+  <p class="date">2026-12-18 · 行业观察 · 营销</p>
+
+<div class="lead"><p>投一次 YouTube 广告，过去要先填一张结构性数据表——一个巨大的 Excel，干了十几年的买方都恨它。电通的英国团队与谷歌合作，用预置好的客户筛选加一条通往投放平台的接口，把搭建时间从两小时压到三十分钟。省下来的时间不是拿去休息，是拿去做判断：跨渠道怎么排、库存值多少钱。所谓「代理式购买」，第一步不是让机器替人决定，是先把它的人从表格里捞出来，再谈把管道接上。</p></div>
+<p class="src">行业观察 · 营销 ｜ 20261218</p>
+
+<hr>
+<h2>一 · 先说这是件什么活</h2>
+<p>在 YouTube 上投一次广告，前面有一堆手工活。</p>
+<p>要先填一张「结构性数据表」——一个很大的 Excel，里面是这条广告在平台上跑起来需要的全部信息。</p>
+<p>电通英国与爱尔兰的总可寻址业务董事总经理 John Thankamony 的说法很直白：这十几年跑过 YouTube 的人，「人人都恨它」。</p>
+<h2>二 · 他们改了什么</h2>
+<p>电通的英国媒体团队找了谷歌的 G Tech 团队，做项目叫 Video Maximiser：把投放搭建自动化。</p>
+<p>两件事：一是预置好的客户筛选器，省掉人工准备；二是打通谷歌购买门户 DV360 的接口，让投放可以自动上传。</p>
+<p>按电通发言人的数：一条 YouTube 广告的搭建，从两小时压到三十分钟。</p>
+<h2>三 · 省下来的人时去哪儿了</h2>
+<p>不是拿去休息，是拿去做判断。</p>
+<p>腾出来的时间，团队用在一个自家指标上：Total Video Index（TVI），衡量不同环境里视频库存值多少钱，可按客户情况定制。</p>
+<p>他们还开始给每个客户配「video leads」，把电视线性、社交、线上视频的投放一起规划。</p>
+<h2>四 · 为什么说这是「代理式购买」的地基</h2>
+<p>Thankamony 的话很实：有了到 DV360 的基础连接，「才能把自动化和代理能力建进去」。</p>
+<p>后面还有步子：这套工具将来会和电通的 Dentsu.Connect（公司自己的 AI 与数据主干）一起，把各类视频购买的搭建都自动化。</p>
+<p>他描述的流程是：TVI 做规划、连接起来、建受众、然后直接激活。</p>
+<h2>五 · 他自己也说了难处在哪</h2>
+<p>他说 AI 的前沿推进「疯得离谱」，但代理商必须现实。</p>
+<p>现实是什么？内部系统是弗兰肯斯坦式的：一头是最新的平台接口，另一头是 Excel 表格，中间靠人缝。</p>
+<p>所以这一轮的活，多半不是算法题，是把管道接上。</p>
+<h2>六 · 盘子有多大</h2>
+<p>YouTube 今年上半年的广告收入接近两百一十亿美元。</p>
+<p>WARC 的预测是：明年整体线上视频广告投入要涨百分之七点六。</p>
+<h2>七 · 同一批人都在往这儿走</h2>
+<p>独立代理商 Butler/Till 预计，明年最多五分之一的客户媒体预算会以代理的方式花出去。</p>
+<p>WPP 的首席技术官上个月的说法是：代理式购买现在是个商业问题，不是技术问题。</p>
+<h2>八 · 三件要看的</h2>
+<p>一是三十分钟这个数，能不能在别的市场、别的客户上复现。</p>
+<p>二是像 TVI 这种自家评分，会不会变成「怎么比价」的新战场——比的不是价，是谁的尺子被采用。</p>
+<p>三是接口通了之后，代理手里那一步「审批」在谁那儿：客户留不留最后那个按钮。</p>
+<h2>边界</h2>
+<p>这篇写的是电通一方在公开采访里的说法与一个内部项目，没有采访谷歌，也没有看到这个工具的实测数据。</p>
+<p>「两小时压到三十分钟」是电通发言人的口径，没给样本量与测试细节。</p>
+<p>「代理式购买的第一步不是让机器替人决定，是先把人和表格分开」这句话是本文的判断，材料里没有这一层。</p>
+<h2>注</h2>
+<p><strong>注 1</strong> Video Maximiser 项目（电通英国媒体部门与谷歌 G Tech 团队合作，把 YouTube 投放搭建自动化）、此前买方用「结构性数据表」（一个很大的 Excel）手工设置、Thankamony「人人都恨它」的原话，出自 Digiday 2026-12-17 Sam Bradley 那篇报道〔一手·媒体采访〕。</p>
+<p><strong>注 2</strong> 预置客户筛选器与打通 DV360 接口实现自动上传、「从两小时压到三十分钟」、以及该数字出自电通发言人，出自注 1 同一篇〔一手·报道引公司口径〕。</p>
+<p><strong>注 3</strong> 腾出时间用于 Total Video Index（TVI，衡量跨环境视频库存价值、可按客户定制）、为客户配「video leads」并把电视线性与社交、线上视频一起规划，出自注 1 同一篇〔一手·报道〕。</p>
+<p><strong>注 4</strong> 「有了到 DV360 的基础连接才能把自动化与代理能力建进去」、以及「TVI 做规划、连接、建受众、直接激活」的流程描述，出自注 1 同一篇〔一手·受访者原话〕。</p>
+<p><strong>注 5</strong> 「AI 的前沿推进疯得离谱，但代理商必须现实」与内部系统「弗兰肯斯坦式」（最新平台接口与 Excel 并用）的说法，出自注 1 同一篇〔一手·受访者原话〕。</p>
+<p><strong>注 6</strong> YouTube 今年上半年广告收入接近 210 亿美元、WARC 预测明年整体线上视频广告投入增长 7.6%，出自注 1 同一篇〔二手·报道引公开数据与机构预测〕。</p>
+<p><strong>注 7</strong> Butler/Till 预计明年最多五分之一客户媒体预算以代理方式执行、WPP 首席技术官「代理式购买已是商业问题而非技术问题」的说法，出自注 1 同一篇〔一手·报道引受访者〕。</p>
+<p><strong>注 8</strong> 第八节三件要看的、以及边界里「第一步不是让机器替人决定」那句，是本文的判断与提问，材料中没有这一层〔二手·本文判断〕。</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>
