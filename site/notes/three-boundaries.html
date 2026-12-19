@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一位本地报主编，把 AI 的边界写成三条</title>
+<meta name="description" content="孟菲斯那家非营利本地报的主编写了一篇评论：他们用 AI，但不用在三件事上——不生成内容、不建立与受访者的关系、不创造读者的信任。他用的地方是数据表、公共记录、数据集与内部摘要。他给了个刺人的类比：拿 AI 写稿替代记者，跟当年出版方拥抱低质量程序化广告是同一个决定；那一次把那么多新闻站点诅咒了几十年。他也交底：已经有不少出版方走上了替代记者这一步。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/three-boundaries">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="一位本地报主编，把 AI 的边界写成三条">
+<meta property="og:url" content="https://xuyuanlab.com/notes/three-boundaries">
+<meta property="og:description" content="孟菲斯那家非营利本地报的主编写了一篇评论：他们用 AI，但不用在三件事上——不生成内容、不建立与受访者的关系、不创造读者的信任。他用的地方是数据表、公共记录、数据集与内部摘要。他给了个刺人的类比：拿 AI 写稿替代记者，跟当年出版方拥抱低质量程序化广告是同一个决定；那一次把那么多新闻站点诅咒了几十年。他也交底：已经有不少出版方走上了替代记者这一步。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="一位本地报主编，把 AI 的边界写成三条">
+<meta name="twitter:description" content="孟菲斯那家非营利本地报的主编写了一篇评论：他们用 AI，但不用在三件事上——不生成内容、不建立与受访者的关系、不创造读者的信任。他用的地方是数据表、公共记录、数据集与内部摘要。他给了个刺人的类比：拿 AI 写稿替代记者，跟当年出版方拥抱低质量程序化广告是同一个决定；那一次把那么多新闻站点诅咒了几十年。他也交底：已经有不少出版方走上了替代记者这一步。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/three-boundaries#article",
+      "headline": "一位本地报主编，把 AI 的边界写成三条",
+      "description": "孟菲斯那家非营利本地报的主编写了一篇评论：他们用 AI，但不用在三件事上——不生成内容、不建立与受访者的关系、不创造读者的信任。他用的地方是数据表、公共记录、数据集与内部摘要。他给了个刺人的类比：拿 AI 写稿替代记者，跟当年出版方拥抱低质量程序化广告是同一个决定；那一次把那么多新闻站点诅咒了几十年。他也交底：已经有不少出版方走上了替代记者这一步。",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/three-boundaries",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/three-boundaries#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "孟菲斯那家非营利本地报的主编写了一篇评论：他们用 AI，但不用在三件事上——不生成内容、不建立与受访者的关系、不创造读者的信任。他用的地方是数据表、公共记录、数据集与内部摘要。他给了个刺人的类比：拿 AI 写稿替代记者，跟当年出版方拥抱低质量程序化广告是同一个决定；那一次把那么多新闻站点诅咒了几十年。他也交底：已经有不少出版方走上了替代记者这一步。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>一位本地报主编，把 AI 的边界写成三条</h1>
+  <p class="date">2026-12-19 · 行业观察 · 营销</p>
+
+<div class="lead"><p>孟菲斯那家非营利本地报的主编写了一篇评论：他们用 AI，但不用在三件事上——不生成内容、不建立与受访者的关系、不创造读者的信任。他用的地方是数据表、公共记录、数据集与内部摘要。他给了个刺人的类比：拿 AI 写稿替代记者，跟当年出版方拥抱低质量程序化广告是同一个决定；那一次把那么多新闻站点诅咒了几十年。他也交底：已经有不少出版方走上了替代记者这一步。</p></div>
+<p class="src">行业观察 · 营销 ｜ 20261219</p>
+
+<hr>
+<h2>一 · 这篇文章是谁写的</h2>
+<p>作者 Eric Barnes，田纳西州孟菲斯那家非营利本地报 The Daily Memphian 的资深编辑。</p>
+<p>他不反对 AI：这一年 AI 进展得又快又让人不安，他也仍然没找到理由，说 AI 会把高质量的本地新闻变好。</p>
+<h2>二 · 他划的三条边界</h2>
+<p>他们社在用 AI，但不把 AI 用在这三件事上：不生成内容；不建立与受访者和采访对象的关系；不替他们创造读者的信任与忠诚。</p>
+<p>他的原话大意是：我看不出这三条会变。</p>
+<h2>三 · 那它用在哪</h2>
+<p>用在数据、报表与搜索上：数据分析；分析公共记录；深挖数据集（自家的与别家的）；以及只给内部看的内容摘要。</p>
+<p>他的说法是，这不过是拿 AI 给报刊用了很久的那些工具加速。</p>
+<h2>四 · 他最刺人的那个类比</h2>
+<p>他说，AI 生成的内容让他想起出版方当年拥抱低质量程序化广告的那个决定。</p>
+<blockquote><p>那一次，把那么多新闻站点诅咒了几十年。</p></blockquote>
+<p>那一次的病根是什么：出版方把编辑内容改造成一种商品，拿去喂广告那头怪物。</p>
+<h2>五 · 他指着网站的哪些地方</h2>
+<p>弹窗；内容被埋；会动态撑开的广告；无限滚动。</p>
+<p>他说得很直：这些不是任何真正重视读者的人会选的做法。</p>
+<h2>六 · 他也没把事情说成黑白</h2>
+<p>他明确说自己支持那些能把账付掉的取舍。</p>
+<p>过去十几年，非营利本地新闻创业潮一波波起，很多机构连「怎么付账单」都不太考虑，只想着拿到某个基金会或某个富人的启动钱。</p>
+<p>这一层批评，他是对着自己这一边说的。</p>
+<h2>七 · 替换记者的三个问题</h2>
+<p>他给了三条逐项要问的：质量会不会更好、对社区的影响力会不会更大、财务上会不会更可持续。</p>
+<p>他的答案都是不会。</p>
+<p>同一句里他也交了个底：已经有不少出版方走上了替代记者这一步，而且数量令人不安。</p>
+<h2>八 · 这篇文章能被核的地方</h2>
+<p>这些都能查：内容上有没有 AI 生成的痕迹与署名；有没有新设「用机器替记者」的岗位；订阅与会员数有没有随之下滑。</p>
+<p>他把话说到能被检验的份上，这在一个只讲立场的题目里不常见。</p>
+<h2>九 · 所以要关注什么</h2>
+<p>一看他的三条边界会不会被同行照抄；二看有没有人拿「只有说了没用」来反驳他——比如 AI 生成的稿子在哪些题材上真做到了他做不到的覆盖。</p>
+<p>三看那些已经替换记者的出版方，一年之后有没有真的报出质量或收入上的改善。</p>
+<h2>边界</h2>
+<p>这篇写的是 The Daily Memphian 一位编辑的署名评论，不是研究、也不是第三方调查；他讲的是自己报社的做法，不替全行业举证。</p>
+<p>「三条边界」是本文为了让读者一眼看清，把他散在文中的限制归成三条；他原文并没有编号。</p>
+<p>文里没有引任何第三方数据，也没有对照样本；⛔ 不要把这篇当行业现状的证据。</p>
+<h2>注</h2>
+<p><strong>注 1</strong> The Daily Memphian 的 editor-at-large Eric Barnes 那篇评论（对 AI 影响高质量本地新闻的怀疑、他们社用 AI 的边界：不生成内容、不建立与受访者关系、不创造读者信任与忠诚；AI 用在数据分析、公共记录、数据集与内部摘要），出自 Nieman Lab 2026-12-18 该篇〔一手·署名评论原文〕。</p>
+<p><strong>注 2</strong> 「AI 生成内容让他想起出版方当年拥抱低质量程序化广告的决定」「那一次把那么多新闻站点诅咒了几十年」「把编辑内容改造成商品去喂广告那头怪物」，出自注 1 同一篇〔一手·作者原话〕。</p>
+<p><strong>注 3</strong> 他点名的网站病状（弹窗、内容被埋、会动态撑开的广告、无限滚动）与「这些不是任何真正重视读者的人会选的做法」，出自注 1 同一篇〔一手·作者原话〕。</p>
+<p><strong>注 4</strong> 他支持付账单的取舍、以及非营利本地新闻创业潮里「付账单」常不被考虑的那段，出自注 1 同一篇〔一手·作者原话〕。</p>
+<p><strong>注 5</strong> 「替代记者的三个问题」（质量、影响力、财务可持续）与「已有很多出版方走了这一步」的说法，出自注 1 同一篇〔一手·作者原话〕。</p>
+<p><strong>注 6</strong> 第八节「能被核的地方」与第九节三件要看的，为本文的补充与提问；文中「三条边界」的分条方式也是本文整理〔二手·本文整理与判断〕。</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>
