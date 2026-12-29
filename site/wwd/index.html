@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's Worth Doing — page mockup v1</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+  :root{
+    --paper:#FBFAF7; --ink:#14140F; --muted:#6B6B63; --line:#E4E1D9;
+    --accent:#1B5E4A; --box:#F3F1EA;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:#EDEAE3;color:var(--ink);
+    font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;}
+  .screen{max-width:980px;margin:28px auto;background:var(--paper);
+    box-shadow:0 1px 0 rgba(0,0,0,.06),0 12px 40px rgba(0,0,0,.08);border-radius:2px;overflow:hidden}
+  .tag{font:600 12px/1 -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+    background:#14140F;color:#FBFAF7;padding:9px 14px;display:inline-block;margin:0 0 -1px 0}
+  .tagbar{background:#14140F;padding:10px 22px;color:#FBFAF7;font:600 12px/1 -apple-system,sans-serif;
+    letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px}
+  .tagbar span{opacity:.65;font-weight:400;letter-spacing:.04em;text-transform:none}
+  .wrap{padding:0 44px 44px}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em;margin:0}
+  h1{font-size:44px;line-height:1.12}
+  h2{font-size:26px;line-height:1.2}
+  h3{font-size:22px;line-height:1.25}
+  p{margin:0 0 14px}
+  a{color:var(--accent)}
+  .muted{color:var(--muted)}
+  .small{font-size:13px;line-height:1.5}
+  .tiny{font-size:12px;line-height:1.45;color:var(--muted)}
+
+  /* nav */
+  header.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;
+    padding:20px 44px;border-bottom:1px solid var(--line)}
+  .brand{font-family:Georgia,serif;font-size:19px;font-weight:700;letter-spacing:-.01em}
+  nav a{color:var(--ink);text-decoration:none;font-size:14px;margin-left:20px;opacity:.72}
+  nav a:hover{opacity:1}
+  .btn{display:inline-block;background:var(--ink);color:#FBFAF7;border:0;border-radius:2px;
+    padding:12px 20px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+  .btn.accent{background:var(--accent)}
+
+  /* hero */
+  .hero{padding:56px 0 34px;border-bottom:1px solid var(--line)}
+  .hero h1{margin-bottom:16px}
+  .lede{font-size:19px;line-height:1.5;max-width:640px}
+  .subscribe{display:flex;gap:10px;margin:30px 0 8px;max-width:520px}
+  .subscribe input{flex:1;padding:13px 14px;border:1px solid #CFCBBF;background:#fff;font-size:15px;border-radius:2px}
+  .subscribe input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+
+  /* supplier entry */
+  .mapbox{margin:34px 0 0;padding:26px 28px;background:var(--box);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap}
+  .mapbox strong{font-family:Georgia,serif;font-size:20px}
+
+  /* card */
+  article.card{padding:38px 0;border-bottom:1px solid var(--line)}
+  .kicker{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .where{font:700 11px/1 -apple-system,sans-serif;letter-spacing:.1em;text-transform:uppercase;
+    border:1px solid var(--ink);padding:6px 9px;border-radius:2px}
+  .where.b{background:var(--accent);color:#FBFAF7;border-color:var(--accent)}
+  .meta{margin:14px 0 0;font-size:13px;color:var(--muted)}
+  .two-toos{margin:18px 0;padding:2px 0 2px 18px;border-left:3px solid var(--accent);
+    font-size:18px;line-height:1.45}
+  .twist{margin:18px 0;font-size:18px;line-height:1.5;background:#fff;border:1px solid var(--line);
+    padding:16px 18px}
+  .twist b{font-family:Georgia,serif}
+  .maths{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+  .maths th,.maths td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  .maths th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  .maths td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .src{color:var(--muted);font-size:12px}
+  .who{margin:18px 0;padding:16px 18px;border:1px dashed #B9B4A5;background:#fff;font-size:16px}
+  .who b{font-family:Georgia,serif}
+  .exit{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}
+  .save{font-size:13px;color:var(--muted);text-decoration:underline;cursor:pointer}
+
+  /* suppliers table */
+  table.supp{width:100%;border-collapse:collapse;font-size:14px;margin-top:18px}
+  table.supp th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+    border-bottom:2px solid var(--ink);padding:10px 10px}
+  table.supp td{border-bottom:1px solid var(--line);padding:12px 10px;vertical-align:top}
+
+  /* footer */
+  footer.site{padding:30px 44px 40px;border-top:1px solid var(--line);display:grid;
+    grid-template-columns:repeat(4,1fr);gap:22px;font-size:13px;line-height:1.5}
+  footer.site h4{margin:0 0 6px;font:600 11px/1 -apple-system,sans-serif;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted)}
+  .note{margin:0;background:#fff7e0;border-top:1px solid #E8D9A8;border-bottom:1px solid #E8D9A8;
+    padding:14px 44px;font-size:13px;line-height:1.55;color:#5A4A18}
+  .rule{height:1px;background:var(--line);margin:26px 0}
+  @media (max-width:720px){
+    .wrap{padding:0 22px 30px} header.nav,footer.site{padding-left:22px;padding-right:22px}
+    .note,.tagbar{padding-left:22px;padding-right:22px}
+    h1{font-size:32px} .lede{font-size:17px}
+    footer.site{grid-template-columns:1fr 1fr}
+    nav{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="screen" style="background:#14140F;color:#FBFAF7">
+  <div class="wrap" style="padding:26px 44px">
+    <p style="margin:0 0 6px;font:600 11px/1 -apple-system,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.6">Page mockup · v1 · 2026-12-29</p>
+    <p style="margin:0 0 10px;font-family:Georgia,serif;font-size:24px;line-height:1.3">What’s Worth Doing — 三屏设计模拟稿</p>
+    <p style="margin:0;font-size:14px;line-height:1.6;opacity:.82">首页 · 一张机会卡 · 供应商库。<br>
+    Every figure marked <b>※</b> is a placeholder and must be verified before publication — 标 ※ 的数字是占位，发布前逐条核实。<br>
+    ⛔ Nothing on this site is a promise of income. 这里不承诺任何收益。</p>
+  </div>
+</div>
+
+<!-- ══════════════ 01 首页 ══════════════ -->
+<div class="screen">
+  <div class="tagbar">01 &nbsp;·&nbsp; Home <span>whatsworthdoing.com &nbsp;·&nbsp; mockup v1 &nbsp;·&nbsp; figures marked ※ are placeholders</span></div>
+
+  <header class="nav">
+    <div class="brand">What’s Worth Doing</div>
+    <nav>
+      <a href="#opportunities">Opportunities</a>
+      <a href="#suppliers">Suppliers</a>
+      <a href="#about">About</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="#subscribe">Subscribe</a>
+    </nav>
+  </header>
+
+  <div class="wrap">
+    <section class="hero">
+      <h1>What’s Worth Doing?</h1>
+      <p class="lede">Small businesses you could run from a garage — <b>what they cost, what they take,
+      and who they suit</b>. Every number shows where it came from.</p>
+
+      <form class="subscribe" id="subscribe" onsubmit="return false">
+        <input type="email" placeholder="your email" aria-label="your email">
+        <button class="btn accent">Subscribe</button>
+      </form>
+      <p class="tiny">Two or three a week. Never a filler piece. Unsubscribe anytime.</p>
+    </section>
+
+    <section class="mapbox" id="suppliers">
+      <div>
+        <strong>The supplier map</strong>
+        <p class="small muted" style="margin:8px 0 6px">Who supplies what, at what minimum order, and where.
+        Searchable, citable, kept current.</p>
+      </div>
+      <a class="btn ghost" href="/suppliers">Open the supplier map</a>
+    </section>
+
+    <section id="opportunities">
+      <!-- ── 卡 1 ── -->
+      <article class="card">
+        <div class="kicker">
+          <span class="where">You’re the one who sells</span>
+          <span class="tiny">Updated 29 Dec 2026</span>
+        </div>
+        <h3>One garage, one machine, T-shirts for the people on your street</h3>
+
+        <p>She prints on Saturdays. The machine sits beside the car; the orders come from
+        neighbours who want a shirt for a birthday, a team, a shop opening. One shirt is
+        worth printing — she doesn’t need a hundred.</p>
+
+        <p class="two-toos">Too far to source it. Too expensive to do it in small numbers.</p>
+
+        <p class="twist"><b>The twist: one piece is the minimum.</b> A single shirt is a real order —
+        no screen, no setup fee, no waiting for a batch. That is what makes a birthday a customer.</p>
+
+        <table class="maths">
+          <tr><th>What it costs</th><th>What it takes</th><th>What a job pays</th></tr>
+          <tr>
+            <td class="n">Machine <span class="src">※ sample, to be verified</span></td>
+            <td class="n">Floor space <span class="src">※ sample</span></td>
+            <td class="n">Per shirt <span class="src">※ sample</span></td>
+          </tr>
+          <tr>
+            <td class="small muted">We only publish a figure with a source and a date. If we can’t source it,
+            we say “not published”.</td>
+            <td class="small muted">Time per piece, including the print and the heat press.</td>
+            <td class="small muted">Only the arithmetic — the answer is yours to work out.</td>
+          </tr>
+        </table>
+
+        <div class="who"><b>You could do this if…</b> you have a spare room or a garage, and you already know
+        30 people who buy things you make. No design training needed — the customer brings the picture.</div>
+
+        <div class="exit">
+          <a class="btn" href="/garage-print-shop?src=card&amp;utm_campaign=wwd-001">See what it takes →</a>
+          <span class="save">Save this card</span>
+        </div>
+      </article>
+
+      <!-- ── 卡 2 ── -->
+      <article class="card">
+        <div class="kicker">
+          <span class="where b">You serve the people who sell</span>
+          <span class="tiny">Updated 27 Dec 2026</span>
+        </div>
+        <h3>Be the supplier behind a small creator, not another seller in front of them</h3>
+
+        <p>A woman with 8,000 followers wants to sell her own design but can’t hold stock in her flat.
+        She needs someone who can ship fifty pieces and not laugh at fifty.</p>
+
+        <p class="two-toos">Too small for a factory. Too much work to do alone.</p>
+
+        <p class="twist"><b>The twist: sell to the person selling.</b> One creator is a small order.
+        Ten creators is a business — and none of them are your competitors.</p>
+
+        <table class="maths">
+          <tr><th>What it costs</th><th>What it takes</th><th>What a job pays</th></tr>
+          <tr>
+            <td class="n">Per-piece cost <span class="src">※ sample</span></td>
+            <td class="n">Turnaround <span class="src">※ sample</span></td>
+            <td class="n">Margin on 50 <span class="src">※ sample</span></td>
+          </tr>
+        </table>
+
+        <div class="who"><b>You could do this if…</b> you can reply to a message the same day and ship a
+        parcel without a fuss. The advantage is fast and small — not cheap and big.</div>
+
+        <div class="exit">
+          <a class="btn" href="/suppliers?src=card&amp;utm_campaign=wwd-002">Find who supplies it →</a>
+          <span class="save">Save this card</span>
+        </div>
+      </article>
+
+      <!-- ── 卡 3 ── -->
+      <article class="card">
+        <div class="kicker">
+          <span class="where">You sell the tools</span>
+          <span class="tiny">Updated 22 Dec 2026</span>
+        </div>
+        <h3>A role-play town that only sells to shop owners</h3>
+
+        <p>Parents pay to bring children here. But the customer we write about is the person who
+        owns the unit — because they are the one buying the build.</p>
+
+        <p class="two-toos">Too big to build alone. Too dull to compete on price.</p>
+
+        <p class="twist"><b>The twist: keep changing the town.</b> The set is rebuilt every season,
+        so a return visit is a new visit.</p>
+
+        <table class="maths">
+          <tr><th>What it costs</th><th>What it takes</th><th>What a job pays</th></tr>
+          <tr><td class="n">Fit-out <span class="src">※ sample</span></td>
+              <td class="n">Space <span class="src">※ sample</span></td>
+              <td class="n">Per visit <span class="src">※ sample</span></td></tr>
+        </table>
+
+        <div class="who"><b>You could do this if…</b> you already run a shop with unused hours and
+        you’d rather add a room than add a product.</div>
+
+        <div class="exit">
+          <a class="btn ghost" href="/opportunities/role-play-town?src=card&amp;utm_campaign=wwd-003">Read the card →</a>
+          <span class="save">Save this card</span>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <footer class="site" id="about">
+    <div>
+      <h4>Who writes this</h4>
+      What’s Worth Doing is a small team in China. We look at small businesses that don’t need
+      a factory, a licence or a fortune to start.
+    </div>
+    <div>
+      <h4>Who it’s for</h4>
+      Someone who wants to earn from something they can run themselves — a garage, a spare room,
+      a corner of a shop they already have.
+    </div>
+    <div>
+      <h4>What it answers</h4>
+      Whether a small business is worth doing — what it costs, what it takes, and who it suits.
+    </div>
+    <div>
+      <h4>When it’s updated</h4>
+      Two or three times a week. Every figure carries the date it was checked.
+    </div>
+  </footer>
+  <p class="note"><b>Nothing here is a promise of income.</b> We publish what things cost and how the
+  arithmetic works; we don’t tell you what you will earn. Figures marked “sample” must be verified
+  before publication.</p>
+</div>
+
+<!-- ══════════════ 02 机会卡 ══════════════ -->
+<div class="screen">
+  <div class="tagbar">02 &nbsp;·&nbsp; One opportunity card <span>one card = one article &nbsp;·&nbsp; seven parts</span></div>
+  <div class="wrap" style="padding-top:34px">
+    <p class="tiny" style="letter-spacing:.06em">OPPORTUNITIES / CARD 001 · UPDATED 29 DEC 2026</p>
+    <h2 style="margin:10px 0 8px">One garage, one machine, T-shirts for the people on your street</h2>
+    <p class="small muted" style="margin-bottom:26px">A one-machine T-shirt shop, run by one person,
+    selling to neighbours who need <b>one</b> shirt — not a hundred.</p>
+
+    <table class="maths">
+      <tr><th style="width:210px">1 · The picture</th>
+          <td>She prints on Saturdays, in the garage, beside the car. The orders come from people she
+          already knows.</td></tr>
+      <tr><th>2 · Why not elsewhere</th>
+          <td><b>Too far to source it. Too expensive to do it in small numbers.</b></td></tr>
+      <tr><th>3 · The twist</th>
+          <td><b>One piece is the minimum.</b> A single shirt is a real order.</td></tr>
+      <tr><th>4 · The arithmetic</th>
+          <td>Equipment ¥＿＿ <span class="src">(source, date)</span> · ink per shirt ¥＿＿
+          <span class="src">(source, date)</span> · price per shirt ¥＿＿ <span class="src">(your number)</span>
+          <br><span class="tiny">We give the arithmetic, not the answer.</span></td></tr>
+      <tr><th>5 · You could do this if…</th>
+          <td>you have a spare room or a garage and already know 30 people who buy things you make.</td></tr>
+      <tr><th>6 · Where you stand</th>
+          <td><span class="where">A · You sell it yourself</span> &nbsp;
+              <span class="where b">B · You serve someone who sells</span> &nbsp;
+              <span class="where">C · You sell the tools</span></td></tr>
+      <tr><th>7 · The exit</th>
+          <td><a class="btn" href="/garage-print-shop?src=card&amp;utm_campaign=wwd-001">See what it takes →</a></td></tr>
+    </table>
+
+    <div class="rule"></div>
+    <h3 style="font-size:17px">Where these numbers came from</h3>
+    <p class="small muted">Every figure on this page lists its source and the date it was checked.
+    Where we couldn’t find a source, we wrote “not published” rather than estimate.</p>
+    <p class="small"><b>Not for you if…</b> you don’t want to handle customer messages yourself, or you
+    need this to pay a salary in the first month. We would rather you find that out here.</p>
+  </div>
+</div>
+
+<!-- ══════════════ 03 供应商库 ══════════════ -->
+<div class="screen">
+  <div class="tagbar">03 &nbsp;·&nbsp; The supplier map <span>a row only earns its place if a reader can act on it</span></div>
+  <div class="wrap" style="padding-top:34px">
+    <h2>The supplier map</h2>
+    <p class="lede" style="font-size:17px">Who supplies what, at what minimum order, and where.
+    Searchable, citable, kept current.</p>
+    <p class="small muted">A row only earns its place if a reader can act on it.
+    Every line carries the date it was checked.</p>
+
+    <table class="supp">
+      <tr><th>Category</th><th>What they supply</th><th>Minimum order</th><th>Price band</th>
+          <th>One piece?</th><th>Ships to</th><th>Checked</th></tr>
+      <tr>
+        <td>Garment printing</td><td>DTG machine, single station</td>
+        <td class="n">1 unit</td><td class="n">※ sample</td><td>—</td><td>EU, US</td><td class="tiny">2026-12</td>
+      </tr>
+      <tr>
+        <td>Blank shirts</td><td>Cotton tees, 8 colours</td>
+        <td class="n">50 pcs</td><td class="n">※ sample</td><td class="n">yes</td><td>EU</td><td class="tiny">2026-12</td>
+      </tr>
+      <tr>
+        <td>Accessories</td><td>Heat-press mats, spares</td>
+        <td class="n">10 pcs</td><td class="n">※ sample</td><td class="n">yes</td><td>Worldwide</td><td class="tiny">2026-12</td>
+      </tr>
+    </table>
+
+    <div class="mapbox" style="margin-top:26px">
+      <div><strong>Do you supply something on this list?</strong>
+      <p class="small muted" style="margin:8px 0 0">Send the row. We check it, date it, and put it on the map.</p></div>
+      <a class="btn ghost" href="/suppliers/add">Add a supplier</a>
+    </div>
+  </div>
+</div>
+
+<p class="tiny" style="text-align:center;padding:6px 20px 34px">
+Design mockup v1 &nbsp;·&nbsp; 2026-12-29 &nbsp;·&nbsp; 设计模拟稿第一版（首页 / 机会卡 / 供应商库）&nbsp;·&nbsp; 标 ※ 的数字是占位，上线前逐条核实
+</p>
+
+</body>
+</html>
