@@ -14,6 +14,7 @@
 - ⚠️ **数字全部标了 `※`**：标 ※ 的一律是占位，⛔ 发布前必须逐条核实。
 - 🚫 页面上写明：**不承诺任何收益**（只给成本与算式）。
 - ⚠️ **待撤**：主站正式上线（`whatsworthdoing.com`）时，删掉本目录。
+- ➕ **12-29 更新**：供应商地图屏底部改为 **Two ways to use this map**（① 读者 `Tell us what you need` ② 供应商 `Add a supplier`），并写明「只列核实过的、每行带核实日期、查不到写 not published」＋ 第一个填的品类＝garment printing。
 
 ---
 
