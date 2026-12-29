@@ -362,5 +362,31 @@ if __name__ == "__main__":
   </a>
 """ for r in rows)
         replace_region("watch/index.html", "LIST", wl)
+    # 🔴 2026-12-29 加：**watch 页要进 sitemap**。
+    #    起因：发完期 41 去核站，发现 sitemap 里的 /watch/ 只到 2026-12-06 ——
+    #    12-07 到 12-28 共 12 期页面 200、索引也在，sitemap 里一条都没有。
+    #    原因：`draft2note.py` 的 update_sitemap 只写 /notes/<slug>，watch 这边从来没写过。
+    #    ⛔ 幂等：已存在的 URL 不重复插。
+    def _补_sitemap():
+        p = ROOT / "site" / "sitemap.xml"
+        if not p.exists():
+            return 0
+        s = p.read_text(encoding="utf-8")
+        add = ""
+        for f in sorted(CONTENT.glob("*.md")):
+            if f.name.startswith("_") or f.name.lower() == "readme.md":
+                continue
+            u = f"https://xuyuanlab.com/watch/{f.stem}"
+            if u in s:
+                continue
+            add += f'  <url><loc>{u}</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>\n'
+        if add:
+            s = s.replace("</urlset>", add + "</urlset>")
+            p.write_text(s, encoding="utf-8")
+        return add.count("<url>")
+    n_add = _补_sitemap()
+    if n_add:
+        print(f"  ✅ site/sitemap.xml 补 {n_add} 条 watch 页")
+
     n_real = len([f for f in CONTENT.glob("*.md") if not f.name.startswith("_") and f.name.lower() != "readme.md"])
     print(f"\n共 {n_real} 期；列表上限 {LIMIT_INDEX}")
