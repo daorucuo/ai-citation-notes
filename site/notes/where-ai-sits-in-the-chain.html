@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 让写稿变容易，新闻室把它关在哪一环</title>
+<meta name="description" content="Poynter 同一周问了新闻室一个问题：AI 让写稿变容易，记者会失去什么。四家给了四种位置——一家只许它转录与翻公开文件、不许起草；一家让记者把笔记交给专职同事、由 AI 出草稿再改；纽约时报只在文章下游用它（简报摘要、图片替代文字、SEO 标题），还说那类标题是机器人在跟别的机器人说话；一家主张让 AI 只提问题、不给答案。真正的分界线不是用不用，而是 AI 站在写作链条的哪一环；离起草越近，被换掉的正是那点「困惑」。">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/where-ai-sits-in-the-chain">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 让写稿变容易，新闻室把它关在哪一环">
+<meta property="og:url" content="https://xuyuanlab.com/notes/where-ai-sits-in-the-chain">
+<meta property="og:description" content="Poynter 同一周问了新闻室一个问题：AI 让写稿变容易，记者会失去什么。四家给了四种位置——一家只许它转录与翻公开文件、不许起草；一家让记者把笔记交给专职同事、由 AI 出草稿再改；纽约时报只在文章下游用它（简报摘要、图片替代文字、SEO 标题），还说那类标题是机器人在跟别的机器人说话；一家主张让 AI 只提问题、不给答案。真正的分界线不是用不用，而是 AI 站在写作链条的哪一环；离起草越近，被换掉的正是那点「困惑」。">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 让写稿变容易，新闻室把它关在哪一环">
+<meta name="twitter:description" content="Poynter 同一周问了新闻室一个问题：AI 让写稿变容易，记者会失去什么。四家给了四种位置——一家只许它转录与翻公开文件、不许起草；一家让记者把笔记交给专职同事、由 AI 出草稿再改；纽约时报只在文章下游用它（简报摘要、图片替代文字、SEO 标题），还说那类标题是机器人在跟别的机器人说话；一家主张让 AI 只提问题、不给答案。真正的分界线不是用不用，而是 AI 站在写作链条的哪一环；离起草越近，被换掉的正是那点「困惑」。">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/where-ai-sits-in-the-chain#article",
+      "headline": "AI 让写稿变容易，新闻室把它关在哪一环",
+      "description": "Poynter 同一周问了新闻室一个问题：AI 让写稿变容易，记者会失去什么。四家给了四种位置——一家只许它转录与翻公开文件、不许起草；一家让记者把笔记交给专职同事、由 AI 出草稿再改；纽约时报只在文章下游用它（简报摘要、图片替代文字、SEO 标题），还说那类标题是机器人在跟别的机器人说话；一家主张让 AI 只提问题、不给答案。真正的分界线不是用不用，而是 AI 站在写作链条的哪一环；离起草越近，被换掉的正是那点「困惑」。",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/where-ai-sits-in-the-chain",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/where-ai-sits-in-the-chain#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Poynter 同一周问了新闻室一个问题：AI 让写稿变容易，记者会失去什么。四家给了四种位置——一家只许它转录与翻公开文件、不许起草；一家让记者把笔记交给专职同事、由 AI 出草稿再改；纽约时报只在文章下游用它（简报摘要、图片替代文字、SEO 标题），还说那类标题是机器人在跟别的机器人说话；一家主张让 AI 只提问题、不给答案。真正的分界线不是用不用，而是 AI 站在写作链条的哪一环；离起草越近，被换掉的正是那点「困惑」。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>AI 让写稿变容易，新闻室把它关在哪一环</h1>
+  <p class="date">2026-12-30 · 行业观察 · 媒体</p>
+
+<div class="lead"><p>Poynter 同一周问了新闻室一个问题：AI 让写稿变容易，记者会失去什么。四家给了四种位置——一家只许它转录与翻公开文件、不许起草；一家让记者把笔记交给专职同事、由 AI 出草稿再改；纽约时报只在文章下游用它（简报摘要、图片替代文字、SEO 标题），还说那类标题是机器人在跟别的机器人说话；一家主张让 AI 只提问题、不给答案。真正的分界线不是用不用，而是 AI 站在写作链条的哪一环；离起草越近，被换掉的正是那点「困惑」。</p></div>
+<p class="src">行业观察 · 媒体 ｜ 2026-12-30</p>
+
+<hr>
+<h2>一 · 先说这是怎么回事</h2>
+<p>12 月 29 日，Poynter 发了一篇署名文章，作者 Jon Greenberg，标题就是个问句：AI 说能让写作更轻松，记者会失去什么。</p>
+<p>文章采访了几家新闻室，问同一件事：AI 在你们的写作流程里，干到哪一步为止。</p>
+<p>答案有四种，彼此差得挺远。</p>
+<h2>二 · 四种位置</h2>
+<p>第一家在俄亥俄州哥伦布，WCMH-TV。它的规矩最保守：转录采访、翻检成堆公开文件，可以；起草原创新闻稿，不行。</p>
+<p>第二家在克利夫兰，Cleveland.com 与《老实人报》。做法是把跑线记者的笔记与材料交给一位专职同事，由那位同事用 AI 生成初稿，再由编辑与记者改。</p>
+<p>第三家是纽约时报。它的副编辑主任 Rubina Fillion 说，报社在「AI 写作与编辑」上一直刻意保守：AI 只出现在文章<strong>下游</strong>的物料里——给简报用的摘要条目、图片的替代文字、AI 生成的 SEO 标题。</p>
+<p>她的说法很直接：那些 SEO 标题「其实是机器人在跟别的机器人说话」。</p>
+<p>第四种不是新闻室，是新闻学院。纽约市立大学 Craig Newmark 新闻学院的 Jeremy Caplan 主张：让 AI 只提问、不给答案。</p>
+<h2>三 · 那条被忽略的分界线</h2>
+<p>四种做法摆在一起，最容易得出的结论是「有人敢用、有人不敢用」。</p>
+<p>但细看会发现，四家都没有拒绝 AI；它们争的是<strong>AI 站在这条链条的哪一环</strong>。</p>
+<p>从记者睁着眼睛看现场，到一篇能发的稿子，中间是好些步：找题、采访、理清要点、搭结构、落笔、改。</p>
+<p>越靠近「落笔」这一环，四家的分歧越大；越靠近「找资料」「转录」，分歧越小。</p>
+<h2>四 · 那句「我在困惑的时候最快乐」</h2>
+<p>文章开头引的不是记者，是麻省理工学院的数学教授 John Urschel。</p>
+<p>他最近第一次用 AI 解了一道题，但自己说感觉不太好：「我在困惑的时候最快乐。」</p>
+<p>他还说，不知道自己正处在什么状况里、瞎试、卡住、再换一个方向，最后才对这片地形有了一点模糊的理解。</p>
+<p>作者把这句话接到了记者身上：对着白纸的那一刻，从哪开始、核心是哪一点、用哪个词对——流程一模一样。</p>
+<p>他的判断是：AI 能把这整个流程短路掉——如果我们让它的话。</p>
+<h2>五 · 「省时间」这件事为什么挡不住</h2>
+<p>作者的理由不复杂：写得好这件事本来就要花时间，而 AI 许的愿就是替你省时间。</p>
+<p>只要这个理由在，加上当下的商业压力，AI 就会继续往写作流程里钻。</p>
+<p>他也承认另一头：在做报道这件事上，AI 已经是不可缺少的工具，越来越多新闻室靠它盯住地方与州政府的动作，把该让公众知道的变化找出来。</p>
+<h2>六 · 反过来说：这也可能是把旧流程改回来</h2>
+<p>有一层必须放正文里：把 AI 放到起草这一环，未必就是退化。</p>
+<p>克利夫兰那位编辑 Chris Quinn 的理由是：把初稿这一步交出去，跑线记者就能留在社区里，继续跑出新题。</p>
+<p>而且这在新闻史上有回声：几十年前，很多跑线记者一个字都不写，他们从法院、议事厅打电话回报社，把材料口述给改写组。</p>
+<p>照这个说法，AI 不是新东西，是把「改写组」又请回来了。</p>
+<p>还有一层更实在：达拉斯晨报的助理总编 Christopher Wynn 说，这类工具是有用的、甚至势在必行——只是想到记者怎么长成更好的写手，他就谨慎。</p>
+<p>⚠️ 但这条反证回答的与作者问的不是同一件事：它答的是「线索多不多」，作者问的是「写得好的那项能力还长不长」。</p>
+<h2>七 · 还有一层：守住写作是要花钱的</h2>
+<p>Fillion 自己承认，纽约时报的资源比多数新闻室多；她说那里不是新手练手的地方，是成熟记者待的地方。</p>
+<p>她说：「我们很幸运，手里有一些最好的记者，他们同时也是好写手。」——她认为这正是他们区别于别处的地方。</p>
+<p>换句话说，把 AI 关在「落笔」之外，是有条件的人才能做的选择。</p>
+<h2>八 · 一个目前没人能回答的问题</h2>
+<p>作者把两个问题放在一起：记者会不会更会找角度、跑现场，可他们在结构、细节、句子上会不会同步长进。</p>
+<p>他也补了第二个：如果记者没有成为好的写手与编辑，那么他们挖出的故事的那些「量与相关性」，能不能补上失去的杠杆。</p>
+<p>他的态度是：我不认为我们该假装知道答案。</p>
+<h2>九 · 怎么算它是不是一件事</h2>
+<p>判据两条，都能查。</p>
+<p>一看谁越过自己划的那条线。纽约时报那位副编辑主任划的是「文章下游」，若是哪天 AI 开始出现在标题与段落里而对外说法没改，这条线就作废。</p>
+<p>二看一年之内会不会出现一项量化研究：用 AI 起草的稿子，在结构、细节、句子三项上，与人写的差别到底是多少。</p>
+<h2>十 · 要关注什么</h2>
+<p>Cleveland 那套改写台接下来一年的稿子质量；Hearst 那套「只提问」的工具能不能推广；以及那家电视台的例外：用 AI 把电视脚本改成网页稿，改的人是不是还是编辑。</p>
+<p>⛔ 还有一句要放在这儿：这篇文章是评论稿加编辑访谈，不是量化研究；它没有样本、没有对照，各家的做法也都是受访时自己说的。</p>
+<h2>边界</h2>
+<p>这篇写的是 Poynter 一篇评论稿与几位编辑的访谈，不是调研；四家新闻室的做法是受访口径，没有第二处独立核实。</p>
+<p>「四种位置」是本文为了让读者看清，按四家做法归的类；原文并没有给它们编号。</p>
+<p>文中没有给出任何一个量化结果：没有稿子质量的对照，也没有用稿量的统计。⛔ 不要把这篇当行业现状的证据。</p>
+<p>纽约时报那套做法的参照性有限：那家报社的资源与人员结构，与多数新闻室不同，这一点原文也承认。</p>
+<h2>注</h2>
+<p><strong>注 1</strong> Poynter 文章与作者 Jon Greenberg、文章发在 2026-12-29，出自该篇〔一手·作者原文〕。</p>
+<p><strong>注 2</strong> WCMH-TV（俄亥俄州哥伦布）的做法：转录采访与翻检公开文件可以，起草原创新闻稿不行；例外是用 AI 把电视脚本改成网页稿、由人工编辑后发布，出自注 1 同一篇〔一手〕。</p>
+<p><strong>注 3</strong> Cleveland.com 与《老实人报》的做法：跑线记者把笔记与材料交专职同事，由 AI 生成初稿、编辑与记者再改；编辑 Chris Quinn 的说法是这能让跑线记者留在社区，出自注 1 同一篇〔一手〕。</p>
+<p><strong>注 4</strong> 纽约时报副编辑主任 Rubina Fillion 的说法：在意 AI 写作与编辑上刻意保守；AI 只出现在文章下游（简报摘要、图片替代文字、SEO 标题），且经编辑后发布；「机器人在跟别的机器人说话」是她的原话〔一手·受访原话〕。</p>
+<p><strong>注 5</strong> 纽约市立大学 Craig Newmark 新闻学院 Jeremy Caplan 的主张：用 AI 不打替换写手、不做代写，而是帮人看见自己文字里的弱点；限制成一组具体问题（动词够不够强、有没有跑偏的长句、引语够短、有没有说明为何重要）；原文还提到 Hearst 正在试验此类工具〔一手·受访原话〕。</p>
+<p><strong>注 6</strong> 麻省理工学院数学教授 John Urschel 的那段话（「我在困惑的时候最快乐」等），出自注 1 同一篇引《纽约时报》〔一手·经作者引用〕。</p>
+<p><strong>注 7</strong> 「AI 能把整个流程短路掉——如果我们让它的话」「写得好要花时间、AI 许的愿是省时间」「做报道上 AI 已不可缺少」等判断，出自注 1 同一篇〔一手·作者原话〕。</p>
+<p><strong>注 8</strong> 「几十年前跑线记者一个字都不写、打电话把材料给改写组」的历史回声，出自注 1 同一篇〔一手·作者说法〕。</p>
+<p><strong>注 9</strong> 达拉斯晨报助理总编 Christopher Wynn 的说法（有用也可能势在必行，但想到记者如何成为更好的写手就让人谨慎；「那是我们最看重、也最护着的东西」），出自注 1 同一篇〔一手·受访原话〕。</p>
+<p><strong>注 10</strong> 「目前没人能回答的问题」那两句（会不会同步长进、量与相关性能否补上失去的杠杆）与「我不认为我们该假装知道答案」，出自注 1 同一篇〔一手·作者原话〕。</p>
+<p><strong>注 11</strong> Digiday 2026-12-30 那篇年度回看（把 2026 年出版方与 AI 的关系按「时刻」列出），出自该篇，本文只作背景引用〔二手〕。</p>
+<p><strong>注 12</strong> 第一节「四种位置」、第三节对分界线的整理、第九节两条判据与第十节要关注的几件，为本文整理与提问〔二手·本文判断〕。</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>
