@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>推荐权在谁手里：购物第一问挪进 AI 对话框</title>
+<meta name="description" content="12 月 21 日，亚马逊第一次把自家购物助手 Alexa for Shopping 借给一家第三方 AI 助手 Instinct，用户可以在 iMessage 里问、拿亚马逊的商品推荐。半年前它还在封 Meta 的 Muse、给 Perplexity 发律师函、把 ChatGPT-User 和 Claude-User 写进 robots.txt。转弯的原因是杠杆松了：去年 8 月第九巡回法院撤销了它的初步禁令，认定「访问的是用户，AI">
+<meta name="author" content="联翩实验室">
+<link rel="canonical" href="https://xuyuanlab.com/notes/who-owns-the-recommendation">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="推荐权在谁手里：购物第一问挪进 AI 对话框">
+<meta property="og:url" content="https://xuyuanlab.com/notes/who-owns-the-recommendation">
+<meta property="og:description" content="12 月 21 日，亚马逊第一次把自家购物助手 Alexa for Shopping 借给一家第三方 AI 助手 Instinct，用户可以在 iMessage 里问、拿亚马逊的商品推荐。半年前它还在封 Meta 的 Muse、给 Perplexity 发律师函、把 ChatGPT-User 和 Claude-User 写进 robots.txt。转弯的原因是杠杆松了：去年 8 月第九巡回法院撤销了它的初步禁令，认定「访问的是用户，AI">
+<meta property="og:site_name" content="联翩实验室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xuyuanlab.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="推荐权在谁手里：购物第一问挪进 AI 对话框">
+<meta name="twitter:description" content="12 月 21 日，亚马逊第一次把自家购物助手 Alexa for Shopping 借给一家第三方 AI 助手 Instinct，用户可以在 iMessage 里问、拿亚马逊的商品推荐。半年前它还在封 Meta 的 Muse、给 Perplexity 发律师函、把 ChatGPT-User 和 Claude-User 写进 robots.txt。转弯的原因是杠杆松了：去年 8 月第九巡回法院撤销了它的初步禁令，认定「访问的是用户，AI">
+<meta name="twitter:image" content="https://xuyuanlab.com/og.png">
+<style>
+  :root{
+    --ink:#16233a;      /* 墨蓝 · 正文 */
+    --red:#8c1d18;      /* 暗红 · 唯一强调色，占比 <3% */
+    --paper:#fbfaf7;    /* 纸白 */
+    --faint:#8a8f98;    /* 次级文字 */
+    --rule:#e5e2dc;     /* 分隔线 */
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+    line-height:1.85;
+    font-size:17px;
+  }
+  main{max-width:640px;margin:0 auto;padding:12vh 28px 12vh}
+  .back{display:inline-block;color:var(--faint);font-size:14px;text-decoration:none;margin-bottom:40px}
+  .back:hover{color:var(--red)}
+  h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:0 0 10px;line-height:1.5}
+  .date{color:var(--faint);font-size:14px;margin:0 0 10px}
+  .src{color:var(--faint);font-size:13.5px;line-height:1.65;margin:0 0 44px}
+  h2{
+    font-size:15px;font-weight:600;letter-spacing:.12em;color:var(--faint);
+    margin:52px 0 18px;
+  }
+  h3{font-size:18px;font-weight:600;margin:34px 0 14px}
+  p{margin:0 0 18px}
+  .lead{border-left:2px solid var(--red);padding:2px 0 2px 18px;margin:0 0 20px}
+  .lead p{margin:0;font-size:18px}
+  ul,ol{padding-left:22px;margin:0 0 18px}
+  li{margin:0 0 8px}
+  table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{color:var(--faint);font-weight:600;font-size:14px;letter-spacing:.04em}
+  tr:last-child td{border-bottom:1px solid var(--rule)}
+  blockquote{margin:0 0 22px;padding:14px 18px;background:#f5f3ee;border-left:2px solid var(--red);font-size:16px}
+  blockquote p{margin:0 0 10px}blockquote p:last-child{margin:0}
+  code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:#f2f0eb;padding:1px 5px;border-radius:3px}
+  .note{background:#f5f3ee;border-left:2px solid var(--rule);padding:14px 18px;margin:0 0 20px;font-size:15.5px}
+  .note p{margin:0 0 10px}
+  .note p:last-child{margin:0}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  a:hover{border-bottom-color:var(--red);color:var(--red)}
+  strong{font-weight:600}
+  hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px}
+  footer p{margin:0 0 6px}
+  @media (max-width:600px){
+    main{padding:8vh 20px 8vh}
+    body{font-size:16px}
+    table{font-size:14.5px}
+    th,td{padding:8px 8px}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://xuyuanlab.com/notes/who-owns-the-recommendation#article",
+      "headline": "推荐权在谁手里：购物第一问挪进 AI 对话框",
+      "description": "12 月 21 日，亚马逊第一次把自家购物助手 Alexa for Shopping 借给一家第三方 AI 助手 Instinct，用户可以在 iMessage 里问、拿亚马逊的商品推荐。半年前它还在封 Meta 的 Muse、给 Perplexity 发律师函、把 ChatGPT-User 和 Claude-User 写进 robots.txt。转弯的原因是杠杆松了：去年 8 月第九巡回法院撤销了它的初步禁令，认定「访问的是用户，AI",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "inLanguage": "zh-CN",
+      "author": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "publisher": {
+        "@id": "https://xuyuanlab.com/#org"
+      },
+      "mainEntityOfPage": "https://xuyuanlab.com/notes/who-owns-the-recommendation",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://xuyuanlab.com/notes/who-owns-the-recommendation#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "这篇的一句话结论是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "12 月 21 日，亚马逊第一次把自家购物助手 Alexa for Shopping 借给一家第三方 AI 助手 Instinct，用户可以在 iMessage 里问、拿亚马逊的商品推荐。半年前它还在封 Meta 的 Muse、给 Perplexity 发律师函、把 ChatGPT-User 和 Claude-User 写进 robots.txt。转弯的原因是杠杆松了：去年 8 月第九巡回法院撤销了它的初步禁令，认定「访问的是用户，AI"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+
+  <a class="back" href="/">← 联翩实验室</a>
+
+  <h1>推荐权在谁手里：购物第一问挪进 AI 对话框</h1>
+  <p class="date">2027-01-01 · 行业观察 · 媒体</p>
+
+<div class="lead"><p>12 月 21 日，亚马逊第一次把自家购物助手 Alexa for Shopping 借给一家第三方 AI 助手 Instinct，用户可以在 iMessage 里问、拿亚马逊的商品推荐。半年前它还在封 Meta 的 Muse、给 Perplexity 发律师函、把 ChatGPT-User 和 Claude-User 写进 robots.txt。转弯的原因是杠杆松了：去年 8 月第九巡回法院撤销了它的初步禁令，认定「访问的是用户，AI 助手只是工具」。而 PYMNTS 八月对 2,191 人的调查说，6,100 万美国消费者已经用 AI 开始找商品，59% 把原来在亚马逊搜的东西挪到了 AI 平台。本文写这一条链：平台守的不是广告位，是「谁来决定货架怎么排」。</p></div>
+<p class="src">行业观察 · 媒体 ｜ 2027-01-01</p>
+
+<hr>
+<h2>一 · 发生了什么</h2>
+<p>12 月 21 日，亚马逊宣布与 AI 初创公司 Instinct 合作：Instinct 的用户在美国可以直接在 iMessage 或 RCS 里提出购物需求，拿到亚马逊的商品推荐。</p>
+<p>亚马逊官方写得很清楚：Instinct 用的是 Alexa for Shopping 的能力，用户<strong>不需要设置、也不需要绑定亚马逊账号</strong>；要继续聊下去、比价、结账，再回到亚马逊的 app 或网站。</p>
+<p>这是亚马逊第一次把自家购物能力「授权」给一个第三方个人 AI 助手。</p>
+<h2>二 · 半年前它还在封</h2>
+<p>2025 年 10 月，亚马逊给 Perplexity 发过停止函并提起诉讼，随后把 ChatGPT-User、Claude-User、GoogleAgent-Shopping 这些 AI agent 写进了 robots.txt。</p>
+<p>2026 年 9 月，它又挡住了 Meta 的 AI 助手 Muse。</p>
+<p>同一个平台，半年内先封后放。变化不是它想通了，是它手里少了一张牌。</p>
+<h2>三 · 那张牌是法院收走的</h2>
+<p>2026 年 8 月 4 日，美国第九巡回上诉法院撤销了亚马逊此前拿到的初步禁令。</p>
+<p>理由是关于「谁在访问」：AI 助手跑在用户的浏览器里，做的是点击、填表这类用户本来会做的动作——<strong>访问的主体是用户，助手只是用户手里的工具</strong>，所以亚马逊对 Perplexity 的主张很难成立。</p>
+<p>这条裁定的后果不是亚马逊输了钱，而是它<strong>不能再拿「未经授权访问」把 AI 助手整片挡在门外</strong>。</p>
+<p>它手里剩下的是：用户协议违约的追责、技术风控拦截，以及回到谈判桌上谈商业许可。</p>
+<h2>四 · 它守的是推荐权背后的那套定价法</h2>
+<p>有人说这是怕丢广告费。这话不算错，但只说到了表面。</p>
+<p>亚马逊 2026 年第三季度财报：广告业务收入 <strong>196.4 亿美元</strong>，同比增 11%；AWS 净销售 459.84 亿美元，同比增约 39.3%。</p>
+<p>零售毛利薄，搜索竞价广告是零售那头持续生钱的核心；而竞价市场的地基，是用户在搜索页上浏览、翻页、点击、加购留下的那批行为信号。</p>
+<p>如果买家的第一问发生在别人的对话框里，这套系统的土壤就少了一块。</p>
+<p>再往下推一层：受冲击的与其说是抽佣这个费率，不如说是<strong>抽佣的定价依据</strong>——费率挂在「买家在搜索页上比较」这件事上，比较没了，费率就悬空。</p>
+<p>短期费率不会动（PYMNTS 里只有 27% 的人说自己在亚马逊买得少了）。长期争的是「双重抽佣」：平台想让 AI 侧的曝光也走它这套竞价，AI 侧想让平台按调用收服务费、自己当货架。</p>
+<h2>五 · 谈判桌上摆着三种方案</h2>
+<p>亚马逊与 Meta 的谈判，说的不只是佣金比例，而是要把「代理人购物」这种形态下的结算框架定下来：广告怎么定价、结果怎么排、数据怎么回流。</p>
+<p>36 氪梳理的候选方案有三条：按 Muse 的调用次数收 API 服务费；按最终成交订单抽佣；在 AI 推荐结果里约定固定的赞助位。</p>
+<p>它们的代价各不相同：抽佣等于让出选品主导权与竞价溢价；<strong>留赞助位最贴合现有生意，但会削弱 AI 推荐的中立性</strong>。</p>
+<h2>六 · 还有两笔更深的账</h2>
+<p>第一笔是<strong>数据闭环</strong>。亚马逊的排序系统长期靠点击、停留、加购甚至退货反馈那套信号迭代。</p>
+<p>代理人「一步到成交」会把这批中间信号截掉，久之势必影响匹配精度，而退货与差评还是亚马逊自己承担。</p>
+<p>第二笔是<strong>用户关系</strong>。Prime 权益、存好的地址与卡、长期复购，都建立在「用户自己在亚马逊域内做完决定」这个前提上；一旦选品、比价、推荐都被中间层拿走，平台就有退化成一个交付管道的风险。</p>
+<h2>七 · 买家那头已经挪了</h2>
+<p>PYMNTS Intelligence 2026 年 10 月的报告《From Prompt to Purchase: Who Wins the AI Shopper?》基于 2026 年 8 月对 2,191 名美国成年人的调查：</p>
+<p><strong>接近 6,100 万美国消费者现在用 AI 助手开始网上购物研究</strong>；用 AI 购物的人里 <strong>59%</strong> 说，原来在亚马逊搜的东西现在改在 AI 平台上研究。</p>
+<p><strong>45%</strong> 的人被 AI 带到了以前没去过的在线商店；<strong>只有 27%</strong> 说自己在亚马逊买得更少了——研究习惯迁得比结账关系快，中间隔着 32 个百分点。</p>
+<p>AI 辅助购物的季度平均支出 <strong>升了 17%，到 1,039 美元</strong>；再看自主下单：<strong>40%</strong> 愿意让 AI 去大平台买，<strong>60%</strong> 愿意去百货、品牌官网或由它自己挑。</p>
+<h2>八 · 独立站那一头：被看见多了，被代买还很远</h2>
+<p>NetChoice 今天那篇文章引了 CCIA 的调查与 Shopify 的平台数，说的正是小卖家这一侧。</p>
+<p>Shopify 上个季度：<strong>AI 带来的流量同比涨 2.6 倍、订单涨 3.3 倍</strong>；<strong>约 75% 的 AI 引荐购买来自前 100 品类之外</strong>，也就是特色与小众品类，小商家本就在这些品类里讨生活。</p>
+<p>它还说，AI 渠道把购物者送到商品页的比率是有机搜索的 <strong>3 倍</strong>，这些人<strong>转化高 64%</strong>；在 Shop 这个 app 上，第三季度 <strong>49% 的订单</strong>来自第一次在这家店买的顾客。</p>
+<p>CCIA 那头：在买服饰、配饰、运动品时用过 AI 的人里，<strong>56%</strong> 说 AI 影响了最终选哪家；<strong>超过五分之一</strong>从「从没用过的商家」买了。</p>
+<p>天花板也很清楚：只有 <strong>9%</strong> 的人愿意让 AI 把商品加进购物车、<strong>4%</strong> 愿意让它不先问就下单。所以现在是<strong>发现被接管、成交还在人手里</strong>。</p>
+<p>用 AI 购物的人最担心的两件事也在这儿：<strong>信息不准或过期 56%</strong>、<strong>推荐有偏向或带赞助 51%</strong> —— 平台把赞助位塞进 AI 推荐，代价就是动摇这条信任。</p>
+<h2>九 · 反过来说：亚马逊手里还有牌</h2>
+<p>亚马逊自己的 Alexa for Shopping 最近 12 个月有 <strong>4 亿多用户</strong>，它的 Buy for Me 还能代用户下单、甚至能在外部的品牌网站上完成购买。</p>
+<p>robots.txt 与技术风控还在它手里；用户协议违约的追责还在；和竞争对手谈商业许可的桌子也还摆在那儿。</p>
+<p>所以它这次的「开门」不是投降，是<strong>先关掉不守规矩的免费通道，再坐下来谈进入资格要对价什么</strong>。</p>
+<h2>十 · 怎么算它是不是一件事</h2>
+<p>判据两条，都能查。</p>
+<p>一看亚马逊与 Meta 谈出来的方案：是收 API 费、抽佣，还是留赞助位——选哪条，就知道它把「推荐权」卖的是什么价。</p>
+<p>二看一年之内，有没有第三方公布「AI 对话框里被推荐的品牌」与「搜索页里被推荐的品牌」差多少。（这正是我们今天在做的那条 GEO 线。）</p>
+<h2>十一 · 要关注什么</h2>
+<p>Instinct 那次合作之后，亚马逊会不会再授权第二家、第三家；9 月被挡在门外的 Muse 有没有重新进门；以及第九巡回那条「访问主体是用户」的认定，会不会被别的平台案件引用。</p>
+<h2>边界</h2>
+<p>这篇写的是亚马逊官方公告与 PYMNTS 一份消费者调查，加上 36 氪的分析与经济观察报的报道，不是独立调研。</p>
+<p>亚马逊与 Meta 的谈判细节来自第三方报道，双方都没有公开确认；三套结算方案是媒体报道里说的候选，不是已定方案。</p>
+<p>PYMNTS 的数字是自办调查（2,191 人、美国成年人、8 月），样本与加权口径未公开，⛔ 不能当全行业抽样。</p>
+<p>第九巡回那条裁定是「现有证据下主张难以成立」，不是终局判决。</p>
+<p>NetChoice 是行业协会，那篇是主张「联邦统一 AI 规则、别让各州各立一套」的立场文；CCIA 的立场相近；Shopify 的数字是平台自述 —— 方向可信，幅度⛔ 当独立审计。</p>
+<h2>注</h2>
+<p><strong>注 1</strong> 亚马逊官方 2026-12-21《Amazon and Instinct partner to make AI shopping easier》：经 iMessage／RCS 在美国落地、Instinct 用 Alexa for Shopping 能力拿亚马逊推荐、不需绑定账号、可回亚马逊 app 或网站继续比价与结账，出自该公告〔一手·已读〕。</p>
+<p><strong>注 2</strong> 2025 年 10 月亚马逊给 Perplexity 发停止函并起诉、把 ChatGPT-User／Claude-User／GoogleAgent-Shopping 写进 robots.txt、2026 年 9 月封 Meta 的 Muse，出自 36 氪分析与经济观察报报道〔二手〕。</p>
+<p><strong>注 3</strong> 2026 年 8 月 4 日第九巡回上诉法院撤销初步禁令，理由是「助手运行在用户浏览器里，访问主体是用户」，出自 36 氪分析〔二手·转录裁定要点〕。</p>
+<p><strong>注 4</strong> 亚马逊 2026 年 Q3 广告收入 196.4 亿美元、同比增 11%，AWS 净销售 459.84 亿美元、同比增约 39.3%，出自 36 氪分析引财报〔二手〕。</p>
+<p><strong>注 5</strong> 三套候选结算方案（API 调用费／成交抽佣／AI 结果中的赞助位）与两种代价，出自 36 氪分析〔二手·媒体分析〕。</p>
+<p><strong>注 6</strong> 数据闭环与用户关系这两笔账（排序信号被截断、Prime 与地址卡片的依赖前提），出自 36 氪分析〔二手·媒体分析〕。</p>
+<p><strong>注 7</strong> PYMNTS Intelligence 2026 年 10 月报告《From Prompt to Purchase: Who Wins the AI Shopper?》基于 2026 年 8 月对 2,191 名美国成年人的调查：约 6,100 万人用 AI 开始购物研究；59% 把原在亚马逊搜的东西改在 AI 平台研究；45% 被带到新店；27% 说少买亚马逊；季度支出升 17% 至 1,039 美元；40%／60% 对自主下单的态度，出自 PYMNTS 报道〔一手·其自办调查〕。</p>
+<p><strong>注 8</strong> Alexa for Shopping 最近 12 个月逾 4 亿用户、Buy for Me 可代下单并能在外部品牌网站完成购买，出自 36 氪分析〔二手〕。</p>
+<p><strong>注 9</strong> NetChoice 2026 年文章引 CCIA 调查与 Shopify 平台数：48% 美国成年人说今年可能会用 AI 找／比／买礼物；Shopify 上季度 AI 带来流量同比 2.6 倍、订单 3.3 倍；约 75% 的 AI 引荐购买来自前 100 品类之外；AI 渠道送商品页的比率是有机搜索 3 倍、转化高 64%；Shop 第三季度 49% 订单为首次在该店购买；CCIA：服饰配饰运动品用过 AI 者 56% 说影响了选哪家、逾五分之一从没去过的商家购买，出自该篇〔二手·行业协会立场文 + 平台自述，⚠️ 未独立核实〕。</p>
+<p><strong>注 10</strong> 用 AI 购物者最担心「信息不准或过期」56%、「推荐有偏向或带赞助」51%；仅 9% 愿让 AI 加购物车、4% 愿让它未经确认下单，出自注 9 同一篇〔二手·转引调查〕。</p>
+<p><strong>注 11</strong> 「先关掉不守规矩的免费通道，再坐下谈进入资格的对价」，是对注 2、注 5 的整理〔二手·本文判断〕。</p>
+<p><strong>注 12</strong> 第十节两条判据、第十一节要关注的几件，为本文整理〔二手·本文判断〕。</p>
+
+  <footer>
+    <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/daorucuo">GitHub</a> · 本站文字内容 CC BY 4.0
+  </footer>
+
+</main>
+<img src="/px.gif" alt="" width="1" height="1" style="position:absolute;opacity:0" loading="lazy">
+</body>
+</html>
